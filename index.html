@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 5 Crisis &amp; Conflict</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0d0c0b; --ink: #f7f0e4; --muted: #cfc4b6; --quiet: #948779; --amber: #efb84f; --mint: #78c9a0; --red: #d95f4f; --blue: #6bb1df; --line: rgba(255,255,255,.15); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        linear-gradient(135deg, rgba(239,184,79,.16), transparent 30%),
+        linear-gradient(225deg, rgba(120,201,160,.14), transparent 34%),
+        linear-gradient(180deg, #0d0c0b, #1d1713 58%, #080807);
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 40px 20px; }
+    .top { display: grid; gap: 12px; margin-bottom: 28px; }
+    .eyebrow { color: var(--amber); font-size: 13px; font-weight: 950; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(42px, 7vw, 78px); line-height: .98; letter-spacing: 0; }
+    .lede { max-width: 880px; color: var(--muted); font-size: 21px; line-height: 1.45; }
+    .unit-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .unit-strip span { min-height: 32px; display: inline-grid; place-items: center; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.055); font-size: 12px; font-weight: 850; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .chapter-card { display: grid; gap: 8px; min-height: 188px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: rgba(255,255,255,.06); text-decoration: none; transition: transform .16s ease, border-color .16s ease, background .16s ease; }
+    .chapter-card:hover, .chapter-card:focus-visible { transform: translateY(-2px); border-color: rgba(239,184,79,.78); background: rgba(239,184,79,.12); outline: none; }
+    .chapter-card span { color: var(--amber); font-size: 13px; font-weight: 950; text-transform: uppercase; }
+    .chapter-card strong { font-size: 26px; line-height: 1.05; overflow-wrap: anywhere; }
+    .chapter-card p { margin: 0; color: var(--muted); line-height: 1.4; }
+    .chapter-card small { color: var(--mint); font-weight: 850; line-height: 1.35; }
+    .chapter-card .open-link {
+      align-self: end;
+      width: fit-content;
+      min-height: 34px;
+      display: inline-grid;
+      place-items: center;
+      padding: 8px 11px;
+      border-radius: 8px;
+      color: #17120a;
+      background: linear-gradient(135deg, var(--amber), var(--mint));
+      font-size: 12px;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    @media (max-width: 760px) {
+      main { padding: 26px 14px; }
+      h1 { font-size: 42px; line-height: 1; }
+      .lede { max-width: 100%; font-size: 17px; line-height: 1.45; }
+      .grid { grid-template-columns: 1fr; }
+      .chapter-card { min-height: 0; padding: 16px; }
+      .chapter-card strong { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="top">
+      <span class="eyebrow">US History | Unit 5</span>
+      <h1>Crisis &amp; Conflict</h1>
+      <p class="lede">A student-facing unit site on the Roaring Twenties, cultural backlash, the Great Depression, the New Deal, World War II, the home front, civil rights failures, atomic victory, and the new postwar order.</p>
+      <div class="unit-strip" aria-label="Unit themes">
+        <span>Prosperity</span><span>Backlash</span><span>Depression</span><span>New Deal</span><span>World War</span><span>Postwar Order</span>
+      </div>
+    </section>
+    <section class="grid"><a class="chapter-card" href="chapter1.html"><span>Chapter 1</span><strong>The Roaring Twenties</strong><p>Prosperity, culture, and its limits, 1920-1929</p><small>Threads: BELONGING | VOICE</small><b class="open-link">Open Chapter</b></a><a class="chapter-card" href="chapter2.html"><span>Chapter 2</span><strong>Culture Clash in the Twenties</strong><p>The backlash beneath the boom, 1920-1929</p><small>Threads: BELONGING | VOICE</small><b class="open-link">Open Chapter</b></a><a class="chapter-card" href="chapter3.html"><span>Chapter 3</span><strong>The Crash and the Great Depression</strong><p>The collapse, 1929-1933</p><small>Threads: LABOR | BELONGING</small><b class="open-link">Open Chapter</b></a><a class="chapter-card" href="chapter4.html"><span>Chapter 4</span><strong>The New Deal</strong><p>Roosevelt and the remaking of government, 1933-1939</p><small>Threads: LABOR | VOICE</small><b class="open-link">Open Chapter</b></a><a class="chapter-card" href="chapter5.html"><span>Chapter 5</span><strong>From Isolation to Pearl Harbor</strong><p>The road to war, 1931-1941</p><small>Threads: VOICE | BELONGING</small><b class="open-link">Open Chapter</b></a><a class="chapter-card" href="chapter6.html"><span>Chapter 6</span><strong>A World at War</strong><p>The Second World War, 1941-1945</p><small>Threads: VOICE | LABOR</small><b class="open-link">Open Chapter</b></a><a class="chapter-card" href="chapter7.html"><span>Chapter 7</span><strong>The War at Home</strong><p>Mobilization and transformation, 1941-1945</p><small>Threads: LABOR | BELONGING</small><b class="open-link">Open Chapter</b></a><a class="chapter-card" href="chapter8.html"><span>Chapter 8</span><strong>Who Was Left Out of the Victory?</strong><p>Race and injustice in the &quot;good war,&quot; 1941-1945</p><small>Threads: BELONGING | VOICE</small><b class="open-link">Open Chapter</b></a><a class="chapter-card" href="chapter9.html"><span>Chapter 9</span><strong>Triumph and Tragedy</strong><p>Victory and the atomic age, 1944-1945</p><small>Threads: VOICE | BELONGING</small><b class="open-link">Open Chapter</b></a><a class="chapter-card" href="chapter10.html"><span>Chapter 10</span><strong>Seeds of a New World</strong><p>The postwar order takes shape, 1945-1948</p><small>Threads: VOICE | LABOR</small><b class="open-link">Open Chapter</b></a></section>
+  </main>
+</body>
+</html>
