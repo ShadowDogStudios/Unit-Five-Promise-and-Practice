@@ -1,499 +1,98 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unit 5 Chapter 10: Seeds of a New World</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0d0c0b;
-      --ink: #f7f0e4;
-      --muted: #cfc4b6;
-      --quiet: #948779;
-      --line: rgba(255,255,255,.15);
-      --gold: #efb84f;
-      --amber: #efb84f;
-      --teal: #78c9a0;
-      --mint: #78c9a0;
-      --coral: #d95f4f;
-      --red: #d95f4f;
-      --green: #9fbd65;
-      --blue: #6bb1df;
-      --panel: rgba(18,15,13,.84);
-      --panel-strong: rgba(27,21,18,.94);
-      --paper: #eadfc4;
-      --ink-dark: #241b12;
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; width: 100%; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-    }
-    button, textarea { font: inherit; color: inherit; }
-    h1, h2, h3, p { margin-top: 0; }
-    .app {
-      min-height: 100vh;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(239,198,91,.16), transparent 30%),
-        linear-gradient(225deg, rgba(79,199,183,.13), transparent 34%),
-        linear-gradient(180deg, #0d0c0b, #1d1713 58%, #080807);
-    }
-    .app::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 70px 70px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 82%);
-    }
-    .topbar {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(300px, 1.2fr) minmax(220px, .8fr) auto;
-      gap: 16px;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(13,12,11,.86);
-      backdrop-filter: blur(18px);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 54px;
-      height: 54px;
-      flex: 0 0 auto;
-      border: 2px solid rgba(255,255,255,.62);
-      border-radius: 8px;
-      color: #17120a;
-      background: linear-gradient(135deg, var(--amber), var(--mint));
-      font-weight: 950;
-    }
-    .eyebrow { display: block; color: var(--gold); font-size: 12px; font-weight: 950; text-transform: uppercase; }
-    h1 { margin-bottom: 0; font-size: 21px; line-height: 1.12; letter-spacing: 0; }
-    .meter-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 850; }
-    .phase { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
-    .progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.12); }
-    .progress-fill { width: 10%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--amber), var(--mint), var(--blue)); transition: width .35s ease; }
-    .top-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; }
-    .icon-btn, .link-btn {
-      display: inline-grid;
-      place-items: center;
-      min-width: 42px;
-      min-height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255,255,255,.08);
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform .16s ease, background .16s ease, border-color .16s ease;
-    }
-    .link-btn { padding: 0 12px; color: var(--ink); font-weight: 900; font-size: 13px; }
-    .icon-btn:hover, .icon-btn:focus-visible, .link-btn:hover, .link-btn:focus-visible { transform: translateY(-1px); border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.14); outline: none; }
-    .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .shell {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 264px minmax(0, 1fr) 318px;
-      gap: 14px;
-      height: calc(100vh - 83px);
-      padding: 14px;
-      min-height: 0;
-    }
-    .rail, .notebook, .stage {
-      min-height: 0;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 60px rgba(0,0,0,.24);
-    }
-    .rail { padding: 12px; }
-    .rail-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; }
-    .lesson-nav { display: grid; gap: 10px; }
-    .nav-item { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; width: 100%; min-height: 58px; padding: 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: var(--ink); background: rgba(255,255,255,.055); cursor: pointer; text-align: left; }
-    .nav-item:hover, .nav-item:focus-visible, .nav-item.is-active { border-color: rgba(239,198,91,.78); background: rgba(239,198,91,.12); outline: none; }
-    .nav-num { display: grid; place-items: center; width: 40px; height: 34px; border-radius: 8px; color: #17120a; background: linear-gradient(135deg, var(--gold), #f5d97c); font-weight: 950; }
-    .nav-copy { display: grid; gap: 2px; min-width: 0; }
-    .nav-copy strong { overflow-wrap: anywhere; font-size: 13px; line-height: 1.1; }
-    .nav-copy span { color: var(--muted); font-size: 12px; line-height: 1.15; }
-    .stage { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025)), rgba(10,11,10,.78); }
-    .slide { display: none; min-height: 100%; padding: 48px; animation: slideIn .28s ease both; }
-    .slide.is-active { display: block; }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .slide-kicker { margin-bottom: 16px; color: var(--gold); font-size: 13px; font-weight: 950; text-transform: uppercase; }
-    .slide h2 { max-width: 940px; margin-bottom: 16px; font-size: clamp(36px, 5.7vw, 64px); line-height: 1; letter-spacing: 0; }
-    .lab-slide h2, .path-slide h2 { max-width: 980px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; }
-    .lede { max-width: 880px; color: var(--muted); font-size: clamp(18px, 2vw, 23px); line-height: 1.45; }
-    .content-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
-    .span-12 { grid-column: span 12; } .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; }
-    .stack { display: grid; gap: 12px; align-content: start; }
-    .callout, .info-card, .source-card, .activity-box, .preview, .prompt-box, .mini-lab, .path-step {
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 8px;
-      background: rgba(255,255,255,.055);
-      box-shadow: 0 18px 42px rgba(0,0,0,.18);
-      padding: 16px;
-    }
-    .callout, .prompt-box { border-color: rgba(239,198,91,.32); background: linear-gradient(135deg, rgba(239,198,91,.14), rgba(255,255,255,.045)); }
-    .callout h3, .info-card strong, .source-card strong, .activity-box h3, .prompt-box strong, .mini-lab strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 15px; line-height: 1.2; }
-    .callout p, .info-card p, .source-card p, .prompt-box p, .mini-lab span { margin-bottom: 0; color: var(--muted); line-height: 1.45; }
-    .hero-board, .visual { position: relative; min-height: 360px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: linear-gradient(135deg, rgba(219,115,95,.13), rgba(79,199,183,.1)), rgba(255,255,255,.045); }
-    .hero-path, .route-line, .time-line { position: absolute; left: 10%; right: 10%; top: 50%; height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.8s ease-in-out infinite; }
-    @keyframes pulseLine { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-    .hero-node { position: absolute; width: 215px; padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(8,10,10,.82); box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .hero-node strong { display: block; color: var(--gold); margin-bottom: 6px; }
-    .hero-node span { color: var(--muted); font-size: 13px; line-height: 1.35; }
-    .hero-node.one { left: 8%; top: 14%; } .hero-node.two { right: 8%; top: 34%; } .hero-node.three { left: 22%; bottom: 10%; }
-    .path-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .path-step { display: grid; grid-template-columns: 42px 1fr; gap: 10px; align-items: center; min-height: 70px; }
-    .path-step b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: #17120a; background: var(--teal); }
-    .path-step span { color: var(--muted); line-height: 1.25; }
-    .map-land { position: absolute; width: 110px; height: 90px; border-radius: 8px; background: rgba(239,198,91,.7); box-shadow: 0 16px 34px rgba(0,0,0,.24); }
-    .map-land.one { left: 10%; top: 18%; } .map-land.two { right: 12%; top: 30%; background: rgba(79,199,183,.72); } .map-land.three { left: 36%; bottom: 16%; background: rgba(219,115,95,.72); }
-    .route-line { transform: rotate(-8deg); } .route-arrow { position: absolute; left: 48%; top: 42%; width: 18px; height: 18px; border-top: 4px solid var(--ink); border-right: 4px solid var(--ink); transform: rotate(45deg); animation: arrowMove 2.6s ease-in-out infinite; }
-    @keyframes arrowMove { 0%,100% { translate: -18px 8px; opacity: .45; } 50% { translate: 26px 0; opacity: 1; } }
-    .map-label { position: absolute; padding: 8px 10px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; font-size: 12px; }
-    .map-label.left { left: 8%; bottom: 12%; } .map-label.right { right: 8%; top: 12%; background: var(--coral); }
-    .pressure-bar { position: absolute; bottom: 0; width: 16%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--coral), rgba(219,115,95,.22)); animation: barRise 2.2s ease-in-out infinite; }
-    .b1 { left: 12%; height: 30%; } .b2 { left: 32%; height: 62%; animation-delay: .2s; } .b3 { left: 52%; height: 45%; background: linear-gradient(180deg, var(--gold), rgba(239,198,91,.2)); animation-delay: .4s; } .b4 { left: 72%; height: 78%; background: linear-gradient(180deg, var(--teal), rgba(79,199,183,.2)); animation-delay: .6s; }
-    @keyframes barRise { 0%,100% { transform: scaleY(.9); opacity: .65; } 50% { transform: scaleY(1); opacity: 1; } }
-    .spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 30px var(--gold); animation: spark 1.8s ease-in-out infinite; }
-    .s1 { left: 18%; top: 22%; } .s2 { left: 58%; top: 18%; animation-delay: .35s; } .s3 { right: 20%; top: 44%; animation-delay: .7s; }
-    @keyframes spark { 0%,100% { scale: .7; opacity: .45; } 50% { scale: 1.2; opacity: 1; } }
-    .paper-sheet { position: absolute; left: 12%; top: 12%; width: 50%; min-height: 72%; padding: 18px; border-radius: 8px; color: var(--ink-dark); background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(39,32,22,.13) 31px 32px), var(--paper); box-shadow: 0 18px 44px rgba(0,0,0,.32); transform: rotate(-2deg); }
-    .paper-sheet strong { display: block; margin-bottom: 12px; font-size: 20px; }
-    .paper-sheet span { display: block; margin-top: 10px; font-weight: 800; }
-    .stamp { position: absolute; right: 12%; bottom: 16%; padding: 18px; border: 3px solid var(--coral); border-radius: 8px; color: var(--coral); font-weight: 950; text-transform: uppercase; transform: rotate(8deg); }
-    .speech { position: absolute; max-width: 190px; padding: 14px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .speech.one { left: 10%; top: 18%; } .speech.two { right: 12%; top: 38%; background: var(--teal); } .speech.three { left: 30%; bottom: 12%; background: var(--coral); }
-    .sound-line { position: absolute; left: 12%; right: 12%; top: 52%; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.4s ease-in-out infinite; }
-    .field-row { position: absolute; left: 8%; right: 8%; height: 36px; border-radius: 999px; background: repeating-linear-gradient(90deg, rgba(139,194,109,.85) 0 18px, rgba(239,198,91,.55) 18px 28px); animation: fieldMove 3.6s linear infinite; }
-    .field-row:nth-child(1) { top: 22%; } .field-row:nth-child(2) { top: 42%; animation-delay: .4s; } .field-row:nth-child(3) { top: 62%; animation-delay: .8s; }
-    @keyframes fieldMove { from { background-position: 0 0; } to { background-position: 56px 0; } }
-    .ledger-strip { position: absolute; left: 10%; right: 10%; bottom: 12%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .ledger-strip span { display: grid; place-items: center; min-height: 46px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; }
-    .pillar { position: absolute; bottom: 20%; width: 70px; height: 190px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--paper), rgba(239,227,198,.65)); animation: cardFloat 3s ease-in-out infinite; }
-    .p1 { left: 22%; } .p2 { left: 43%; animation-delay: .35s; } .p3 { left: 64%; animation-delay: .7s; }
-    .foundation { position: absolute; left: 16%; right: 16%; bottom: 12%; min-height: 48px; display: grid; place-items: center; border-radius: 8px; color: #17120a; background: var(--teal); font-weight: 950; text-transform: uppercase; }
-    @keyframes cardFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .time-line { top: 48%; } .time-dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 24px rgba(239,198,91,.4); animation: spark 2.2s ease-in-out infinite; }
-    .d1 { left: 18%; top: 43%; } .d2 { left: 48%; top: 43%; animation-delay: .35s; } .d3 { right: 18%; top: 43%; animation-delay: .7s; }
-    .time-card { position: absolute; left: 28%; right: 28%; bottom: 14%; display: grid; place-items: center; min-height: 64px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; }
-    .source-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .source-card { display: grid; gap: 10px; min-height: 220px; align-content: start; }
-    .lab-btn { justify-self: start; min-height: 38px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; color: #17120a; background: var(--gold); cursor: pointer; font-weight: 900; }
-    .lab-btn:hover, .lab-btn:focus-visible, .lab-btn.is-selected { background: var(--teal); outline: none; }
-    .preview { color: var(--ink); background: rgba(79,199,183,.1); line-height: 1.5; min-height: 70px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .field-label { display: grid; gap: 7px; color: var(--gold); font-size: 13px; font-weight: 900; }
-    textarea { width: 100%; min-height: 82px; resize: vertical; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 10px; color: var(--ink); background: rgba(0,0,0,.24); outline: none; }
-    textarea:focus { border-color: rgba(79,199,183,.8); box-shadow: 0 0 0 3px rgba(79,199,183,.14); }
-    .vocab-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { display: inline-flex; align-items: center; min-height: 32px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.06); font-size: 12px; font-weight: 850; }
-    .notebook { padding: 18px; }
-    .notebook h2 { margin-bottom: 10px; color: var(--gold); font-size: 22px; line-height: 1.15; }
-    .notebook p { color: var(--muted); line-height: 1.46; }
-    .pulse-card { padding: 13px; margin-top: 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.055); }
-    .pulse-card strong { display: block; margin-bottom: 8px; color: var(--ink); }
-    .mini-stat { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; margin-top: 10px; }
-    .mini-stat b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; color: #17120a; background: var(--teal); font-size: 18px; }
-    .mini-stat span { color: var(--muted); font-size: 13px; line-height: 1.3; }
-    @media (max-width: 1180px) {
-      .topbar { grid-template-columns: minmax(240px, 1fr) minmax(200px, 1fr); align-items: start; }
-      .top-controls { grid-column: 1 / -1; justify-content: flex-start; }
-      .shell { height: calc(100vh - 132px); }
-      .shell { grid-template-columns: 224px minmax(0, 1fr); }
-      .notebook { display: none; }
-      .span-7, .span-5 { grid-column: span 12; }
-      .source-grid, .path-board { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 820px) {
-      .app { overflow: auto; }
-      .topbar { grid-template-columns: 1fr; gap: 10px; }
-      .top-controls { justify-content: flex-start; flex-wrap: wrap; }
-      .shell { height: auto; min-height: 0; grid-template-columns: 1fr; }
-      .rail { overflow-x: auto; overflow-y: hidden; }
-      .lesson-nav { grid-auto-flow: column; grid-auto-columns: 210px; }
-      .stage { overflow: visible; }
-      .slide { min-height: 0; padding: 20px; }
-      .content-grid, .form-grid { grid-template-columns: 1fr; }
-      .content-grid > * { grid-column: span 12; }
-      h1 { font-size: 18px; }
-      .phase { max-width: 100%; }
-      .slide h2, .lab-slide h2, .path-slide h2 { font-size: 32px; }
-      .lede { font-size: 18px; }
-      .hero-board, .visual { min-height: 310px; }
-      .hero-node { position: relative; inset: auto !important; width: auto; margin: 10px; }
-      .hero-path { opacity: .4; }
-      .source-card { min-height: 0; }
-      .paper-sheet { position: relative; left: auto; top: auto; width: auto; min-height: 220px; margin: 14px; transform: none; }
-      .stamp { right: 18px; bottom: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 ShadowDog Digital Studios. All Rights Reserved.">
+<!-- sds:SDS-U5-STUDENT-20261220:89e789bafcd15247 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="ShadowDog Digital Studios">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12z' fill='%23B1442F'/%3E%3C/svg%3E">
+<title>Chapter 10: Seeds of a New World — Promise &amp; Practice</title>
+<link rel="stylesheet" href="assets/sds.css">
+<style>#sds-lock{background-image:url(images/ch3_migrant-mother.jpg)}:root{--lock-credit:'"Migrant Mother": Florence Owens Thompson, a 32-year-old pea picker and mother of seven, in Nipomo, California — photograph by Dorothea Lange, March 1936, No known copyright restrictions (Library of Congress)'}</style>
+
 </head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand"><div class="mark">U5</div><div><span class="eyebrow">Crisis & Conflict</span><h1>Chapter 10: Seeds of a New World</h1></div></div>
-      <div class="meter" aria-live="polite">
-        <div class="meter-row"><span id="sectionCounter">Section 1 of 8</span><span class="phase" id="phaseLabel">Opening</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-      <div class="top-controls">
-        <a class="link-btn" href="index.html">Unit Home</a>
-        <a class="link-btn" href="chapter9.html">Previous</a>
-        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
-        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></button>
-        <a class="link-btn" href="index.html">Next</a>
-      </div>
-    </header>
-    <div class="shell">
-      <aside class="rail">
-        <div class="rail-title"><span>Investigation Path</span><span>Ch. 10</span></div>
-        <nav class="lesson-nav" aria-label="Chapter sections"><button class="nav-item is-active" type="button" data-slide="0"><span class="nav-num">1</span><span class="nav-copy"><strong>Opening</strong><span>Start here</span></span></button>
-<button class="nav-item" type="button" data-slide="1"><span class="nav-num">2</span><span class="nav-copy"><strong>Evidence Path</strong><span>Unit thread</span></span></button>
-<button class="nav-item" type="button" data-slide="2"><span class="nav-num">3</span><span class="nav-copy"><strong>The superpower and the United...</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="3"><span class="nav-num">4</span><span class="nav-copy"><strong>The Cold War begins</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="4"><span class="nav-num">5</span><span class="nav-copy"><strong>The GI Bill and the uneven boom</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="5"><span class="nav-num">6</span><span class="nav-copy"><strong>Illinois: the color line in the...</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="6"><span class="nav-num">7</span><span class="nav-copy"><strong>Historian Lab</strong><span>Analyze</span></span></button>
-<button class="nav-item" type="button" data-slide="7"><span class="nav-num">8</span><span class="nav-copy"><strong>Exit Claim</strong><span>Write</span></span></button></nav>
-      </aside>
-      <main class="stage">
-        <section class="slide is-active opening-slide" data-title="Opening">
-          <div class="slide-kicker">The postwar order takes shape, 1945-1948</div>
-          <h2>Seeds of a New World</h2>
-          <p class="lede">In the spring of 1945, in San Francisco, delegates from around the world gathered to sign the charter of a new organization - the United Nations - pledging to save future generations from &quot;the scourge of war&quot; and to make real, at last, a world of peace and human rights. And even as they signed, the alliance that had won the war was...</p>
-          <div class="content-grid">
-            <div class="span-7 hero-board">
-              <div class="hero-path"></div>
-              <div class="hero-node one"><strong>Promise</strong><span>What the nation said it stood for</span></div>
-              <div class="hero-node two"><strong>Practice</strong><span>Who paid the cost as it grew</span></div>
-              <div class="hero-node three"><strong>Question</strong><span>That is the strange, double-edged moment this final chapter captures: the spring of victory, when the world dared to...</span></div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Chapter Thread</h3><p>Threads: VOICE | LABOR</p></div>
-              <div class="info-card"><strong>Opening Evidence</strong><p>That is the strange, double-edged moment this final chapter captures: the spring of victory, when the world dared to dream of &quot;never again&quot; and built grand institutions to secure the peace - and the very same moment when the seeds of a new...</p></div>
-              <div class="info-card"><strong>Investigation Move</strong><p>Track who gets a voice, who gets land, who controls labor, and who is counted as belonging.</p></div>
-            </div>
-          </div>
-        </section>
+<body data-page="u5-ch10" data-root="" data-notes class="deck-page">
+<a class="sr" href="#main">Skip to content</a>
 
-        <section class="slide path-slide" data-title="Evidence Path">
-          <div class="slide-kicker">Chapter Map</div>
-          <h2>Follow the evidence before you argue the claim.</h2>
-          <p class="lede">This chapter moves through specific turning points, then asks you to judge the evidence like a historian.</p>
-          <div class="content-grid">
-            <div class="span-7 path-board"><div class="path-step"><b>1</b><span>The superpower and the United Nations</span></div><div class="path-step"><b>2</b><span>The Cold War begins</span></div><div class="path-step"><b>3</b><span>The GI Bill and the uneven boom</span></div><div class="path-step"><b>4</b><span>Illinois: the color line in the suburbs</span></div></div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Historian Labs</h3><p>Each activity asks you to test competing interpretations, not just remember a fact.</p></div>
-              <div class="mini-lab"><strong>WHO STARTED THE COLD WAR?</strong><span>The question of who was responsible for the Cold War has been debated by historians for decades, and the debate...</span></div>
-            </div>
-          </div>
-        </section>
 
-        <section class="slide story-slide" data-title="The superpower and the United Nations">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The superpower and the United Nations</h2>
-          <p class="lede">The war left the United States in an extraordinary position. The other great powers were shattered: Europe was in ruins, the Soviet Union had suffered staggering losses, Japan was devastated, Britain was exhausted and broke. The United States, by contrast, had not been bombed or invaded; its cities stood...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual map-board" aria-label="The superpower and the United Nations map visual">
-            <div class="map-land one"></div><div class="map-land two"></div><div class="map-land three"></div>
-            <div class="route-line"></div><div class="route-arrow"></div>
-            <div class="map-label left">claim</div><div class="map-label right">cost</div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The war left the United States in an extraordinary position. The other great powers were shattered: Europe was in ruins, the Soviet Union had suffered staggering losses, Japan was devastated, Britain was exhausted and broke. The United States, by contrast...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>That choice took institutional form in the United Nations, founded in 1945 with strong American support - an attempt to build the kind of international body that the United States had refused to join after the last war, a forum where nations might resolve...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>That choice took institutional form in the United Nations, founded in 1945 with strong American support - an attempt to build the kind of international body that the United States had refused to join after the last war, a forum where nations might...</p></div>
-    </div>
-          </div>
-        </section>
+<header class="mast" hidden><div class="wrap">
+<div class="row"><a class="logo" href="index.html"><b>Promise &amp; Practice</b><span>Unit 5 · 1920–1945</span></a>
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6358" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><label class="sr" for="q">Search Unit 5</label><input id="q" type="search" autocomplete="off" placeholder="Search people, places, terms…"></div></div>
+<nav class="nav" aria-label="Unit 5 sections"><a href="index.html">Home</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="index.html#assignments">Assignments</a><a href="index.html#quizzes">Quizzes</a><a href="index.html#review">Exam Review</a><a href="timeline.html">Timeline</a><a href="images.html">Images</a><a href="flipbook/index.html">Flip-Book</a><a href="terms.html">Key Terms A–Z</a></nav>
+</div></header>
+<main id="main">
+<div class="deck-bar"><div class="wrap"><span class="count" aria-live="polite">01 / 27</span><span class="where"><b>Chapter 10</b> · Seeds of a New World</span>
+<a class="btn" href="flipbook/index.html#ch10" data-reader="10">Read it in the book</a><a class="btn" href="index.html">← Unit 5 hub</a></div></div>
+<div class="deck" data-deck="u5-ch10"><div class="slides">
+<section class="slide cover on" data-title="Seeds of a New World" aria-roledescription="slide"><img src="images/ch10_un-charter-signing.jpg" alt="A man signs a large book at a round table in front of a row of national flags while President Truman and other delegates stand watching." loading="lazy" style="--fp:50% 100%;--fw:50% 100%;--fh:50% 69%"><div class="sl-in"><span class="cover-kick">Unit 5 · Chapter 10 · Victory and After</span><span class="cover-rule"></span><h1>Seeds of a New World</h1><p class="cover-sub">The postwar order takes shape, 1945–1948</p><div class="dq"><span>Driving question</span><p>Why did wartime allies become rivals so soon after the war ended?</p></div><button type="button" class="btn primary" data-go="next-slide">Begin →</button></div><span class="cover-credit">Secretary of State Edward Stettinius signs the United Nations Charter in San Francisco as President Harry Truman (left) looks on — photograph by Nick Parrino, U.S. Office of War Information, June 26, 1945, No known copyright restrictions (National Archives)</span></section>
 
-        <section class="slide story-slide" data-title="The Cold War begins">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The Cold War begins</h2>
-          <p class="lede">But the grand hope of postwar harmony collided almost immediately with a hard reality: the two superpowers that had won the war together did not trust each other and did not want the same world. The United States and the Soviet Union had been allies of necessity against Hitler, but they were divided by...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual conflict-board" aria-label="The Cold War begins conflict visual">
-            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
-            <div class="pressure-bar b1"></div><div class="pressure-bar b2"></div><div class="pressure-bar b3"></div><div class="pressure-bar b4"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>But the grand hope of postwar harmony collided almost immediately with a hard reality: the two superpowers that had won the war together did not trust each other and did not want the same world. The United States and the Soviet Union had been allies of...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>The flashpoint was the fate of the nations the Soviet army had liberated from the Nazis in Eastern Europe. Stalin, determined never again to be invaded from the west, installed communist governments under Soviet control across the region, slamming down what...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>The flashpoint was the fate of the nations the Soviet army had liberated from the Nazis in Eastern Europe. Stalin, determined never again to be invaded from the west, installed communist governments under Soviet control across the region, slamming...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s1"><div class="sl-text"><span class="sl-kick ">Chapter 10 · Opening</span><p class="lede">In June 1945, in San Francisco, delegates from fifty countries signed the charter of a new organization, the United Nations. Its first words promised "to save succeeding generations from the scourge of war."</p><p>Germany had surrendered seven weeks earlier. Japan would surrender in two months. The United States was about to become the strongest nation in the world, and the alliance that had won the war was already coming apart.</p></div><figure class="sl-media"><img src="images/ch10_big-three-yalta.jpg" alt="Churchill, Roosevelt and Stalin sit side by side on a patio in heavy coats while military officers stand behind them." loading="lazy" style="--fp:50% 0%;--fw:50% 55%;--fh:50% 28%"><figcaption class="credit">The wartime allies at Yalta, months before they became rivals: Winston Churchill of Britain, President Franklin D. Roosevelt, and Joseph Stalin of the Soviet Union — photograph by the U.S. Army Signal Corps, February 1945, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
 
-        <section class="slide story-slide" data-title="The GI Bill and the uneven boom">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The GI Bill and the uneven boom</h2>
-          <p class="lede">At home, the returning soldiers came back to an America determined, this time, not to abandon them as it felt it had after the last war. The centerpiece was the GI Bill - a sweeping law that gave returning veterans extraordinary benefits: money for college and job training, and low-cost, government-backed...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual map-board" aria-label="The GI Bill and the uneven boom map visual">
-            <div class="map-land one"></div><div class="map-land two"></div><div class="map-land three"></div>
-            <div class="route-line"></div><div class="route-arrow"></div>
-            <div class="map-label left">claim</div><div class="map-label right">cost</div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>At home, the returning soldiers came back to an America determined, this time, not to abandon them as it felt it had after the last war. The centerpiece was the GI Bill - a sweeping law that gave returning veterans extraordinary benefits: money for college...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>But - and you can surely predict this by now - the ladder was not equally available to all. Like the New Deal before it, the GI Bill&#x27;s benefits, though written in race-neutral language, were delivered through a system riddled with racial discrimination. Black...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>But - and you can surely predict this by now - the ladder was not equally available to all. Like the New Deal before it, the GI Bill&#x27;s benefits, though written in race-neutral language, were delivered through a system riddled with racial...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s2"><div class="sl-text"><span class="sl-kick ">Chapter 10 · Opening</span><p>This chapter closes the unit. It covers the position of the United States in 1945, the start of the long rivalry with the Soviet Union, and what happened when twelve million servicemen came home.</p></div></div></section>
 
-        <section class="slide story-slide" data-title="Illinois: the color line in the suburbs">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>Illinois: the color line in the suburbs</h2>
-          <p class="lede">This national story played out with stark clarity in Illinois. Returning Illinois GIs used the GI Bill to flood into the universities and into the new suburbs ringing Chicago, building the prosperous, educated, homeowning middle-class life that the postwar boom made possible. The suburbs spread out across...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual map-board" aria-label="Illinois: the color line in the suburbs map visual">
-            <div class="map-land one"></div><div class="map-land two"></div><div class="map-land three"></div>
-            <div class="route-line"></div><div class="route-arrow"></div>
-            <div class="map-label left">claim</div><div class="map-label right">cost</div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>This national story played out with stark clarity in Illinois. Returning Illinois GIs used the GI Bill to flood into the universities and into the new suburbs ringing Chicago, building the prosperous, educated, homeowning middle-class life that the postwar...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>But Black veterans in Illinois were largely shut out of that suburban boom, locked out by exactly the mechanisms described above. Redlining marked Black Chicago neighborhoods as too &quot;risky&quot; for loans, and restrictive covenants - common across the Chicago...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>But Black veterans in Illinois were largely shut out of that suburban boom, locked out by exactly the mechanisms described above. Redlining marked Black Chicago neighborhoods as too &quot;risky&quot; for loans, and restrictive covenants - common across the...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="A world power" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s3"><div class="sl-text"><span class="sl-kick ">Chapter 10</span><h2>A world power</h2><p>In 1945 most of the world's industrial countries were in ruins. German and Japanese cities had been bombed flat. Britain was deeply in debt. The Soviet Union had lost about twenty-seven million people. The United States had not been invaded or bombed. Its factories produced about half of everything manufactured in the world, and it was the only country with the atomic bomb.</p></div></div></section>
 
-        <section class="slide lab-slide" data-title="WHO STARTED THE COLD WAR?">
-          <div class="slide-kicker">Be the Historian</div>
-          <h2>WHO STARTED THE COLD WAR?</h2>
-          <p class="lede">The question of who was responsible for the Cold War has been debated by historians for decades, and the debate itself reveals how interpretation works. There is no neutral, obvious answer.</p>
-          <div class="content-grid">
-            <div class="span-12 source-grid"><div class="source-card"><strong>The traditional view: the Soviets</strong><p>The traditional view: the Soviets. For many years, the standard interpretation blamed Soviet aggression - Stalin&#x27;s brutal domination of Eastern Europe, his betrayal of wartime promises, and the expansionist drive of a communist ideology bent on spreading...</p><button class="lab-btn" type="button" data-response="lab1_0">Use this evidence</button></div><div class="source-card"><strong>Lens 2</strong><p>The revisionist view: shared or American responsibility. Later historians complicated the picture, pointing to American actions that frightened the Soviets - the atomic monopoly, economic pressure, the encirclement of the USSR - and arguing that Stalin&#x27;s...</p><button class="lab-btn" type="button" data-response="lab1_1">Use this evidence</button></div></div>
-            <div class="span-12 prompt-box"><strong>Your Turn</strong><p>Your turn. Was the Cold War caused by Soviet aggression, American provocation, or a tragic spiral of mutual fear and misunderstanding in which both sides played a part? Notice that the same events can support very different interpretations depending on which side&#x27;s fears you take seriously. How would you weigh the evidence fairly, taking each superpower&#x27;s perspective into account, without simply excusing either?...</p></div>
-            <div class="span-12 preview" id="activityPreview1">Choose evidence. Then explain what it proves and what it leaves unresolved.</div>
-          </div>
-        </section>
+<section class="slide " data-title="A world power (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s4"><div class="sl-text"><span class="sl-kick ">Chapter 10 · A world power, continued</span><p>After the First World War, the United States had refused to join the League of Nations. This time it took the lead. It helped write the United Nations charter, and the Senate approved it by a vote of 89 to 2. The UN was given a Security Council in which five countries, including the United States and the Soviet Union, could each block any action. Supporters hoped it would settle disputes before they became wars. Skeptics doubted that an organization its strongest members could block would be able to stop them. The United States also helped set up new rules for world trade and currency, on the view that the trade wars of the 1930s had helped cause the fighting.</p></div></div></section>
 
-        <section class="slide exit-slide" data-title="Exit Claim">
-          <div class="slide-kicker">Synthesis</div>
-          <h2>What does Chapter 10 prove?</h2>
-          <p class="lede">Author&#x27;s note. I want to close this unit by pointing at a pattern you have now seen three times - in the New Deal, in the GI Bill, and in the postwar suburbs. Each was a genuine, enormous expansion of American opportunity, and each was delivered in a way that deliberately built white wealth while locking most Black Americans...</p>
-          <div class="content-grid">
-            <div class="span-7 activity-box">
-              <h3>Build a Deeper Claim</h3>
-              <div class="form-grid">
-                <label class="field-label">Promise<textarea id="promiseField" placeholder="What promise or ideal appears in this chapter?"></textarea></label>
-                <label class="field-label">Practice<textarea id="practiceField" placeholder="What reality complicates or contradicts it?"></textarea></label>
-                <label class="field-label">Evidence<textarea id="evidenceField" placeholder="Which event, law, document, person, or choice proves it?"></textarea></label>
-                <label class="field-label">Interpretation<textarea id="meaningField" placeholder="What should a historian conclude from this evidence?"></textarea></label>
-              </div>
-              <div class="preview" id="reflectionPreview">Your final claim will appear here as you type.</div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Carry Forward</h3><p>Coming next - Unit 6: the postwar world transformed - the affluent society and the Cold War&#x27;s fears, the explosive struggle for civil rights, the movements that remade America, and the long upheaval of the 1960s and early 1970s.</p></div>
-              <div class="info-card"><strong>Vocabulary</strong><div class="vocab-row"><span class="tag">superpower</span><span class="tag">United Nations</span><span class="tag">GI Bill</span><span class="tag">Cold War</span><span class="tag">containment</span><span class="tag">redlining</span><span class="tag">causation</span><span class="tag">significance</span></div></div>
-            </div>
-          </div>
-        </section></main>
-      <aside class="notebook" aria-live="polite">
-        <h2 id="notebookTitle">Opening</h2>
-        <p id="notebookText">Track the chapter's evidence before writing your claim.</p>
-        <div class="pulse-card"><strong>Current Task</strong><p id="taskText">Explain the opening conflict in one precise sentence.</p></div>
-        <div class="pulse-card"><strong>Evidence Checklist</strong>
-          <div class="mini-stat"><b>1</b><span>Name the promise being made.</span></div>
-          <div class="mini-stat"><b>2</b><span>Identify who benefits and who pays the cost.</span></div>
-          <div class="mini-stat"><b>3</b><span>Use one concrete event, document, law, or person.</span></div>
-        </div>
-      </aside>
-    </div>
-  </div>
-  <script>
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const navItems = Array.from(document.querySelectorAll(".nav-item"));
-    const progressFill = document.getElementById("progressFill");
-    const sectionCounter = document.getElementById("sectionCounter");
-    const phaseLabel = document.getElementById("phaseLabel");
-    const notebookTitle = document.getElementById("notebookTitle");
-    const notebookText = document.getElementById("notebookText");
-    const taskText = document.getElementById("taskText");
-    const responses = {"lab1_0": "The traditional view: the Soviets: The traditional view: the Soviets. For many years, the standard interpretation blamed Soviet aggression - Stalin's brutal domination of Eastern Europe, his betrayal of wartime promises, and the expansionist drive of a communist ideology bent on spreading worldwide. By this view, the United States was reacting...", "lab1_1": "Lens 2: The revisionist view: shared or American responsibility. Later historians complicated the picture, pointing to American actions that frightened the Soviets - the atomic monopoly, economic pressure, the encirclement of the USSR - and arguing that Stalin's moves in Eastern Europe were driven partly by a defensive..."};
-    const tasks = [
-      "Explain the opening conflict in one precise sentence.",
-      "Map the evidence path before choosing an interpretation.",
-      "Name the claim, evidence, and tension in this section.",
-      "Explain who benefits, who loses, and what changes.",
-      "Choose one historian lens and test what it proves.",
-      "Write a claim that uses evidence and admits complexity.",
-      "Connect this chapter to the unit's promise-versus-practice argument."
-    ];
-    let current = 0;
-    function activeInsight(slide) {
-      const lede = slide.querySelector(".lede");
-      return lede ? lede.textContent.trim() : "Track the chapter evidence before writing your claim.";
-    }
-    function updateSlide(index) {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
-      navItems.forEach((item, i) => {
-        item.classList.toggle("is-active", i === current);
-        item.setAttribute("aria-current", i === current ? "step" : "false");
-      });
-      const active = slides[current];
-      const title = active.dataset.title || `Section ${current + 1}`;
-      sectionCounter.textContent = `Section ${current + 1} of ${slides.length}`;
-      phaseLabel.textContent = title;
-      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-      notebookTitle.textContent = title;
-      notebookText.textContent = activeInsight(active);
-      taskText.textContent = tasks[Math.min(current, tasks.length - 1)];
-    }
-    navItems.forEach((item) => item.addEventListener("click", () => updateSlide(Number(item.dataset.slide))));
-    document.getElementById("prevBtn").addEventListener("click", () => updateSlide(current - 1));
-    document.getElementById("nextBtn").addEventListener("click", () => updateSlide(current + 1));
-    document.querySelectorAll(".lab-btn").forEach((button) => {
-      button.addEventListener("click", () => {
-        const slide = button.closest(".slide");
-        slide.querySelectorAll(".lab-btn").forEach((btn) => btn.classList.remove("is-selected"));
-        button.classList.add("is-selected");
-        const preview = slide.querySelector(".preview");
-        preview.textContent = responses[button.dataset.response] || "Use this evidence in your response.";
-      });
-    });
-    const fields = ["promiseField", "practiceField", "evidenceField", "meaningField"].map((id) => document.getElementById(id)).filter(Boolean);
-    const reflectionPreview = document.getElementById("reflectionPreview");
-    function updateReflection() {
-      if (!reflectionPreview) return;
-      const values = fields.map((field) => field.value.trim());
-      if (values.every((value) => !value)) {
-        reflectionPreview.textContent = "Your final claim will appear here as you type.";
-        return;
-      }
-      const [promise, practice, evidence, meaning] = values;
-      reflectionPreview.textContent = `Final claim: The promise was ${promise || "a national ideal"}. In practice, ${practice || "the chapter shows a conflict over power"}. The clearest evidence is ${evidence || "one event or document from the chapter"}. A historian should conclude ${meaning || "that crisis, depression, and war changed the meaning of American power"}.`;
-    }
-    fields.forEach((field) => field.addEventListener("input", updateReflection));
-    updateSlide(0);
-  </script>
+<section class="slide " data-title="A world power (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s5"><div class="sl-text"><span class="sl-kick ">Chapter 10 · A world power, continued</span><p>American forces occupied both defeated enemies. In Japan, General MacArthur governed for more than six years. Under his direction Japan adopted a new constitution that gave up the right to make war, gave women the vote, and kept the emperor as a symbol without power. Germany was divided into four zones, run by the United States, Britain, France and the Soviet Union, and so was its capital, Berlin, which lay deep inside the Soviet zone.</p></div></div></section>
+
+<section class="slide " data-title="A world power (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s6"><div class="sl-text"><span class="sl-kick ">Chapter 10 · A world power, continued</span><p>In 1948 the United Nations adopted a Universal Declaration of Human Rights, a list of rights that it said belonged to every person. Eleanor Roosevelt led the committee that wrote it. The declaration has no power to bind any government. The Soviet Union and several other countries declined to vote for it.</p></div></div></section>
+
+<section class="slide " data-title="The Cold War begins" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s7"><div class="sl-text"><span class="sl-kick ">Chapter 10</span><h2>The Cold War begins</h2><p class="lede">The United States and the Soviet Union had been allies only because both were fighting Hitler. One was a democracy with a market economy. The other was a one-party Communist state whose founding doctrine held that communism would in time replace capitalism everywhere.</p><p>The first disputes were over Eastern Europe. At a meeting in early 1945, Stalin had promised free elections in Poland and the other countries his army was taking from the Germans. The elections were not free. Between 1945 and 1948, with Soviet troops present, Communist parties took control of Poland, Romania, Bulgaria, Hungary and Czechoslovakia, and Soviet-occupied eastern Germany. Opposition leaders were jailed, exiled or killed. In March 1946, speaking in Fulton, Missouri, with President Truman beside him, Winston Churchill said that "an iron curtain has descended across the Continent."</p></div><figure class="sl-media"><img src="images/ch10_truman-churchill-fulton.jpg" alt="Seen from above, a crowd lines a street as an open black limousine carrying Truman and Churchill passes in a parade." loading="lazy"><figcaption class="credit">President Truman and Winston Churchill ride through Fulton, Missouri, on the day Churchill gave his &quot;Iron Curtain&quot; speech — photograph by the U.S. Secret Service, March 5, 1946, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
+
+<section class="slide " data-title="The Cold War begins (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s8"><div class="sl-text"><span class="sl-kick ">Chapter 10 · The Cold War begins, continued</span><p class="lede">Soviet leaders described their actions as self-defense. Russia had been invaded from the west twice in thirty years, and they said they needed friendly governments on their border.</p><p>American policy took shape over the next two years. An American diplomat in Moscow, George Kennan, argued that Soviet leaders would push outward wherever they met no resistance and would pull back where they did. He proposed "containment": holding the line patiently without starting a war. In 1947 Truman asked Congress for aid to Greece and Turkey and said the United States would support free peoples resisting takeover. In 1948 Congress approved the Marshall Plan, about $13 billion to help rebuild Western Europe. The aid was offered to the Soviet Union and Eastern Europe too. Stalin refused it and made the countries he controlled refuse. That June, the Soviets closed the roads and railways into the western half of Berlin. For eleven months American and British planes flew in food and coal until the blockade was lifted.</p></div></div></section>
+
+<section class="slide " data-title="The Cold War begins (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s9"><div class="sl-text"><span class="sl-kick ">Chapter 10 · The Cold War begins, continued</span><p>Americans debated these steps. Senator Robert Taft of Ohio, a leading Republican, warned that the commitments would be costly, would have no clear limit, and would give presidents too much power. Henry Wallace, who had been Roosevelt's vice president, said the policy was too hostile and that the two powers could cooperate. Most members of both parties voted for the aid programs.</p></div></div></section>
+
+<section class="slide " data-title="The Cold War begins (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s10"><div class="sl-text"><span class="sl-kick ">Chapter 10 · The Cold War begins, continued</span><p>The atomic bomb was part of the rivalry from the start. In 1946 the United States proposed at the United Nations that an international agency control all atomic materials, with inspections in every country, after which it would give up its own bombs. The Soviet Union refused, objecting to inspections and to a plan that left America's bombs in place until the end. It proposed instead that all atomic weapons be banned first. Neither side accepted the other's order of steps. The Soviet Union tested its own bomb in 1949, years sooner than most American experts had predicted. Soviet agents inside the wartime project had passed along its designs.</p></div></div></section>
+
+<section class="slide " data-title="The Cold War begins (5)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s11"><div class="sl-text"><span class="sl-kick ">Chapter 10 · The Cold War begins, continued</span><p>The rivalry was called the Cold War because the two powers did not fight each other directly. It lasted more than forty years.</p></div></div></section>
+
+<section class="slide bth-slide" id="bth-how-the-cold-war-began" data-title="Be the Historian: How the Cold War Began" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s12"><div class="sl-text"><span class="sl-kick ">Be the Historian</span><h2>How the Cold War Began</h2><p>Historians have explained the start of the Cold War in different ways, and the explanations have changed as new evidence appeared.</p><p><strong>The first view (1950s).</strong> The Soviet Union caused it by breaking its promises and imposing Communist governments on Eastern Europe. The United States responded.</p><p><strong>A second view (1960s and 1970s).</strong> American actions also frightened the Soviets: the atomic bomb, the cutoff of wartime aid, the push for open markets. Stalin's aims were mainly defensive. Both sides share responsibility.</p><p><strong>A third view (since the 1990s).</strong> After the Soviet Union ended in 1991, some of its records were opened. Many historians who read them concluded that Stalin's own beliefs and methods made a lasting partnership impossible, while still faulting particular American choices.</p><p><strong>Your turn.</strong> Why would historians writing in different decades reach different conclusions? What kind of evidence became available in the 1990s that earlier historians did not have? Which view do the facts in this chapter fit best, and what would you want to read before deciding?</p><p class="no-print" style="font:600 15px var(--sans)">Ready to practice? <a href="assignments/ch10.html">Open the Chapter 10 assignment →</a></p></div></div></section>
+
+<section class="slide " data-title="Coming home" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s13"><div class="sl-text"><span class="sl-kick ">Chapter 10</span><h2>Coming home</h2><p class="lede">Within a year of Japan's surrender, most of the twelve million men and women in uniform were civilians again. Many experts expected mass unemployment. It did not happen. Families spent their wartime savings on the cars, appliances and houses they had gone without, and factories switched back to making them.</p><p>The change was not smooth. When wartime price controls ended in 1946, prices rose by almost a fifth in a year. Workers whose wages had been held down struck in record numbers, in steel, autos, coal and railroads. In 1947 Congress passed the Taft-Hartley Act over Truman's veto. It kept the right to organize but banned some union practices and let states pass laws against requiring union membership. Unions called it unfair. Its supporters said it restored balance between unions and employers.</p></div></div></section>
+
+<section class="slide " data-title="Coming home (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s14"><div class="sl-text"><span class="sl-kick ">Chapter 10 · Coming home, continued</span><p>The election of 1948 turned on these postwar questions. That July, President Truman ordered the armed forces to end segregation and asked Congress for civil rights laws. Southern delegates walked out of the Democratic convention and ran their own candidate, Strom Thurmond of South Carolina, on a platform of keeping segregation. Henry Wallace ran as well, drawing off voters who thought Truman too hard on the Soviet Union. With his party split three ways, nearly every poll and newspaper expected the Republican, Governor Thomas Dewey of New York, to win easily. Truman traveled more than 20,000 miles by train, speaking from the rear platform in town after town, and won.</p></div></div></section>
+
+<section class="slide " data-title="Coming home (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s15"><div class="sl-text"><span class="sl-kick ">Chapter 10 · Coming home, continued</span><p>The years after the war also brought the largest rise in births in the country's history. About 3.4 million babies were born in 1946, a fifth more than the year before, and the number kept climbing for a decade. Those children would crowd the schools of the 1950s and come of age in the 1960s, where Unit 6 will meet them.</p></div></div></section>
+
+<section class="slide " data-title="Coming home (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s16"><div class="sl-text"><span class="sl-kick ">Chapter 10 · Coming home, continued</span><p>The most important law for veterans was the Servicemen's Readjustment Act of 1944, known as the GI Bill. The American Legion, a veterans' organization, wrote most of it, and Congress passed it without a single vote against. It offered veterans payments while they looked for work, tuition and living costs for college or job training, and government-backed loans to buy a home, farm or business. About eight million veterans used the schooling benefit, more than two million of them at colleges. Millions bought homes with the loans. Builders put up whole new suburbs of small houses on what had been farmland.</p></div></div></section>
+
+<section class="slide " data-title="Coming home (5)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s17"><div class="sl-text"><span class="sl-kick ">Chapter 10 · Coming home, continued</span><p>The benefits were written for all veterans. They were delivered through local colleges, local banks and local offices, and results differed by place and by race. In the South, Black veterans could attend only the Black colleges, which had far fewer places than there were applicants. Banks decided who got a loan, and many would not lend to Black veterans. Federal lending guidelines of the time rated neighborhoods with Black residents as poor risks, a practice later called redlining. Many deeds contained clauses forbidding sale to Black buyers, and many new suburbs sold only to white families. Outside the South, large numbers of Black veterans did use the schooling benefits, and historians disagree about how to weigh those gains against the barriers. In 1948 the Supreme Court ruled that courts could not enforce the deed clauses, though sellers could still follow them by choice.</p></div></div></section>
+
+<section class="slide " data-title="Coming home (6)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s18"><div class="sl-text"><span class="sl-kick ">Chapter 10 · Coming home, continued</span><p>Because a house is the main thing most families own and pass on, some economists trace part of today's difference in family wealth between Black and white households to this period. How large a part is debated.</p></div></div></section>
+
+<section class="slide ill-slide" id="illinois-veterans-suburbs-and-housing" data-title="Illinois: veterans, suburbs and housing" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s19"><div class="sl-text"><span class="sl-kick green">Illinois Lens</span><h2>Illinois: veterans, suburbs and housing</h2><p class="lede">Illinois veterans used the GI Bill by the hundreds of thousands. The University of Illinois had so many applicants that in 1946 it opened a two-year branch on Chicago's Navy Pier, where classes met in a building that stretched half a mile into the lake.</p><p>Housing was the hardest problem. Almost nothing had been built for fifteen years, and Chicago had tens of thousands of veterans' families doubled up with relatives. In 1948, on farmland thirty miles south of the Loop, a developer opened Park Forest, a planned town of rental townhouses and small homes built for veterans. Other suburbs grew quickly to the north, west and south, including in Lake County.</p></div></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: veterans, suburbs and housing (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s20"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p>Black veterans faced a narrower market. Federal lending maps had marked most of Chicago's Black neighborhoods as poor risks, and deed restrictions covered much of the city and suburbs. A Chicago case about those restrictions had reached the Supreme Court in 1940. In 1946, when the city placed a few Black veterans' families in temporary housing near the airport on the Southwest Side, crowds of white residents gathered for days to force them out, and the families left. Most Black Chicagoans continued to live on the South and West Sides, where the same number of buildings held many more people than before the war.</p></div><figure class="sl-media"><img src="images/ch10_chicago-black-population-map.jpg" alt="An outline map of Chicago with most of the city left white and a narrow band of dark shaded squares running down the South Side." loading="lazy"><figcaption class="credit">Federal housing map of Chicago showing, census tract by census tract, where Black residents lived in 1934; the dark strip is the South Side — map by the Federal Housing Administration, 1934, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: veterans, suburbs and housing (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s21"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p>Three other Illinois items close the unit. The <i>Chicago Tribune</i> was so sure of the 1948 result that its early edition on election night carried the headline "Dewey Defeats Truman." Truman held up a copy for photographers two days later. The secret wartime laboratory at the University of Chicago was reorganized in 1946 as Argonne National Laboratory, in the suburbs southwest of the city, and turned to research on peaceful uses of atomic energy. And in 1949 Chicago named its new airport at Orchard Place for Edward "Butch" O'Hare, a Navy pilot who had won the Medal of Honor in 1942 and was killed in action the following year.</p></div></div></section>
+
+<section class="slide " data-title="Summing up" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s22"><div class="sl-text"><span class="sl-kick ">Chapter 10 · Summing up</span><p>Unit 5 began in 1920 and ends in 1948. In those years the United States went through its greatest boom to that time, its worst depression, and the largest war in history. The federal government grew from a small part of national life to a large one, and Americans argued, and still argue, about how large it should be. The country ended the period as the strongest in the world, in a new kind of contest with the Soviet Union, with a growing economy and with questions about housing, work and equal treatment that had not been settled.</p></div></div></section>
+
+<section class="slide " data-title="Summing up (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch10s23"><div class="sl-text"><span class="sl-kick ">Chapter 10 · Summing up</span><p>Unit 6 follows those threads from 1945 to 1975.</p></div></div></section>
+
+<section class="slide wb-slide" id="word-builder" data-title="Word Builder" aria-roledescription="slide"><div class="sl-in" data-hl="ch10wb"><div class="go-head"><span class="sl-kick">Chapter 10 · Word Builder</span><h2>Break the big words apart</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Long words are built from smaller parts. Learn the parts and you can figure out words you have never seen.</p></div><div class="wb"><div class="wb-row"><h3>containment</h3><div class="wb-parts"><span class="wb-part"><b>contain</b><i>to hold in</i></span><span class="wb-part"><b>-ment</b><i>the act of</i></span></div><p class="wb-mean"><strong>So it means:</strong> Holding something inside a line so it does not spread.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">contención</span></span><span><b>Same family:</b> contain · container · contained</span></p></div><div class="wb-row"><h3>superpower</h3><div class="wb-parts"><span class="wb-part"><b>super-</b><i>above, greater than</i></span><span class="wb-part"><b>power</b><i>strength</i></span></div><p class="wb-mean"><strong>So it means:</strong> A country far stronger than most others.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">superpotencia</span></span><span><b>Same family:</b> superhuman · supermarket · powerful</span></p></div><div class="wb-row"><h3>postwar</h3><div class="wb-parts"><span class="wb-part"><b>post-</b><i>after</i></span><span class="wb-part"><b>war</b><i>a time of fighting</i></span></div><p class="wb-mean"><strong>So it means:</strong> After a war. In this chapter, the years after 1945.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">posguerra</span></span><span><b>Same family:</b> prewar · wartime · postpone</span></p></div></div></div></section>
+
+<section class="slide " id="vocabulary" data-title="Vocabulary" aria-roledescription="slide"><div class="sl-in" data-hl="ch10voc"><div class="go-head"><span class="sl-kick">Chapter 10 · Words to know</span><h2>Vocabulary</h2></div><div class="terms-list"><div><b><a href="terms.html#t-superpower">superpower</a></b><span>A country far stronger than most others, able to shape events around the world. The United States came out of the war the strongest country in the world.</span></div><div><b><a href="terms.html#t-united-nations">United Nations</a></b><span>An organization of countries created in 1945. Its supporters hoped it would settle disputes before they became wars.</span></div><div><b><a href="terms.html#t-gi-bill">GI Bill</a></b><span>A 1944 law for veterans. It offered payments while they looked for work, money for college or job training, and government-backed loans to buy a home, farm or business.</span></div><div><b><a href="terms.html#t-cold-war">Cold War</a></b><span>The long rivalry between the United States and the Soviet Union after the Second World War. It was called cold because the two powers did not fight each other directly.</span></div><div><b><a href="terms.html#t-containment">containment</a></b><span>The American policy of holding the line against Soviet expansion patiently, without starting a war.</span></div><div><b><a href="terms.html#t-redlining">redlining</a></b><span>A later name for the practice of rating neighborhoods with Black residents as poor risks for home loans.</span></div><div><b><a href="terms.html#t-causation">causation</a></b><span>The study of why things happen. Most events have more than one cause, and historians weigh which causes mattered most.</span></div><div><b><a href="terms.html#t-significance">significance</a></b><span>How important something is. Historians ask what it changed, how many people it affected, and how long its effects lasted.</span></div></div><p class="note-small"><strong>Author's note.</strong> Several subjects ran through this whole unit: how large the federal government should be, how the country should deal with the rest of the world, and how different groups of Americans fared. Pick one and trace it from Chapter 1 to Chapter 10. Write down what changed, what stayed the same, and what people disagreed about at each point. That exercise is the best review for this unit, and it is how historians find the shape of a period.</p></div></section>
+
+<section class="slide " id="go-deeper" data-title="Go deeper" aria-roledescription="slide"><div class="sl-in"><div class="go-head"><span class="sl-kick">Chapter 10 · Go deeper</span><h2>Investigations and practice</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Do the assignment, then open a deep dive.</p></div><div class="go-grid"><a class="card" href="assignments/ch10.html"><img src="images/ch10_big-three-yalta.jpg" alt="Churchill, Roosevelt and Stalin sit side by side on a patio in heavy coats while military officers stand behind them." loading="lazy" style="--fp:50% 0%;--fw:50% 55%;--fh:50% 28%"><div class="body"><span class="lbl green">Assignment · Ch 10</span><span class="t">How the Cold War Began</span><span class="d">Put in order + whose action was it + match the historians&#x27; views + short writing · opens on its own page</span></div></a>
+<a class="card" href="quizzes/victory.html"><img src="images/ch8_tuskegee-airmen.jpg" alt="Five Black pilots in flight gear crouch and sit together under the wing of a fighter plane on an airfield." loading="lazy" style="--fp:50% 17%;--fw:50% 100%;--fh:50% 46%"><div class="body"><span class="lbl gold">Quiz</span><span class="t">Victory and Its Limits Quiz</span><span class="d">10 questions</span></div></a>
+</div><p style="margin:0"><a class="btn" href="index.html#chapters">← Back to the Unit 5 hub</a></p></div></section>
+
+</div>
+<div class="deck-nav no-print"><button type="button" class="arrow" data-go="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-label="Slides"></div><button type="button" class="arrow" data-go="next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="kbd-hint no-print">Use the arrows, the dots, or the ← → keys on your keyboard. On a tablet, swipe.</p></div>
+
+</main>
+<footer class="rights"><div class="wrap">© 2026 ShadowDog Digital Studios. All Rights Reserved.</div></footer>
+<script src="assets/search.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/sds.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/watermark.js"></script>
+<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})})();</script>
 </body>
 </html>

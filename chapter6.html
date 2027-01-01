@@ -1,489 +1,95 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unit 5 Chapter 6: A World at War</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0d0c0b;
-      --ink: #f7f0e4;
-      --muted: #cfc4b6;
-      --quiet: #948779;
-      --line: rgba(255,255,255,.15);
-      --gold: #efb84f;
-      --amber: #efb84f;
-      --teal: #78c9a0;
-      --mint: #78c9a0;
-      --coral: #d95f4f;
-      --red: #d95f4f;
-      --green: #9fbd65;
-      --blue: #6bb1df;
-      --panel: rgba(18,15,13,.84);
-      --panel-strong: rgba(27,21,18,.94);
-      --paper: #eadfc4;
-      --ink-dark: #241b12;
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; width: 100%; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-    }
-    button, textarea { font: inherit; color: inherit; }
-    h1, h2, h3, p { margin-top: 0; }
-    .app {
-      min-height: 100vh;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(239,198,91,.16), transparent 30%),
-        linear-gradient(225deg, rgba(79,199,183,.13), transparent 34%),
-        linear-gradient(180deg, #0d0c0b, #1d1713 58%, #080807);
-    }
-    .app::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 70px 70px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 82%);
-    }
-    .topbar {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(300px, 1.2fr) minmax(220px, .8fr) auto;
-      gap: 16px;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(13,12,11,.86);
-      backdrop-filter: blur(18px);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 54px;
-      height: 54px;
-      flex: 0 0 auto;
-      border: 2px solid rgba(255,255,255,.62);
-      border-radius: 8px;
-      color: #17120a;
-      background: linear-gradient(135deg, var(--amber), var(--mint));
-      font-weight: 950;
-    }
-    .eyebrow { display: block; color: var(--gold); font-size: 12px; font-weight: 950; text-transform: uppercase; }
-    h1 { margin-bottom: 0; font-size: 21px; line-height: 1.12; letter-spacing: 0; }
-    .meter-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 850; }
-    .phase { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
-    .progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.12); }
-    .progress-fill { width: 10%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--amber), var(--mint), var(--blue)); transition: width .35s ease; }
-    .top-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; }
-    .icon-btn, .link-btn {
-      display: inline-grid;
-      place-items: center;
-      min-width: 42px;
-      min-height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255,255,255,.08);
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform .16s ease, background .16s ease, border-color .16s ease;
-    }
-    .link-btn { padding: 0 12px; color: var(--ink); font-weight: 900; font-size: 13px; }
-    .icon-btn:hover, .icon-btn:focus-visible, .link-btn:hover, .link-btn:focus-visible { transform: translateY(-1px); border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.14); outline: none; }
-    .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .shell {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 264px minmax(0, 1fr) 318px;
-      gap: 14px;
-      height: calc(100vh - 83px);
-      padding: 14px;
-      min-height: 0;
-    }
-    .rail, .notebook, .stage {
-      min-height: 0;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 60px rgba(0,0,0,.24);
-    }
-    .rail { padding: 12px; }
-    .rail-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; }
-    .lesson-nav { display: grid; gap: 10px; }
-    .nav-item { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; width: 100%; min-height: 58px; padding: 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: var(--ink); background: rgba(255,255,255,.055); cursor: pointer; text-align: left; }
-    .nav-item:hover, .nav-item:focus-visible, .nav-item.is-active { border-color: rgba(239,198,91,.78); background: rgba(239,198,91,.12); outline: none; }
-    .nav-num { display: grid; place-items: center; width: 40px; height: 34px; border-radius: 8px; color: #17120a; background: linear-gradient(135deg, var(--gold), #f5d97c); font-weight: 950; }
-    .nav-copy { display: grid; gap: 2px; min-width: 0; }
-    .nav-copy strong { overflow-wrap: anywhere; font-size: 13px; line-height: 1.1; }
-    .nav-copy span { color: var(--muted); font-size: 12px; line-height: 1.15; }
-    .stage { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025)), rgba(10,11,10,.78); }
-    .slide { display: none; min-height: 100%; padding: 48px; animation: slideIn .28s ease both; }
-    .slide.is-active { display: block; }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .slide-kicker { margin-bottom: 16px; color: var(--gold); font-size: 13px; font-weight: 950; text-transform: uppercase; }
-    .slide h2 { max-width: 940px; margin-bottom: 16px; font-size: clamp(36px, 5.7vw, 64px); line-height: 1; letter-spacing: 0; }
-    .lab-slide h2, .path-slide h2 { max-width: 980px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; }
-    .lede { max-width: 880px; color: var(--muted); font-size: clamp(18px, 2vw, 23px); line-height: 1.45; }
-    .content-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
-    .span-12 { grid-column: span 12; } .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; }
-    .stack { display: grid; gap: 12px; align-content: start; }
-    .callout, .info-card, .source-card, .activity-box, .preview, .prompt-box, .mini-lab, .path-step {
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 8px;
-      background: rgba(255,255,255,.055);
-      box-shadow: 0 18px 42px rgba(0,0,0,.18);
-      padding: 16px;
-    }
-    .callout, .prompt-box { border-color: rgba(239,198,91,.32); background: linear-gradient(135deg, rgba(239,198,91,.14), rgba(255,255,255,.045)); }
-    .callout h3, .info-card strong, .source-card strong, .activity-box h3, .prompt-box strong, .mini-lab strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 15px; line-height: 1.2; }
-    .callout p, .info-card p, .source-card p, .prompt-box p, .mini-lab span { margin-bottom: 0; color: var(--muted); line-height: 1.45; }
-    .hero-board, .visual { position: relative; min-height: 360px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: linear-gradient(135deg, rgba(219,115,95,.13), rgba(79,199,183,.1)), rgba(255,255,255,.045); }
-    .hero-path, .route-line, .time-line { position: absolute; left: 10%; right: 10%; top: 50%; height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.8s ease-in-out infinite; }
-    @keyframes pulseLine { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-    .hero-node { position: absolute; width: 215px; padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(8,10,10,.82); box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .hero-node strong { display: block; color: var(--gold); margin-bottom: 6px; }
-    .hero-node span { color: var(--muted); font-size: 13px; line-height: 1.35; }
-    .hero-node.one { left: 8%; top: 14%; } .hero-node.two { right: 8%; top: 34%; } .hero-node.three { left: 22%; bottom: 10%; }
-    .path-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .path-step { display: grid; grid-template-columns: 42px 1fr; gap: 10px; align-items: center; min-height: 70px; }
-    .path-step b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: #17120a; background: var(--teal); }
-    .path-step span { color: var(--muted); line-height: 1.25; }
-    .map-land { position: absolute; width: 110px; height: 90px; border-radius: 8px; background: rgba(239,198,91,.7); box-shadow: 0 16px 34px rgba(0,0,0,.24); }
-    .map-land.one { left: 10%; top: 18%; } .map-land.two { right: 12%; top: 30%; background: rgba(79,199,183,.72); } .map-land.three { left: 36%; bottom: 16%; background: rgba(219,115,95,.72); }
-    .route-line { transform: rotate(-8deg); } .route-arrow { position: absolute; left: 48%; top: 42%; width: 18px; height: 18px; border-top: 4px solid var(--ink); border-right: 4px solid var(--ink); transform: rotate(45deg); animation: arrowMove 2.6s ease-in-out infinite; }
-    @keyframes arrowMove { 0%,100% { translate: -18px 8px; opacity: .45; } 50% { translate: 26px 0; opacity: 1; } }
-    .map-label { position: absolute; padding: 8px 10px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; font-size: 12px; }
-    .map-label.left { left: 8%; bottom: 12%; } .map-label.right { right: 8%; top: 12%; background: var(--coral); }
-    .pressure-bar { position: absolute; bottom: 0; width: 16%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--coral), rgba(219,115,95,.22)); animation: barRise 2.2s ease-in-out infinite; }
-    .b1 { left: 12%; height: 30%; } .b2 { left: 32%; height: 62%; animation-delay: .2s; } .b3 { left: 52%; height: 45%; background: linear-gradient(180deg, var(--gold), rgba(239,198,91,.2)); animation-delay: .4s; } .b4 { left: 72%; height: 78%; background: linear-gradient(180deg, var(--teal), rgba(79,199,183,.2)); animation-delay: .6s; }
-    @keyframes barRise { 0%,100% { transform: scaleY(.9); opacity: .65; } 50% { transform: scaleY(1); opacity: 1; } }
-    .spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 30px var(--gold); animation: spark 1.8s ease-in-out infinite; }
-    .s1 { left: 18%; top: 22%; } .s2 { left: 58%; top: 18%; animation-delay: .35s; } .s3 { right: 20%; top: 44%; animation-delay: .7s; }
-    @keyframes spark { 0%,100% { scale: .7; opacity: .45; } 50% { scale: 1.2; opacity: 1; } }
-    .paper-sheet { position: absolute; left: 12%; top: 12%; width: 50%; min-height: 72%; padding: 18px; border-radius: 8px; color: var(--ink-dark); background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(39,32,22,.13) 31px 32px), var(--paper); box-shadow: 0 18px 44px rgba(0,0,0,.32); transform: rotate(-2deg); }
-    .paper-sheet strong { display: block; margin-bottom: 12px; font-size: 20px; }
-    .paper-sheet span { display: block; margin-top: 10px; font-weight: 800; }
-    .stamp { position: absolute; right: 12%; bottom: 16%; padding: 18px; border: 3px solid var(--coral); border-radius: 8px; color: var(--coral); font-weight: 950; text-transform: uppercase; transform: rotate(8deg); }
-    .speech { position: absolute; max-width: 190px; padding: 14px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .speech.one { left: 10%; top: 18%; } .speech.two { right: 12%; top: 38%; background: var(--teal); } .speech.three { left: 30%; bottom: 12%; background: var(--coral); }
-    .sound-line { position: absolute; left: 12%; right: 12%; top: 52%; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.4s ease-in-out infinite; }
-    .field-row { position: absolute; left: 8%; right: 8%; height: 36px; border-radius: 999px; background: repeating-linear-gradient(90deg, rgba(139,194,109,.85) 0 18px, rgba(239,198,91,.55) 18px 28px); animation: fieldMove 3.6s linear infinite; }
-    .field-row:nth-child(1) { top: 22%; } .field-row:nth-child(2) { top: 42%; animation-delay: .4s; } .field-row:nth-child(3) { top: 62%; animation-delay: .8s; }
-    @keyframes fieldMove { from { background-position: 0 0; } to { background-position: 56px 0; } }
-    .ledger-strip { position: absolute; left: 10%; right: 10%; bottom: 12%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .ledger-strip span { display: grid; place-items: center; min-height: 46px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; }
-    .pillar { position: absolute; bottom: 20%; width: 70px; height: 190px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--paper), rgba(239,227,198,.65)); animation: cardFloat 3s ease-in-out infinite; }
-    .p1 { left: 22%; } .p2 { left: 43%; animation-delay: .35s; } .p3 { left: 64%; animation-delay: .7s; }
-    .foundation { position: absolute; left: 16%; right: 16%; bottom: 12%; min-height: 48px; display: grid; place-items: center; border-radius: 8px; color: #17120a; background: var(--teal); font-weight: 950; text-transform: uppercase; }
-    @keyframes cardFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .time-line { top: 48%; } .time-dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 24px rgba(239,198,91,.4); animation: spark 2.2s ease-in-out infinite; }
-    .d1 { left: 18%; top: 43%; } .d2 { left: 48%; top: 43%; animation-delay: .35s; } .d3 { right: 18%; top: 43%; animation-delay: .7s; }
-    .time-card { position: absolute; left: 28%; right: 28%; bottom: 14%; display: grid; place-items: center; min-height: 64px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; }
-    .source-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .source-card { display: grid; gap: 10px; min-height: 220px; align-content: start; }
-    .lab-btn { justify-self: start; min-height: 38px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; color: #17120a; background: var(--gold); cursor: pointer; font-weight: 900; }
-    .lab-btn:hover, .lab-btn:focus-visible, .lab-btn.is-selected { background: var(--teal); outline: none; }
-    .preview { color: var(--ink); background: rgba(79,199,183,.1); line-height: 1.5; min-height: 70px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .field-label { display: grid; gap: 7px; color: var(--gold); font-size: 13px; font-weight: 900; }
-    textarea { width: 100%; min-height: 82px; resize: vertical; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 10px; color: var(--ink); background: rgba(0,0,0,.24); outline: none; }
-    textarea:focus { border-color: rgba(79,199,183,.8); box-shadow: 0 0 0 3px rgba(79,199,183,.14); }
-    .vocab-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { display: inline-flex; align-items: center; min-height: 32px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.06); font-size: 12px; font-weight: 850; }
-    .notebook { padding: 18px; }
-    .notebook h2 { margin-bottom: 10px; color: var(--gold); font-size: 22px; line-height: 1.15; }
-    .notebook p { color: var(--muted); line-height: 1.46; }
-    .pulse-card { padding: 13px; margin-top: 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.055); }
-    .pulse-card strong { display: block; margin-bottom: 8px; color: var(--ink); }
-    .mini-stat { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; margin-top: 10px; }
-    .mini-stat b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; color: #17120a; background: var(--teal); font-size: 18px; }
-    .mini-stat span { color: var(--muted); font-size: 13px; line-height: 1.3; }
-    @media (max-width: 1180px) {
-      .topbar { grid-template-columns: minmax(240px, 1fr) minmax(200px, 1fr); align-items: start; }
-      .top-controls { grid-column: 1 / -1; justify-content: flex-start; }
-      .shell { height: calc(100vh - 132px); }
-      .shell { grid-template-columns: 224px minmax(0, 1fr); }
-      .notebook { display: none; }
-      .span-7, .span-5 { grid-column: span 12; }
-      .source-grid, .path-board { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 820px) {
-      .app { overflow: auto; }
-      .topbar { grid-template-columns: 1fr; gap: 10px; }
-      .top-controls { justify-content: flex-start; flex-wrap: wrap; }
-      .shell { height: auto; min-height: 0; grid-template-columns: 1fr; }
-      .rail { overflow-x: auto; overflow-y: hidden; }
-      .lesson-nav { grid-auto-flow: column; grid-auto-columns: 210px; }
-      .stage { overflow: visible; }
-      .slide { min-height: 0; padding: 20px; }
-      .content-grid, .form-grid { grid-template-columns: 1fr; }
-      .content-grid > * { grid-column: span 12; }
-      h1 { font-size: 18px; }
-      .phase { max-width: 100%; }
-      .slide h2, .lab-slide h2, .path-slide h2 { font-size: 32px; }
-      .lede { font-size: 18px; }
-      .hero-board, .visual { min-height: 310px; }
-      .hero-node { position: relative; inset: auto !important; width: auto; margin: 10px; }
-      .hero-path { opacity: .4; }
-      .source-card { min-height: 0; }
-      .paper-sheet { position: relative; left: auto; top: auto; width: auto; min-height: 220px; margin: 14px; transform: none; }
-      .stamp { right: 18px; bottom: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 ShadowDog Digital Studios. All Rights Reserved.">
+<!-- sds:SDS-U5-STUDENT-20261220:c24a16938925e118 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="ShadowDog Digital Studios">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12z' fill='%23B1442F'/%3E%3C/svg%3E">
+<title>Chapter 6: A World at War — Promise &amp; Practice</title>
+<link rel="stylesheet" href="assets/sds.css">
+<style>#sds-lock{background-image:url(images/ch3_migrant-mother.jpg)}:root{--lock-credit:'"Migrant Mother": Florence Owens Thompson, a 32-year-old pea picker and mother of seven, in Nipomo, California — photograph by Dorothea Lange, March 1936, No known copyright restrictions (Library of Congress)'}</style>
+
 </head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand"><div class="mark">U5</div><div><span class="eyebrow">Crisis & Conflict</span><h1>Chapter 6: A World at War</h1></div></div>
-      <div class="meter" aria-live="polite">
-        <div class="meter-row"><span id="sectionCounter">Section 1 of 8</span><span class="phase" id="phaseLabel">Opening</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-      <div class="top-controls">
-        <a class="link-btn" href="index.html">Unit Home</a>
-        <a class="link-btn" href="chapter5.html">Previous</a>
-        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
-        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></button>
-        <a class="link-btn" href="chapter7.html">Next</a>
-      </div>
-    </header>
-    <div class="shell">
-      <aside class="rail">
-        <div class="rail-title"><span>Investigation Path</span><span>Ch. 6</span></div>
-        <nav class="lesson-nav" aria-label="Chapter sections"><button class="nav-item is-active" type="button" data-slide="0"><span class="nav-num">1</span><span class="nav-copy"><strong>Opening</strong><span>Start here</span></span></button>
-<button class="nav-item" type="button" data-slide="1"><span class="nav-num">2</span><span class="nav-copy"><strong>Evidence Path</strong><span>Unit thread</span></span></button>
-<button class="nav-item" type="button" data-slide="2"><span class="nav-num">3</span><span class="nav-copy"><strong>The two-front war and the grand...</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="3"><span class="nav-num">4</span><span class="nav-copy"><strong>The Holocaust</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="4"><span class="nav-num">5</span><span class="nav-copy"><strong>Illinois: the arsenal of...</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="5"><span class="nav-num">6</span><span class="nav-copy"><strong>Historian Lab</strong><span>Analyze</span></span></button>
-<button class="nav-item" type="button" data-slide="6"><span class="nav-num">7</span><span class="nav-copy"><strong>Historian Lab</strong><span>Analyze</span></span></button>
-<button class="nav-item" type="button" data-slide="7"><span class="nav-num">8</span><span class="nav-copy"><strong>Exit Claim</strong><span>Write</span></span></button></nav>
-      </aside>
-      <main class="stage">
-        <section class="slide is-active opening-slide" data-title="Opening">
-          <div class="slide-kicker">The Second World War, 1941-1945</div>
-          <h2>A World at War</h2>
-          <p class="lede">It was a war fought on a scale the human mind can barely hold - from frozen Russian steppes to scorching Pacific atolls, from the skies over Germany to the jungles of Burma, the deadliest event in the entire history of the human species, with the survival of democracy itself genuinely hanging in the balance.</p>
-          <div class="content-grid">
-            <div class="span-7 hero-board">
-              <div class="hero-path"></div>
-              <div class="hero-node one"><strong>Promise</strong><span>What the nation said it stood for</span></div>
-              <div class="hero-node two"><strong>Practice</strong><span>Who paid the cost as it grew</span></div>
-              <div class="hero-node three"><strong>Question</strong><span>Try, for a moment, to grasp the size of it. The Second World War killed somewhere around sixty million people -...</span></div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Chapter Thread</h3><p>Threads: VOICE | LABOR</p></div>
-              <div class="info-card"><strong>Opening Evidence</strong><p>Try, for a moment, to grasp the size of it. The Second World War killed somewhere around sixty million people - soldiers and civilians, by combat and bombing and famine and massacre and genocide - over six years across nearly every...</p></div>
-              <div class="info-card"><strong>Investigation Move</strong><p>Track who gets a voice, who gets land, who controls labor, and who is counted as belonging.</p></div>
-            </div>
-          </div>
-        </section>
+<body data-page="u5-ch6" data-root="" data-notes class="deck-page">
+<a class="sr" href="#main">Skip to content</a>
 
-        <section class="slide path-slide" data-title="Evidence Path">
-          <div class="slide-kicker">Chapter Map</div>
-          <h2>Follow the evidence before you argue the claim.</h2>
-          <p class="lede">This chapter moves through specific turning points, then asks you to judge the evidence like a historian.</p>
-          <div class="content-grid">
-            <div class="span-7 path-board"><div class="path-step"><b>1</b><span>The two-front war and the grand alliance</span></div><div class="path-step"><b>2</b><span>The Holocaust</span></div><div class="path-step"><b>3</b><span>Illinois: the arsenal of democracy, and the atomic age</span></div></div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Historian Labs</h3><p>Each activity asks you to test competing interpretations, not just remember a fact.</p></div>
-              <div class="mini-lab"><strong>COMPREHENDING THE INCOMPREHENSIBLE</strong><span>Sixty million dead. Six million murdered in the Holocaust. These numbers are so large that the human mind goes...</span></div><div class="mini-lab"><strong>A GOOD WAR BY TERRIBLE MEANS?</strong><span>The Second World War is remembered as &quot;the good war.&quot; Yet the Allies, fighting for a just cause, sometimes used...</span></div>
-            </div>
-          </div>
-        </section>
 
-        <section class="slide story-slide" data-title="The two-front war and the grand alliance">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The two-front war and the grand alliance</h2>
-          <p class="lede">The United States found itself fighting a war on two vast fronts at once, against enemies on opposite sides of the globe. In the Pacific, it faced the Japanese Empire, which after Pearl Harbor had swept across Southeast Asia and the Pacific islands; the American response was a grinding, island-by-island...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual conflict-board" aria-label="The two-front war and the grand alliance conflict visual">
-            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
-            <div class="pressure-bar b1"></div><div class="pressure-bar b2"></div><div class="pressure-bar b3"></div><div class="pressure-bar b4"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The United States found itself fighting a war on two vast fronts at once, against enemies on opposite sides of the globe. In the Pacific, it faced the Japanese Empire, which after Pearl Harbor had swept across Southeast Asia and the Pacific islands; the...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>America did not fight alone; it fought as part of a &quot;grand alliance&quot; of the major powers arrayed against the fascist states - above all the United States, Great Britain, and the Soviet Union. This alliance defeated Hitler, but it contained a deep and...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>America did not fight alone; it fought as part of a &quot;grand alliance&quot; of the major powers arrayed against the fascist states - above all the United States, Great Britain, and the Soviet Union. This alliance defeated Hitler, but it contained a deep...</p></div>
-    </div>
-          </div>
-        </section>
+<header class="mast" hidden><div class="wrap">
+<div class="row"><a class="logo" href="index.html"><b>Promise &amp; Practice</b><span>Unit 5 · 1920–1945</span></a>
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6358" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><label class="sr" for="q">Search Unit 5</label><input id="q" type="search" autocomplete="off" placeholder="Search people, places, terms…"></div></div>
+<nav class="nav" aria-label="Unit 5 sections"><a href="index.html">Home</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="index.html#assignments">Assignments</a><a href="index.html#quizzes">Quizzes</a><a href="index.html#review">Exam Review</a><a href="timeline.html">Timeline</a><a href="images.html">Images</a><a href="flipbook/index.html">Flip-Book</a><a href="terms.html">Key Terms A–Z</a></nav>
+</div></header>
+<main id="main">
+<div class="deck-bar"><div class="wrap"><span class="count" aria-live="polite">01 / 25</span><span class="where"><b>Chapter 6</b> · A World at War</span>
+<a class="btn" href="flipbook/index.html#ch6" data-reader="6">Read it in the book</a><a class="btn" href="index.html">← Unit 5 hub</a></div></div>
+<div class="deck" data-deck="u5-ch6"><div class="slides">
+<section class="slide cover on" data-title="A World at War" aria-roledescription="slide"><img src="images/ch6_united-we-are-strong.jpg" alt="A poster shows a row of cannon barrels firing upward, each barrel wrapped in the flag of an Allied nation." loading="lazy" style="--fp:50% 69%;--fw:50% 81%;--fh:50% 64%"><div class="sl-in"><span class="cover-kick">Unit 5 · Chapter 6 · The World at War</span><span class="cover-rule"></span><h1>A World at War</h1><p class="cover-sub">The Second World War, 1941–1945</p><div class="dq"><span>Driving question</span><p>How did the Allies turn the war around, and what hard choices did they face?</p></div><button type="button" class="btn primary" data-go="next-slide">Begin →</button></div><span class="cover-credit">&quot;United we are strong, United we will win&quot;: cannons painted with the flags of the Allies, including Britain, the United States, China and the Soviet Union, fire together — poster by the U.S. Office of War Information, 1943, No known copyright restrictions (National Archives)</span></section>
 
-        <section class="slide story-slide" data-title="The Holocaust">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The Holocaust</h2>
-          <p class="lede">At the dark heart of the Second World War was a crime so vast and so deliberate that it stands apart even in that catalog of horrors: the Holocaust, the systematic, industrialized murder by Nazi Germany of six million Jews, along with millions of others the Nazis deemed unworthy of life - Roma, disabled...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual conflict-board" aria-label="The Holocaust conflict visual">
-            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
-            <div class="pressure-bar b1"></div><div class="pressure-bar b2"></div><div class="pressure-bar b3"></div><div class="pressure-bar b4"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>At the dark heart of the Second World War was a crime so vast and so deliberate that it stands apart even in that catalog of horrors: the Holocaust, the systematic, industrialized murder by Nazi Germany of six million Jews, along with millions of others the...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>This was not a byproduct of the war or the ordinary brutality of combat. It was a planned, bureaucratic program of genocide - the deliberate attempt to exterminate an entire people. The Nazis built death camps with the sole purpose of murder on an...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>This was not a byproduct of the war or the ordinary brutality of combat. It was a planned, bureaucratic program of genocide - the deliberate attempt to exterminate an entire people. The Nazis built death camps with the sole purpose of murder on an...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s1"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Opening</span><p class="lede">In the spring of 1942, five months after Pearl Harbor, Japan held most of Southeast Asia and the western Pacific. Germany held Europe from the coast of France to the outskirts of Moscow. No one could say who would win.</p><p>The Second World War was the largest war in history. It lasted six years, was fought on three continents and every ocean, and killed more than sixty million people, most of them civilians. About sixteen million Americans served in uniform, and about 405,000 died.</p></div></div></section>
 
-        <section class="slide story-slide" data-title="Illinois: the arsenal of democracy, and the atomic age">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>Illinois: the arsenal of democracy, and the atomic age</h2>
-          <p class="lede">Illinois threw itself into the war with everything it had, and in doing so the state became central to the conflict in two utterly different ways - one of mass production, one of world-changing science. Illinois was a heart of what Roosevelt called the &quot;arsenal of democracy&quot;: its factories converted to war...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual conflict-board" aria-label="Illinois: the arsenal of democracy, and the atomic age conflict visual">
-            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
-            <div class="pressure-bar b1"></div><div class="pressure-bar b2"></div><div class="pressure-bar b3"></div><div class="pressure-bar b4"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>Illinois threw itself into the war with everything it had, and in doing so the state became central to the conflict in two utterly different ways - one of mass production, one of world-changing science. Illinois was a heart of what Roosevelt called the...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>But Illinois&#x27;s most fateful contribution to the war - and to the entire future of humanity - happened not in a factory but beneath the abandoned stands of an old football field at the University of Chicago. There, on December 2, 1942, a team of scientists led...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>But Illinois&#x27;s most fateful contribution to the war - and to the entire future of humanity - happened not in a factory but beneath the abandoned stands of an old football field at the University of Chicago. There, on December 2, 1942, a team of...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s2"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Opening</span><p>Eleven months before Pearl Harbor, President Roosevelt had said the United States stood for four freedoms that people everywhere should have: freedom of speech, freedom of worship, freedom from want and freedom from fear. This chapter covers the fighting, the alliance that won the war, the crimes of the Nazi government, and Illinois's part. The next three chapters cover the home front, the experience of different groups of Americans, and how the war ended.</p></div></div></section>
 
-        <section class="slide lab-slide" data-title="COMPREHENDING THE INCOMPREHENSIBLE">
-          <div class="slide-kicker">Be the Historian</div>
-          <h2>COMPREHENDING THE INCOMPREHENSIBLE</h2>
-          <p class="lede">Sixty million dead. Six million murdered in the Holocaust. These numbers are so large that the human mind goes numb - and that numbness is itself a problem for the historian.</p>
-          <div class="content-grid">
-            <div class="span-12 source-grid"><div class="source-card"><strong>The problem of scale</strong><p>The problem of scale. Psychologists have noted that people can grieve one death intensely but struggle to feel anything for a million; the numbers become abstract, and abstraction is the enemy of understanding. When suffering is too vast to feel, we risk...</p><button class="lab-btn" type="button" data-response="lab1_0">Use this evidence</button></div><div class="source-card"><strong>How historians respond</strong><p>How historians respond. This is why so much Holocaust history focuses on individuals - one diary (like Anne Frank&#x27;s), one family, one name, one face. The individual story restores the humanity that the number erases. It does not replace the statistic; it...</p><button class="lab-btn" type="button" data-response="lab1_1">Use this evidence</button></div></div>
-            <div class="span-12 prompt-box"><strong>Your Turn</strong><p>Your turn. Why is it so hard to truly comprehend mass death, and why does that difficulty matter morally? How do historians use individual stories to make incomprehensible numbers real - and what is lost if we only ever speak in numbers? As you study the catastrophes in this book and in the news of your own time, how can you keep the people from disappearing into the statistics?</p></div>
-            <div class="span-12 preview" id="activityPreview1">Choose evidence. Then explain what it proves and what it leaves unresolved.</div>
-          </div>
-        </section>
+<section class="slide " data-title="Two fronts" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s3"><div class="sl-text"><span class="sl-kick ">Chapter 6</span><h2>Two fronts</h2><p class="lede">The United States fought two wars at once, and its leaders agreed with Britain to put the defeat of Germany first.</p><p><i>The Pacific.</i> After Pearl Harbor, Japan took the Philippines, where tens of thousands of American and Filipino soldiers were captured and many died on a forced march to prison camps. In June 1942, near the island of Midway, American carrier planes sank four Japanese aircraft carriers in one day. Japan never recovered the advantage. For the next three years, American forces moved toward Japan island by island. The fighting on islands such as Guadalcanal, Tarawa, Iwo Jima and Okinawa was among the hardest of the war.</p></div></div></section>
 
-        <section class="slide lab-slide" data-title="A GOOD WAR BY TERRIBLE MEANS?">
-          <div class="slide-kicker">Be the Historian</div>
-          <h2>A GOOD WAR BY TERRIBLE MEANS?</h2>
-          <p class="lede">The Second World War is remembered as &quot;the good war.&quot; Yet the Allies, fighting for a just cause, sometimes used means that raise hard moral questions. How do we judge righteous ends pursued by brutal means?</p>
-          <div class="content-grid">
-            <div class="span-12 source-grid"><div class="source-card"><strong>The case for moral clarity</strong><p>The case for moral clarity. The cause was as just as any in history: stopping a regime carrying out genocide and bent on enslaving the world. In a war for the survival of civilization against an enemy committing the Holocaust, defeating that enemy by any...</p><button class="lab-btn" type="button" data-response="lab2_0">Use this evidence</button></div><div class="source-card"><strong>The complications</strong><p>The complications. Yet the Allies allied with the murderous Stalin; and they waged campaigns of &quot;strategic bombing&quot; that deliberately targeted enemy cities, killing hundreds of thousands of civilians in the firebombing of places like Hamburg, Dresden, and...</p><button class="lab-btn" type="button" data-response="lab2_1">Use this evidence</button></div></div>
-            <div class="span-12 prompt-box"><strong>Your Turn</strong><p>Your turn. Can a war be genuinely &quot;good&quot; in its cause and still involve acts that are deeply wrong? How should we judge the bombing of cities, or the alliance with Stalin - by the righteousness of the overall cause, or by each act on its own terms? Notice that this is not an argument for treating both sides as equally bad; the Nazi cause and the Allied cause were not morally equivalent. But how do we hold a war&#x27;s...</p></div>
-            <div class="span-12 preview" id="activityPreview2">Choose evidence. Then explain what it proves and what it leaves unresolved.</div>
-          </div>
-        </section>
+<section class="slide " data-title="Two fronts (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s4"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Two fronts, continued</span><p>Americans at home wanted proof that Japan could be hit. In April 1942, sixteen Army bombers led by Lieutenant Colonel James Doolittle took off from an aircraft carrier, which such large planes had never done in combat, bombed Tokyo and flew on toward China. The raid did little damage. It lifted American spirits and led Japan's commanders to hurry the attack on Midway.</p></div></div></section>
 
-        <section class="slide exit-slide" data-title="Exit Claim">
-          <div class="slide-kicker">Synthesis</div>
-          <h2>What does Chapter 6 prove?</h2>
-          <p class="lede">Author&#x27;s note. I want to be especially clear about one thing in this chapter, because it matters. When I point out the complications of &quot;the good war&quot; - the alliance with Stalin, the bombing of cities - I am not engaging in the lazy cynicism that says everyone was equally bad and nothing means anything. The Allied cause and the...</p>
-          <div class="content-grid">
-            <div class="span-7 activity-box">
-              <h3>Build a Deeper Claim</h3>
-              <div class="form-grid">
-                <label class="field-label">Promise<textarea id="promiseField" placeholder="What promise or ideal appears in this chapter?"></textarea></label>
-                <label class="field-label">Practice<textarea id="practiceField" placeholder="What reality complicates or contradicts it?"></textarea></label>
-                <label class="field-label">Evidence<textarea id="evidenceField" placeholder="Which event, law, document, person, or choice proves it?"></textarea></label>
-                <label class="field-label">Interpretation<textarea id="meaningField" placeholder="What should a historian conclude from this evidence?"></textarea></label>
-              </div>
-              <div class="preview" id="reflectionPreview">Your final claim will appear here as you type.</div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Carry Forward</h3><p>Coming next - Chapter 7: the war at home - total mobilization, Rosie the Riveter and the women who built the bombers, the war economy that finally ended the Depression, and the second Great Migration that swelled Black Chicago.</p></div>
-              <div class="info-card"><strong>Vocabulary</strong><div class="vocab-row"><span class="tag">total war</span><span class="tag">grand alliance</span><span class="tag">Holocaust</span><span class="tag">genocide</span><span class="tag">arsenal of democracy</span><span class="tag">chain reaction</span><span class="tag">moral reasoning</span><span class="tag">scale</span></div></div>
-            </div>
-          </div>
-        </section></main>
-      <aside class="notebook" aria-live="polite">
-        <h2 id="notebookTitle">Opening</h2>
-        <p id="notebookText">Track the chapter's evidence before writing your claim.</p>
-        <div class="pulse-card"><strong>Current Task</strong><p id="taskText">Explain the opening conflict in one precise sentence.</p></div>
-        <div class="pulse-card"><strong>Evidence Checklist</strong>
-          <div class="mini-stat"><b>1</b><span>Name the promise being made.</span></div>
-          <div class="mini-stat"><b>2</b><span>Identify who benefits and who pays the cost.</span></div>
-          <div class="mini-stat"><b>3</b><span>Use one concrete event, document, law, or person.</span></div>
-        </div>
-      </aside>
-    </div>
-  </div>
-  <script>
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const navItems = Array.from(document.querySelectorAll(".nav-item"));
-    const progressFill = document.getElementById("progressFill");
-    const sectionCounter = document.getElementById("sectionCounter");
-    const phaseLabel = document.getElementById("phaseLabel");
-    const notebookTitle = document.getElementById("notebookTitle");
-    const notebookText = document.getElementById("notebookText");
-    const taskText = document.getElementById("taskText");
-    const responses = {"lab1_0": "The problem of scale: The problem of scale. Psychologists have noted that people can grieve one death intensely but struggle to feel anything for a million; the numbers become abstract, and abstraction is the enemy of understanding. When suffering is too vast to feel, we risk turning a catastrophe into a mere statistic, which is its own...", "lab1_1": "How historians respond: How historians respond. This is why so much Holocaust history focuses on individuals - one diary (like Anne Frank's), one family, one name, one face. The individual story restores the humanity that the number erases. It does not replace the statistic; it makes the statistic mean something. Six million is a number. One...", "lab2_0": "The case for moral clarity: The case for moral clarity. The cause was as just as any in history: stopping a regime carrying out genocide and bent on enslaving the world. In a war for the survival of civilization against an enemy committing the Holocaust, defeating that enemy by any means necessary can be seen as not only justified but morally...", "lab2_1": "The complications: The complications. Yet the Allies allied with the murderous Stalin; and they waged campaigns of \"strategic bombing\" that deliberately targeted enemy cities, killing hundreds of thousands of civilians in the firebombing of places like Hamburg, Dresden, and Tokyo - civilians who were not the soldiers or leaders..."};
-    const tasks = [
-      "Explain the opening conflict in one precise sentence.",
-      "Map the evidence path before choosing an interpretation.",
-      "Name the claim, evidence, and tension in this section.",
-      "Explain who benefits, who loses, and what changes.",
-      "Choose one historian lens and test what it proves.",
-      "Write a claim that uses evidence and admits complexity.",
-      "Connect this chapter to the unit's promise-versus-practice argument."
-    ];
-    let current = 0;
-    function activeInsight(slide) {
-      const lede = slide.querySelector(".lede");
-      return lede ? lede.textContent.trim() : "Track the chapter evidence before writing your claim.";
-    }
-    function updateSlide(index) {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
-      navItems.forEach((item, i) => {
-        item.classList.toggle("is-active", i === current);
-        item.setAttribute("aria-current", i === current ? "step" : "false");
-      });
-      const active = slides[current];
-      const title = active.dataset.title || `Section ${current + 1}`;
-      sectionCounter.textContent = `Section ${current + 1} of ${slides.length}`;
-      phaseLabel.textContent = title;
-      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-      notebookTitle.textContent = title;
-      notebookText.textContent = activeInsight(active);
-      taskText.textContent = tasks[Math.min(current, tasks.length - 1)];
-    }
-    navItems.forEach((item) => item.addEventListener("click", () => updateSlide(Number(item.dataset.slide))));
-    document.getElementById("prevBtn").addEventListener("click", () => updateSlide(current - 1));
-    document.getElementById("nextBtn").addEventListener("click", () => updateSlide(current + 1));
-    document.querySelectorAll(".lab-btn").forEach((button) => {
-      button.addEventListener("click", () => {
-        const slide = button.closest(".slide");
-        slide.querySelectorAll(".lab-btn").forEach((btn) => btn.classList.remove("is-selected"));
-        button.classList.add("is-selected");
-        const preview = slide.querySelector(".preview");
-        preview.textContent = responses[button.dataset.response] || "Use this evidence in your response.";
-      });
-    });
-    const fields = ["promiseField", "practiceField", "evidenceField", "meaningField"].map((id) => document.getElementById(id)).filter(Boolean);
-    const reflectionPreview = document.getElementById("reflectionPreview");
-    function updateReflection() {
-      if (!reflectionPreview) return;
-      const values = fields.map((field) => field.value.trim());
-      if (values.every((value) => !value)) {
-        reflectionPreview.textContent = "Your final claim will appear here as you type.";
-        return;
-      }
-      const [promise, practice, evidence, meaning] = values;
-      reflectionPreview.textContent = `Final claim: The promise was ${promise || "a national ideal"}. In practice, ${practice || "the chapter shows a conflict over power"}. The clearest evidence is ${evidence || "one event or document from the chapter"}. A historian should conclude ${meaning || "that crisis, depression, and war changed the meaning of American power"}.`;
-    }
-    fields.forEach((field) => field.addEventListener("input", updateReflection));
-    updateSlide(0);
-  </script>
+<section class="slide " data-title="Two fronts (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s5"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Two fronts, continued</span><p>Most of the men who did the fighting were draftees. The average soldier was about twenty-six years old and had finished one more year of school than his father. Readers at home came to know them through the newspaper columns of Ernie Pyle, who lived with infantry companies in North Africa, Italy and France and wrote about ordinary soldiers by name and hometown. Pyle was killed by a Japanese machine gunner on an island near Okinawa in April 1945.</p></div></div></section>
+
+<section class="slide " data-title="Two fronts (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s6"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Two fronts, continued</span><p><i>Europe and North Africa.</i> American troops first fought the Germans in North Africa in late 1942, then invaded Italy in 1943. American and British bombers flew from England against German factories, railroads and cities. In the east, the Soviet army stopped the Germans at Stalingrad in the winter of 1942–43 and began pushing them back. On June 6, 1944, American, British and Canadian forces landed on the coast of France. Chapter 9 picks up the story there.</p></div></div></section>
+
+<section class="slide " data-title="Two fronts (5)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s7"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Two fronts, continued</span><p>Much of the war was decided far from the battlefields most people remember. In the Atlantic, German submarines sank more than 2,500 Allied merchant ships, many within sight of the American coast in 1942. If they had cut the supply line to Britain, there could have been no invasion of France. Convoys, long-range aircraft, radar and the breaking of German naval codes turned the fight by the middle of 1943.</p></div></div></section>
+
+<section class="slide " data-title="Two fronts (6)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s8"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Two fronts, continued</span><p class="lede">Code-breaking mattered in the Pacific as well. Navy analysts in Hawaii, reading parts of Japan's naval code, worked out that Midway was the next target and when the attack would come. That is why American carriers were waiting there.</p><p>About 350,000 women served in the armed forces, as nurses, clerks, mechanics, radio operators and pilots who ferried aircraft from the factories. New medicines, above all penicillin, which American companies learned to make in large quantities by 1944, meant that a far larger share of wounded soldiers survived than in any earlier war.</p></div></div></section>
+
+<section class="slide " data-title="Two fronts (7)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s9"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Two fronts, continued</span><p>Fighting on this scale took nearly everything the country could make. Chapter 7 describes how it was done.</p></div></div></section>
+
+<section class="slide " data-title="The alliance" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s10"><div class="sl-text"><span class="sl-kick ">Chapter 6</span><h2>The alliance</h2><p class="lede">Three countries led the fight against Germany: the United States, Britain and the Soviet Union. They were called the Grand Alliance.</p><p>The Soviet Union's part needs to be understood in full. In 1939, as you read in the last chapter, Stalin had signed a pact with Hitler and taken half of Poland, then the Baltic countries. In June 1941 Hitler broke the pact and invaded. From then on, most of the German army was fighting in the east. About twenty-seven million Soviet soldiers and civilians died, far more than in any other country, and about three of every four German soldiers killed in the war were killed on that front. The United States sent the Soviet Union trucks, food and aircraft under Lend-Lease.</p></div></div></section>
+
+<section class="slide " data-title="The alliance (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s11"><div class="sl-text"><span class="sl-kick ">Chapter 6 · The alliance, continued</span><p class="lede">Stalin's government was also one of the most brutal of the century. In the 1930s it had seized the farms, and millions starved in the famine that followed. It shot hundreds of thousands of its own citizens as suspected enemies and sent millions to labor camps. It allowed no opposition and no free press.</p><p>Roosevelt and Churchill knew this. They judged that Germany could not be beaten without the Soviet army. Churchill, a lifelong opponent of communism, said that if Hitler invaded hell he would at least speak well of the devil. The three countries had almost nothing in common except their enemy, and their disagreements about what Europe would look like afterward are the subject of Chapter 10.</p></div></div></section>
+
+<section class="slide " data-title="The Holocaust" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s12"><div class="sl-text"><span class="sl-kick ">Chapter 6</span><h2>The Holocaust</h2><p class="lede">During the war, the German government set out to kill every Jew in Europe. This is called the Holocaust.</p><p>It began with shootings. When Germany invaded the Soviet Union in 1941, special units followed the army and shot Jewish men, women and children in the towns it captured, more than a million people in all. In 1942 the Nazi leadership decided to kill the rest by another method. Jews from every country Germany controlled were packed into railroad cars and sent to camps in occupied Poland built for killing, of which Auschwitz was the largest. Most were murdered with poison gas within hours of arriving. Others were worked or starved to death.</p></div><figure class="sl-media"><img src="images/ch6_wedding-rings-buchenwald.jpg" alt="A soldier&#x27;s hands lift a heap of gold wedding rings out of a wooden box filled with thousands more." loading="lazy"><figcaption class="credit">A few of the thousands of wedding rings the Nazis took from the people they murdered, found by U.S. soldiers near the Buchenwald concentration camp — photograph by the U.S. Army Signal Corps, May 5, 1945, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
+
+<section class="slide " data-title="The Holocaust (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s13"><div class="sl-text"><span class="sl-kick ">Chapter 6 · The Holocaust, continued</span><p class="lede">Six million Jews were killed, about two of every three in Europe. The Nazi government also killed hundreds of thousands of Roma, some 250,000 people with disabilities, about three million Soviet prisoners of war, and large numbers of Polish civilians and political prisoners.</p><p>The killing was organized by government offices, carried out by tens of thousands of people, and recorded in the government's own files. A Polish Jewish lawyer, Raphael Lemkin, made up a new word for the attempt to destroy a whole people: genocide. Reports reached Britain and the United States by 1942. Allied soldiers saw the camps for themselves in 1945, which Chapter 9 describes.</p></div></div></section>
+
+<section class="slide " data-title="The Holocaust (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s14"><div class="sl-text"><span class="sl-kick ">Chapter 6 · The Holocaust, continued</span><p>Some of the people marked for death fought back, and some of their neighbors helped them. In April 1943 the Jews still alive in the sealed ghetto of Warsaw, knowing they were about to be sent to the camps, attacked German troops with a few smuggled pistols and homemade bombs. They held out for almost a month. In Denmark, when word leaked that the Germans planned to seize the country's Jews, fishermen and ordinary citizens ferried more than 7,000 of them across the water to neutral Sweden in a few nights.</p></div></div></section>
+
+<section class="slide " data-title="The Holocaust (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s15"><div class="sl-text"><span class="sl-kick ">Chapter 6 · The Holocaust, continued</span><p>What the Allied governments should have done is still argued. In January 1944, after Treasury officials reported that the State Department had been blocking rescue efforts, Roosevelt created the War Refugee Board. Working with diplomats from neutral countries, it helped save perhaps 200,000 people in the last year and a half of the war. Jewish groups asked that the rail lines to Auschwitz or the gas chambers themselves be bombed. The War Department declined, saying the bombers were needed against military targets and that the fastest way to save lives was to win the war. Critics note that American planes bombed factories only a few miles from the camp in 1944.</p></div></div></section>
+
+<section class="slide bth-slide" id="bth-numbers-and-names" data-title="Be the Historian: Numbers and Names" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s16"><div class="sl-text"><span class="sl-kick ">Be the Historian</span><h2>Numbers and Names</h2><p>Six million. Sixty million. Numbers this large are accurate, and they are hard to take in.</p><p><strong>What totals are for.</strong> A total tells you the size of an event and lets you compare it with others. Historians of the Holocaust have worked for decades from German records, census figures and transport lists to make the count as exact as possible.</p><p><strong>What individual accounts are for.</strong> A single diary, letter or photograph shows what the event meant for one person. Anne Frank's diary, kept by a teenage girl hiding in Amsterdam, is the best known.</p><p><strong>What each can get wrong.</strong> A number without a person behind it is easy to forget. One person's story may not be typical.</p><p><strong>Your turn.</strong> Why do historians need both? If you had only the totals, what would you not know? If you had only one diary, what would you not know?</p><p class="no-print" style="font:600 15px var(--sans)">Ready to practice? <a href="assignments/ch6.html">Open the Chapter 6 assignment →</a></p></div></div></section>
+
+<section class="slide ill-slide" id="illinois-war-production-and-the-first-chain-reaction" data-title="Illinois: war production and the first chain reaction" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s17"><div class="sl-text"><span class="sl-kick green">Illinois Lens</span><h2>Illinois: war production and the first chain reaction</h2><p class="lede">Illinois factories turned almost entirely to war work. Chicago-area plants built aircraft engines, tanks, torpedoes and radios. Mills in Chicago, Joliet and Granite City rolled steel for ships. The Rock Island Arsenal on the Mississippi made artillery.</p><p>North of Chicago, in Lake County, the Great Lakes Naval Training Station became the largest training center the Navy had. About one million sailors, roughly a third of all who served in the wartime Navy, passed through it.</p></div><figure class="sl-media"><img src="images/ch6_great-lakes-recruits.jpg" alt="Rows of sailors in white uniforms stand at attention on a lawn in front of a brick barracks building." loading="lazy" style="--fp:50% 100%;--fw:50% 100%;--fh:50% 69%"><figcaption class="credit">A company of Black Navy recruits, honored as one of the best in training, stands in formation at Great Lakes Naval Training Station in Illinois — photograph by the U.S. Navy, August 1943, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: war production and the first chain reaction (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s18"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p class="lede">Nearly one million men and women from Illinois served in the armed forces during the war, about one of every eight people in the state. About 22,000 of them died.</p><p>The event with the longest consequences took place in secret at the University of Chicago. Scientists had learned that splitting uranium atoms released energy, and feared Germany would use this to build a bomb. The American government began its own program. On December 2, 1942, in a squash court under the stands of the university's football stadium, a team led by the Italian-born physicist Enrico Fermi built a pile of graphite blocks and uranium and produced the first nuclear chain reaction that human beings had started and controlled. A coded phone call reported the news to Washington: "The Italian navigator has landed in the New World." The experiment proved that an atomic bomb could be built. Chapter 9 tells what was done with that knowledge and what some of the Chicago scientists thought about it.</p></div><figure class="sl-media"><img src="images/ch6_stagg-field-west-stands.jpg" alt="A stone stadium wall with a castle-like round tower stands at an empty street corner." loading="lazy"><figcaption class="credit">The west stands of Stagg Field at the University of Chicago, where the first controlled nuclear chain reaction took place in a squash court underneath — photograph from U.S. Department of Energy files, 1940s, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
+
+<section class="slide bth-slide" id="bth-the-bombing-of-cities" data-title="Be the Historian: The Bombing of Cities" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s19"><div class="sl-text"><span class="sl-kick ">Be the Historian</span><h2>The Bombing of Cities</h2><p>Both sides bombed cities. Germany bombed Warsaw, Rotterdam and London early in the war, and Japan bombed Chinese cities. From 1943 on, Britain and the United States bombed German and Japanese cities on a far larger scale. Raids on Hamburg in 1943, Dresden in February 1945 and Tokyo in March 1945 each killed tens of thousands of civilians in a single night. The Tokyo raid killed about 100,000.</p><p><strong>Reasons commanders gave.</strong> Factories, railroads and workers' housing were mixed together and could not be hit separately with the bombs of the time. Destroying an enemy's ability to make weapons would shorten the war and save the lives of Allied soldiers. The enemy had begun it.</p><p><strong>Objections raised then and since.</strong> Most of the dead were civilians, including children. Some raids came when the war was nearly won. Studies after the war disagreed about how much the bombing reduced enemy production.</p><p><strong>Your turn.</strong> What would you need to know to judge whether a particular raid shortened the war? Should a decision like this be judged by what its makers intended, by what they knew, or by its results? Is there a difference between how you judge a government's aims in a war and how you judge each thing done to reach them?</p><p class="no-print" style="font:600 15px var(--sans)">Ready to practice? <a href="assignments/ch6.html">Open the Chapter 6 assignment →</a></p></div></div></section>
+
+<section class="slide " data-title="Summing up" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s20"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Summing up</span><p>By 1943 the advantage had passed to the Allies in both the Pacific and Europe, though two more years of fighting lay ahead. The alliance that was winning the war joined two democracies with a Communist dictatorship. Inside German-held Europe, the Nazi government was carrying out the murder of six million Jews and millions of others. In Chicago, scientists had taken the first step toward a new kind of weapon.</p></div></div></section>
+
+<section class="slide " data-title="Summing up (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch6s21"><div class="sl-text"><span class="sl-kick ">Chapter 6 · Summing up</span><p>The war was also changing life inside the United States. That is the subject of the next chapter.</p></div></div></section>
+
+<section class="slide wb-slide" id="word-builder" data-title="Word Builder" aria-roledescription="slide"><div class="sl-in" data-hl="ch6wb"><div class="go-head"><span class="sl-kick">Chapter 6 · Word Builder</span><h2>Break the big words apart</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Long words are built from smaller parts. Learn the parts and you can figure out words you have never seen.</p></div><div class="wb"><div class="wb-row"><h3>genocide</h3><div class="wb-parts"><span class="wb-part"><b>geno-</b><i>Greek: a people</i></span><span class="wb-part"><b>-cide</b><i>Latin: killing</i></span></div><p class="wb-mean"><strong>So it means:</strong> The attempt to destroy a whole people.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">genocidio</span></span><span><b>Same family:</b> generation · homicide</span></p></div><div class="wb-row"><h3>alliance</h3><div class="wb-parts"><span class="wb-part"><b>ally</b><i>to join with another</i></span><span class="wb-part"><b>-ance</b><i>the state of</i></span></div><p class="wb-mean"><strong>So it means:</strong> A group of countries that agree to work or fight on the same side.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">alianza</span></span><span><b>Same family:</b> ally · allies · allied</span></p></div><div class="wb-row"><h3>reaction</h3><div class="wb-parts"><span class="wb-part"><b>re-</b><i>back, again</i></span><span class="wb-part"><b>act</b><i>to do</i></span><span class="wb-part"><b>-ion</b><i>the act of</i></span></div><p class="wb-mean"><strong>So it means:</strong> Something that happens because of something else. In a chain reaction, each step sets off the next.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">reacción</span></span><span><b>Same family:</b> react · action · reactor</span></p></div></div></div></section>
+
+<section class="slide " id="vocabulary" data-title="Vocabulary" aria-roledescription="slide"><div class="sl-in" data-hl="ch6voc"><div class="go-head"><span class="sl-kick">Chapter 6 · Words to know</span><h2>Vocabulary</h2></div><div class="terms-list"><div><b><a href="terms.html#t-total-war">total war</a></b><span>A war that takes nearly everything a country has, including its people, its factories and its money, and not only its army.</span></div><div><b><a href="terms.html#t-grand-alliance">grand alliance</a></b><span>The three countries that led the fight against Germany: the United States, Britain and the Soviet Union.</span></div><div><b><a href="terms.html#t-holocaust">Holocaust</a></b><span>The German government&#x27;s effort during the Second World War to kill every Jew in Europe. Six million Jews were killed.</span></div><div><b><a href="terms.html#t-genocide">genocide</a></b><span>The attempt to destroy a whole people. The word was made up during the Second World War by the lawyer Raphael Lemkin.</span></div><div><b><a href="terms.html#t-arsenal-of-democracy">arsenal of democracy</a></b><span>A name for the United States as the country that built weapons and supplies for itself and its allies. An arsenal is a place where weapons are made or stored.</span></div><div><b><a href="terms.html#t-chain-reaction">chain reaction</a></b><span>A process that keeps itself going because each step sets off the next. Scientists in Chicago produced the first controlled nuclear chain reaction on December 2, 1942.</span></div><div><b><a href="terms.html#t-moral-reasoning">moral reasoning</a></b><span>Thinking carefully about whether an action was right or wrong, and giving reasons and evidence for your view.</span></div><div><b><a href="terms.html#t-scale">scale</a></b><span>How large something is. Thinking about scale means asking how many people, places or years an event touched.</span></div></div><p class="note-small"><strong>Author's note.</strong> To describe something accurately is not to excuse it, and to explain why a decision was made is not to say it was right. This chapter describes the crimes of the Nazi government in plain words and the hard choices of the Allied governments in the same plain words. The facts are different in kind, and you will be able to see that for yourself without being told.</p></div></section>
+
+<section class="slide " id="go-deeper" data-title="Go deeper" aria-roledescription="slide"><div class="sl-in"><div class="go-head"><span class="sl-kick">Chapter 6 · Go deeper</span><h2>Investigations and practice</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Do the assignment, then open a deep dive.</p></div><div class="go-grid"><a class="card" href="assignments/ch6.html"><img src="images/ch6_united-we-are-strong.jpg" alt="A poster shows a row of cannon barrels firing upward, each barrel wrapped in the flag of an Allied nation." loading="lazy" style="--fp:50% 69%;--fw:50% 81%;--fh:50% 64%"><div class="body"><span class="lbl green">Assignment · Ch 6</span><span class="t">Numbers and Names</span><span class="d">Read the numbers + put in order by size + sort + short writing · opens on its own page</span></div></a>
+<a class="card" href="quizzes/world-war.html"><img src="images/ch6_great-lakes-recruits.jpg" alt="Rows of sailors in white uniforms stand at attention on a lawn in front of a brick barracks building." loading="lazy" style="--fp:50% 100%;--fw:50% 100%;--fh:50% 69%"><div class="body"><span class="lbl gold">Quiz</span><span class="t">The World at War Quiz</span><span class="d">10 questions</span></div></a>
+<a class="card" href="chapter7.html"><img src="images/ch7_riveter-lockheed.jpg" alt="A woman in a polka-dot blouse, slacks and a head scarf sits on an aircraft part on a factory floor, smiling over her shoulder." loading="lazy" style="--fp:50% 2%;--fw:50% 26%;--fh:50% 19%"><div class="body"><span class="lbl gray">Next · Chapter 7</span><span class="t">The War at Home</span><span class="d">Chapter 7: the war at home — war production, rationing and war bonds, women in the factories, the end of the Depression, and the movement of workers t…</span></div></a>
+</div><p style="margin:0"><a class="btn" href="index.html#chapters">← Back to the Unit 5 hub</a></p></div></section>
+
+</div>
+<div class="deck-nav no-print"><button type="button" class="arrow" data-go="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-label="Slides"></div><button type="button" class="arrow" data-go="next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="kbd-hint no-print">Use the arrows, the dots, or the ← → keys on your keyboard. On a tablet, swipe.</p></div>
+
+</main>
+<footer class="rights"><div class="wrap">© 2026 ShadowDog Digital Studios. All Rights Reserved.</div></footer>
+<script src="assets/search.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/sds.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/watermark.js"></script>
+<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})})();</script>
 </body>
 </html>

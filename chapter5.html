@@ -1,496 +1,105 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unit 5 Chapter 5: From Isolation to Pearl Harbor</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0d0c0b;
-      --ink: #f7f0e4;
-      --muted: #cfc4b6;
-      --quiet: #948779;
-      --line: rgba(255,255,255,.15);
-      --gold: #efb84f;
-      --amber: #efb84f;
-      --teal: #78c9a0;
-      --mint: #78c9a0;
-      --coral: #d95f4f;
-      --red: #d95f4f;
-      --green: #9fbd65;
-      --blue: #6bb1df;
-      --panel: rgba(18,15,13,.84);
-      --panel-strong: rgba(27,21,18,.94);
-      --paper: #eadfc4;
-      --ink-dark: #241b12;
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; width: 100%; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-    }
-    button, textarea { font: inherit; color: inherit; }
-    h1, h2, h3, p { margin-top: 0; }
-    .app {
-      min-height: 100vh;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(239,198,91,.16), transparent 30%),
-        linear-gradient(225deg, rgba(79,199,183,.13), transparent 34%),
-        linear-gradient(180deg, #0d0c0b, #1d1713 58%, #080807);
-    }
-    .app::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 70px 70px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 82%);
-    }
-    .topbar {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(300px, 1.2fr) minmax(220px, .8fr) auto;
-      gap: 16px;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(13,12,11,.86);
-      backdrop-filter: blur(18px);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 54px;
-      height: 54px;
-      flex: 0 0 auto;
-      border: 2px solid rgba(255,255,255,.62);
-      border-radius: 8px;
-      color: #17120a;
-      background: linear-gradient(135deg, var(--amber), var(--mint));
-      font-weight: 950;
-    }
-    .eyebrow { display: block; color: var(--gold); font-size: 12px; font-weight: 950; text-transform: uppercase; }
-    h1 { margin-bottom: 0; font-size: 21px; line-height: 1.12; letter-spacing: 0; }
-    .meter-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 850; }
-    .phase { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
-    .progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.12); }
-    .progress-fill { width: 10%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--amber), var(--mint), var(--blue)); transition: width .35s ease; }
-    .top-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; }
-    .icon-btn, .link-btn {
-      display: inline-grid;
-      place-items: center;
-      min-width: 42px;
-      min-height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255,255,255,.08);
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform .16s ease, background .16s ease, border-color .16s ease;
-    }
-    .link-btn { padding: 0 12px; color: var(--ink); font-weight: 900; font-size: 13px; }
-    .icon-btn:hover, .icon-btn:focus-visible, .link-btn:hover, .link-btn:focus-visible { transform: translateY(-1px); border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.14); outline: none; }
-    .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .shell {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 264px minmax(0, 1fr) 318px;
-      gap: 14px;
-      height: calc(100vh - 83px);
-      padding: 14px;
-      min-height: 0;
-    }
-    .rail, .notebook, .stage {
-      min-height: 0;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 60px rgba(0,0,0,.24);
-    }
-    .rail { padding: 12px; }
-    .rail-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; }
-    .lesson-nav { display: grid; gap: 10px; }
-    .nav-item { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; width: 100%; min-height: 58px; padding: 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: var(--ink); background: rgba(255,255,255,.055); cursor: pointer; text-align: left; }
-    .nav-item:hover, .nav-item:focus-visible, .nav-item.is-active { border-color: rgba(239,198,91,.78); background: rgba(239,198,91,.12); outline: none; }
-    .nav-num { display: grid; place-items: center; width: 40px; height: 34px; border-radius: 8px; color: #17120a; background: linear-gradient(135deg, var(--gold), #f5d97c); font-weight: 950; }
-    .nav-copy { display: grid; gap: 2px; min-width: 0; }
-    .nav-copy strong { overflow-wrap: anywhere; font-size: 13px; line-height: 1.1; }
-    .nav-copy span { color: var(--muted); font-size: 12px; line-height: 1.15; }
-    .stage { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025)), rgba(10,11,10,.78); }
-    .slide { display: none; min-height: 100%; padding: 48px; animation: slideIn .28s ease both; }
-    .slide.is-active { display: block; }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .slide-kicker { margin-bottom: 16px; color: var(--gold); font-size: 13px; font-weight: 950; text-transform: uppercase; }
-    .slide h2 { max-width: 940px; margin-bottom: 16px; font-size: clamp(36px, 5.7vw, 64px); line-height: 1; letter-spacing: 0; }
-    .lab-slide h2, .path-slide h2 { max-width: 980px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; }
-    .lede { max-width: 880px; color: var(--muted); font-size: clamp(18px, 2vw, 23px); line-height: 1.45; }
-    .content-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
-    .span-12 { grid-column: span 12; } .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; }
-    .stack { display: grid; gap: 12px; align-content: start; }
-    .callout, .info-card, .source-card, .activity-box, .preview, .prompt-box, .mini-lab, .path-step {
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 8px;
-      background: rgba(255,255,255,.055);
-      box-shadow: 0 18px 42px rgba(0,0,0,.18);
-      padding: 16px;
-    }
-    .callout, .prompt-box { border-color: rgba(239,198,91,.32); background: linear-gradient(135deg, rgba(239,198,91,.14), rgba(255,255,255,.045)); }
-    .callout h3, .info-card strong, .source-card strong, .activity-box h3, .prompt-box strong, .mini-lab strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 15px; line-height: 1.2; }
-    .callout p, .info-card p, .source-card p, .prompt-box p, .mini-lab span { margin-bottom: 0; color: var(--muted); line-height: 1.45; }
-    .hero-board, .visual { position: relative; min-height: 360px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: linear-gradient(135deg, rgba(219,115,95,.13), rgba(79,199,183,.1)), rgba(255,255,255,.045); }
-    .hero-path, .route-line, .time-line { position: absolute; left: 10%; right: 10%; top: 50%; height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.8s ease-in-out infinite; }
-    @keyframes pulseLine { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-    .hero-node { position: absolute; width: 215px; padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(8,10,10,.82); box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .hero-node strong { display: block; color: var(--gold); margin-bottom: 6px; }
-    .hero-node span { color: var(--muted); font-size: 13px; line-height: 1.35; }
-    .hero-node.one { left: 8%; top: 14%; } .hero-node.two { right: 8%; top: 34%; } .hero-node.three { left: 22%; bottom: 10%; }
-    .path-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .path-step { display: grid; grid-template-columns: 42px 1fr; gap: 10px; align-items: center; min-height: 70px; }
-    .path-step b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: #17120a; background: var(--teal); }
-    .path-step span { color: var(--muted); line-height: 1.25; }
-    .map-land { position: absolute; width: 110px; height: 90px; border-radius: 8px; background: rgba(239,198,91,.7); box-shadow: 0 16px 34px rgba(0,0,0,.24); }
-    .map-land.one { left: 10%; top: 18%; } .map-land.two { right: 12%; top: 30%; background: rgba(79,199,183,.72); } .map-land.three { left: 36%; bottom: 16%; background: rgba(219,115,95,.72); }
-    .route-line { transform: rotate(-8deg); } .route-arrow { position: absolute; left: 48%; top: 42%; width: 18px; height: 18px; border-top: 4px solid var(--ink); border-right: 4px solid var(--ink); transform: rotate(45deg); animation: arrowMove 2.6s ease-in-out infinite; }
-    @keyframes arrowMove { 0%,100% { translate: -18px 8px; opacity: .45; } 50% { translate: 26px 0; opacity: 1; } }
-    .map-label { position: absolute; padding: 8px 10px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; font-size: 12px; }
-    .map-label.left { left: 8%; bottom: 12%; } .map-label.right { right: 8%; top: 12%; background: var(--coral); }
-    .pressure-bar { position: absolute; bottom: 0; width: 16%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--coral), rgba(219,115,95,.22)); animation: barRise 2.2s ease-in-out infinite; }
-    .b1 { left: 12%; height: 30%; } .b2 { left: 32%; height: 62%; animation-delay: .2s; } .b3 { left: 52%; height: 45%; background: linear-gradient(180deg, var(--gold), rgba(239,198,91,.2)); animation-delay: .4s; } .b4 { left: 72%; height: 78%; background: linear-gradient(180deg, var(--teal), rgba(79,199,183,.2)); animation-delay: .6s; }
-    @keyframes barRise { 0%,100% { transform: scaleY(.9); opacity: .65; } 50% { transform: scaleY(1); opacity: 1; } }
-    .spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 30px var(--gold); animation: spark 1.8s ease-in-out infinite; }
-    .s1 { left: 18%; top: 22%; } .s2 { left: 58%; top: 18%; animation-delay: .35s; } .s3 { right: 20%; top: 44%; animation-delay: .7s; }
-    @keyframes spark { 0%,100% { scale: .7; opacity: .45; } 50% { scale: 1.2; opacity: 1; } }
-    .paper-sheet { position: absolute; left: 12%; top: 12%; width: 50%; min-height: 72%; padding: 18px; border-radius: 8px; color: var(--ink-dark); background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(39,32,22,.13) 31px 32px), var(--paper); box-shadow: 0 18px 44px rgba(0,0,0,.32); transform: rotate(-2deg); }
-    .paper-sheet strong { display: block; margin-bottom: 12px; font-size: 20px; }
-    .paper-sheet span { display: block; margin-top: 10px; font-weight: 800; }
-    .stamp { position: absolute; right: 12%; bottom: 16%; padding: 18px; border: 3px solid var(--coral); border-radius: 8px; color: var(--coral); font-weight: 950; text-transform: uppercase; transform: rotate(8deg); }
-    .speech { position: absolute; max-width: 190px; padding: 14px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .speech.one { left: 10%; top: 18%; } .speech.two { right: 12%; top: 38%; background: var(--teal); } .speech.three { left: 30%; bottom: 12%; background: var(--coral); }
-    .sound-line { position: absolute; left: 12%; right: 12%; top: 52%; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.4s ease-in-out infinite; }
-    .field-row { position: absolute; left: 8%; right: 8%; height: 36px; border-radius: 999px; background: repeating-linear-gradient(90deg, rgba(139,194,109,.85) 0 18px, rgba(239,198,91,.55) 18px 28px); animation: fieldMove 3.6s linear infinite; }
-    .field-row:nth-child(1) { top: 22%; } .field-row:nth-child(2) { top: 42%; animation-delay: .4s; } .field-row:nth-child(3) { top: 62%; animation-delay: .8s; }
-    @keyframes fieldMove { from { background-position: 0 0; } to { background-position: 56px 0; } }
-    .ledger-strip { position: absolute; left: 10%; right: 10%; bottom: 12%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .ledger-strip span { display: grid; place-items: center; min-height: 46px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; }
-    .pillar { position: absolute; bottom: 20%; width: 70px; height: 190px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--paper), rgba(239,227,198,.65)); animation: cardFloat 3s ease-in-out infinite; }
-    .p1 { left: 22%; } .p2 { left: 43%; animation-delay: .35s; } .p3 { left: 64%; animation-delay: .7s; }
-    .foundation { position: absolute; left: 16%; right: 16%; bottom: 12%; min-height: 48px; display: grid; place-items: center; border-radius: 8px; color: #17120a; background: var(--teal); font-weight: 950; text-transform: uppercase; }
-    @keyframes cardFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .time-line { top: 48%; } .time-dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 24px rgba(239,198,91,.4); animation: spark 2.2s ease-in-out infinite; }
-    .d1 { left: 18%; top: 43%; } .d2 { left: 48%; top: 43%; animation-delay: .35s; } .d3 { right: 18%; top: 43%; animation-delay: .7s; }
-    .time-card { position: absolute; left: 28%; right: 28%; bottom: 14%; display: grid; place-items: center; min-height: 64px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; }
-    .source-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .source-card { display: grid; gap: 10px; min-height: 220px; align-content: start; }
-    .lab-btn { justify-self: start; min-height: 38px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; color: #17120a; background: var(--gold); cursor: pointer; font-weight: 900; }
-    .lab-btn:hover, .lab-btn:focus-visible, .lab-btn.is-selected { background: var(--teal); outline: none; }
-    .preview { color: var(--ink); background: rgba(79,199,183,.1); line-height: 1.5; min-height: 70px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .field-label { display: grid; gap: 7px; color: var(--gold); font-size: 13px; font-weight: 900; }
-    textarea { width: 100%; min-height: 82px; resize: vertical; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 10px; color: var(--ink); background: rgba(0,0,0,.24); outline: none; }
-    textarea:focus { border-color: rgba(79,199,183,.8); box-shadow: 0 0 0 3px rgba(79,199,183,.14); }
-    .vocab-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { display: inline-flex; align-items: center; min-height: 32px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.06); font-size: 12px; font-weight: 850; }
-    .notebook { padding: 18px; }
-    .notebook h2 { margin-bottom: 10px; color: var(--gold); font-size: 22px; line-height: 1.15; }
-    .notebook p { color: var(--muted); line-height: 1.46; }
-    .pulse-card { padding: 13px; margin-top: 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.055); }
-    .pulse-card strong { display: block; margin-bottom: 8px; color: var(--ink); }
-    .mini-stat { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; margin-top: 10px; }
-    .mini-stat b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; color: #17120a; background: var(--teal); font-size: 18px; }
-    .mini-stat span { color: var(--muted); font-size: 13px; line-height: 1.3; }
-    @media (max-width: 1180px) {
-      .topbar { grid-template-columns: minmax(240px, 1fr) minmax(200px, 1fr); align-items: start; }
-      .top-controls { grid-column: 1 / -1; justify-content: flex-start; }
-      .shell { height: calc(100vh - 132px); }
-      .shell { grid-template-columns: 224px minmax(0, 1fr); }
-      .notebook { display: none; }
-      .span-7, .span-5 { grid-column: span 12; }
-      .source-grid, .path-board { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 820px) {
-      .app { overflow: auto; }
-      .topbar { grid-template-columns: 1fr; gap: 10px; }
-      .top-controls { justify-content: flex-start; flex-wrap: wrap; }
-      .shell { height: auto; min-height: 0; grid-template-columns: 1fr; }
-      .rail { overflow-x: auto; overflow-y: hidden; }
-      .lesson-nav { grid-auto-flow: column; grid-auto-columns: 210px; }
-      .stage { overflow: visible; }
-      .slide { min-height: 0; padding: 20px; }
-      .content-grid, .form-grid { grid-template-columns: 1fr; }
-      .content-grid > * { grid-column: span 12; }
-      h1 { font-size: 18px; }
-      .phase { max-width: 100%; }
-      .slide h2, .lab-slide h2, .path-slide h2 { font-size: 32px; }
-      .lede { font-size: 18px; }
-      .hero-board, .visual { min-height: 310px; }
-      .hero-node { position: relative; inset: auto !important; width: auto; margin: 10px; }
-      .hero-path { opacity: .4; }
-      .source-card { min-height: 0; }
-      .paper-sheet { position: relative; left: auto; top: auto; width: auto; min-height: 220px; margin: 14px; transform: none; }
-      .stamp { right: 18px; bottom: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 ShadowDog Digital Studios. All Rights Reserved.">
+<!-- sds:SDS-U5-STUDENT-20261220:2489e1c8a59a454a -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="ShadowDog Digital Studios">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12z' fill='%23B1442F'/%3E%3C/svg%3E">
+<title>Chapter 5: From Isolation to Pearl Harbor — Promise &amp; Practice</title>
+<link rel="stylesheet" href="assets/sds.css">
+<style>#sds-lock{background-image:url(images/ch3_migrant-mother.jpg)}:root{--lock-credit:'"Migrant Mother": Florence Owens Thompson, a 32-year-old pea picker and mother of seven, in Nipomo, California — photograph by Dorothea Lange, March 1936, No known copyright restrictions (Library of Congress)'}</style>
+
 </head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand"><div class="mark">U5</div><div><span class="eyebrow">Crisis & Conflict</span><h1>Chapter 5: From Isolation to Pearl Harbor</h1></div></div>
-      <div class="meter" aria-live="polite">
-        <div class="meter-row"><span id="sectionCounter">Section 1 of 8</span><span class="phase" id="phaseLabel">Opening</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-      <div class="top-controls">
-        <a class="link-btn" href="index.html">Unit Home</a>
-        <a class="link-btn" href="chapter4.html">Previous</a>
-        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
-        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></button>
-        <a class="link-btn" href="chapter6.html">Next</a>
-      </div>
-    </header>
-    <div class="shell">
-      <aside class="rail">
-        <div class="rail-title"><span>Investigation Path</span><span>Ch. 5</span></div>
-        <nav class="lesson-nav" aria-label="Chapter sections"><button class="nav-item is-active" type="button" data-slide="0"><span class="nav-num">1</span><span class="nav-copy"><strong>Opening</strong><span>Start here</span></span></button>
-<button class="nav-item" type="button" data-slide="1"><span class="nav-num">2</span><span class="nav-copy"><strong>Evidence Path</strong><span>Unit thread</span></span></button>
-<button class="nav-item" type="button" data-slide="2"><span class="nav-num">3</span><span class="nav-copy"><strong>The gathering darkness</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="3"><span class="nav-num">4</span><span class="nav-copy"><strong>The determination to stay out</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="4"><span class="nav-num">5</span><span class="nav-copy"><strong>A hard limit on &quot;the good war&quot;</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="5"><span class="nav-num">6</span><span class="nav-copy"><strong>Illinois: the capital of...</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="6"><span class="nav-num">7</span><span class="nav-copy"><strong>Historian Lab</strong><span>Analyze</span></span></button>
-<button class="nav-item" type="button" data-slide="7"><span class="nav-num">8</span><span class="nav-copy"><strong>Exit Claim</strong><span>Write</span></span></button></nav>
-      </aside>
-      <main class="stage">
-        <section class="slide is-active opening-slide" data-title="Opening">
-          <div class="slide-kicker">The road to war, 1931-1941</div>
-          <h2>From Isolation to Pearl Harbor</h2>
-          <p class="lede">It was a quiet Sunday morning, December 7, 1941, when the first Japanese planes came screaming down out of the sky over the American naval base at Pearl Harbor, Hawaii - and in a single hour, the war that America had spent a decade trying to avoid arrived all at once.</p>
-          <div class="content-grid">
-            <div class="span-7 hero-board">
-              <div class="hero-path"></div>
-              <div class="hero-node one"><strong>Promise</strong><span>What the nation said it stood for</span></div>
-              <div class="hero-node two"><strong>Practice</strong><span>Who paid the cost as it grew</span></div>
-              <div class="hero-node three"><strong>Question</strong><span>The attack was devastating. Wave after wave of Japanese aircraft bombed and strafed the unsuspecting fleet, sinking or...</span></div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Chapter Thread</h3><p>Threads: VOICE | BELONGING</p></div>
-              <div class="info-card"><strong>Opening Evidence</strong><p>The attack was devastating. Wave after wave of Japanese aircraft bombed and strafed the unsuspecting fleet, sinking or crippling battleships, destroying aircraft on the ground, and killing more than two thousand Americans before most of...</p></div>
-              <div class="info-card"><strong>Investigation Move</strong><p>Track who gets a voice, who gets land, who controls labor, and who is counted as belonging.</p></div>
-            </div>
-          </div>
-        </section>
+<body data-page="u5-ch5" data-root="" data-notes class="deck-page">
+<a class="sr" href="#main">Skip to content</a>
 
-        <section class="slide path-slide" data-title="Evidence Path">
-          <div class="slide-kicker">Chapter Map</div>
-          <h2>Follow the evidence before you argue the claim.</h2>
-          <p class="lede">This chapter moves through specific turning points, then asks you to judge the evidence like a historian.</p>
-          <div class="content-grid">
-            <div class="span-7 path-board"><div class="path-step"><b>1</b><span>The gathering darkness</span></div><div class="path-step"><b>2</b><span>The determination to stay out</span></div><div class="path-step"><b>3</b><span>A hard limit on &quot;the good war&quot;</span></div><div class="path-step"><b>4</b><span>Illinois: the capital of &quot;America First&quot;</span></div></div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Historian Labs</h3><p>Each activity asks you to test competing interpretations, not just remember a fact.</p></div>
-              <div class="mini-lab"><strong>WAS ISOLATIONISM WISDOM OR FAILURE?</strong><span>Isolationism is often dismissed today as foolish or cowardly. But the strongest version of the argument deserves a...</span></div>
-            </div>
-          </div>
-        </section>
 
-        <section class="slide story-slide" data-title="The gathering darkness">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The gathering darkness</h2>
-          <p class="lede">While America struggled through the Depression, a far greater darkness was rising abroad. In Italy, Benito Mussolini had built the first Fascist dictatorship, glorifying the state, crushing dissent, and dreaming of empire. In Germany, the Depression&#x27;s despair had helped lift Adolf Hitler and his Nazi Party...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual conflict-board" aria-label="The gathering darkness conflict visual">
-            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
-            <div class="pressure-bar b1"></div><div class="pressure-bar b2"></div><div class="pressure-bar b3"></div><div class="pressure-bar b4"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>While America struggled through the Depression, a far greater darkness was rising abroad. In Italy, Benito Mussolini had built the first Fascist dictatorship, glorifying the state, crushing dissent, and dreaming of empire. In Germany, the Depression&#x27;s despair...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>These three aggressive powers - Germany, Italy, and Japan - shared a contempt for democracy, a worship of force, and a hunger for empire, and through the 1930s they grew bolder as the democracies did little to stop them. Hitler rearmed Germany in violation of...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>These three aggressive powers - Germany, Italy, and Japan - shared a contempt for democracy, a worship of force, and a hunger for empire, and through the 1930s they grew bolder as the democracies did little to stop them. Hitler rearmed Germany in...</p></div>
-    </div>
-          </div>
-        </section>
+<header class="mast" hidden><div class="wrap">
+<div class="row"><a class="logo" href="index.html"><b>Promise &amp; Practice</b><span>Unit 5 · 1920–1945</span></a>
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6358" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><label class="sr" for="q">Search Unit 5</label><input id="q" type="search" autocomplete="off" placeholder="Search people, places, terms…"></div></div>
+<nav class="nav" aria-label="Unit 5 sections"><a href="index.html">Home</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="index.html#assignments">Assignments</a><a href="index.html#quizzes">Quizzes</a><a href="index.html#review">Exam Review</a><a href="timeline.html">Timeline</a><a href="images.html">Images</a><a href="flipbook/index.html">Flip-Book</a><a href="terms.html">Key Terms A–Z</a></nav>
+</div></header>
+<main id="main">
+<div class="deck-bar"><div class="wrap"><span class="count" aria-live="polite">01 / 30</span><span class="where"><b>Chapter 5</b> · From Isolation to Pearl Harbor</span>
+<a class="btn" href="flipbook/index.html#ch5" data-reader="5">Read it in the book</a><a class="btn" href="index.html">← Unit 5 hub</a></div></div>
+<div class="deck" data-deck="u5-ch5"><div class="slides">
+<section class="slide cover on" data-title="From Isolation to Pearl Harbor" aria-roledescription="slide"><img src="images/ch5_pearl-harbor-uss-shaw.jpg" alt="A huge fiery explosion throws smoke and burning fragments into the sky above a harbor, with a palm frond in the foreground." loading="lazy" style="--fp:50% 50%;--fw:50% 100%;--fh:50% 50%"><div class="sl-in"><span class="cover-kick">Unit 5 · Chapter 5 · The World at War</span><span class="cover-rule"></span><h1>From Isolation to Pearl Harbor</h1><p class="cover-sub">The road to war, 1931–1941</p><div class="dq"><span>Driving question</span><p>Before Pearl Harbor, should the United States have stayed out of the war or helped Britain?</p></div><button type="button" class="btn primary" data-go="next-slide">Begin →</button></div><span class="cover-credit">The destroyer USS Shaw explodes during the Japanese attack on Pearl Harbor — photograph by the U.S. Navy, December 7, 1941, No known copyright restrictions (National Archives)</span></section>
 
-        <section class="slide story-slide" data-title="The determination to stay out">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The determination to stay out</h2>
-          <p class="lede">It is hard, knowing how the story ends, to appreciate how powerful American isolationism was in the 1930s - but it ran deep, and it came from understandable places. Americans remembered the First World War with bitterness: they had been told that war would make the world safe for democracy, and instead it...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual conflict-board" aria-label="The determination to stay out conflict visual">
-            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
-            <div class="pressure-bar b1"></div><div class="pressure-bar b2"></div><div class="pressure-bar b3"></div><div class="pressure-bar b4"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>It is hard, knowing how the story ends, to appreciate how powerful American isolationism was in the 1930s - but it ran deep, and it came from understandable places. Americans remembered the First World War with bitterness: they had been told that war would...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>This sentiment was so strong that Congress passed a series of Neutrality Acts designed to keep the United States out of any foreign war by forbidding the sale of arms or the lending of money to warring nations. A massive, popular movement arose to keep...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>This sentiment was so strong that Congress passed a series of Neutrality Acts designed to keep the United States out of any foreign war by forbidding the sale of arms or the lending of money to warring nations. A massive, popular movement arose to...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s1"><div class="sl-text"><span class="sl-kick ">Chapter 5 · Opening</span><p class="lede">A little before eight o'clock on Sunday morning, December 7, 1941, Japanese planes appeared over the American naval base at Pearl Harbor, Hawaii.</p><p>In less than two hours they sank or damaged eight battleships, destroyed nearly two hundred aircraft, and killed 2,403 Americans. The next day President Roosevelt told Congress that December 7 was "a date which will live in infamy" and asked for a declaration of war on Japan. Congress voted for it with one member opposed. Three days later Germany and Italy declared war on the United States.</p></div><figure class="sl-media"><img src="images/ch5_infamy-speech-draft.jpg" alt="A typed page titled Proposed Message to the Congress, covered with pencil corrections, including the word infamy written above a crossed-out phrase." loading="lazy"><figcaption class="credit">Roosevelt&#x27;s own typed draft of his war message, with his handwritten change from &quot;world history&quot; to &quot;infamy&quot; — document by President Franklin D. Roosevelt, December 7, 1941, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
 
-        <section class="slide story-slide" data-title="A hard limit on &quot;the good war&quot;">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>A hard limit on &quot;the good war&quot;</h2>
-          <p class="lede">The Second World War is often remembered, with reason, as &quot;the good war&quot; - the war against fascism, the clearest case of good against evil in modern history. But an honest history has to record a stain on America&#x27;s conduct in these prewar years that complicates that comfortable story: the turning-away of...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual conflict-board" aria-label="A hard limit on &quot;the good war&quot; conflict visual">
-            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
-            <div class="pressure-bar b1"></div><div class="pressure-bar b2"></div><div class="pressure-bar b3"></div><div class="pressure-bar b4"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The Second World War is often remembered, with reason, as &quot;the good war&quot; - the war against fascism, the clearest case of good against evil in modern history. But an honest history has to record a stain on America&#x27;s conduct in these prewar years that...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>As the Nazis escalated their persecution of Germany&#x27;s Jews through the 1930s, desperate Jewish families sought to flee, and many sought refuge in the United States. But America&#x27;s doors were largely closed to them - partly because of the restrictive...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>As the Nazis escalated their persecution of Germany&#x27;s Jews through the 1930s, desperate Jewish families sought to flee, and many sought refuge in the United States. But America&#x27;s doors were largely closed to them - partly because of the restrictive...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s2"><div class="sl-text"><span class="sl-kick ">Chapter 5 · Opening</span><p>For ten years before that morning, Americans had argued about whether the wars beginning in Asia and Europe were any of their business. This chapter follows that argument.</p></div></div></section>
 
-        <section class="slide story-slide" data-title="Illinois: the capital of &quot;America First&quot;">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>Illinois: the capital of &quot;America First&quot;</h2>
-          <p class="lede">The great national argument over whether to enter the war had its headquarters in Illinois. The most powerful organization fighting to keep America out of the war was the America First Committee, and it was founded and based in Chicago. America First grew into a mass movement with hundreds of thousands of...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual conflict-board" aria-label="Illinois: the capital of &quot;America First&quot; conflict visual">
-            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
-            <div class="pressure-bar b1"></div><div class="pressure-bar b2"></div><div class="pressure-bar b3"></div><div class="pressure-bar b4"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The great national argument over whether to enter the war had its headquarters in Illinois. The most powerful organization fighting to keep America out of the war was the America First Committee, and it was founded and based in Chicago. America First grew...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>Its most famous spokesman was Charles Lindbergh, the aviator who had become a national hero by flying solo across the Atlantic, and whose fame gave the movement enormous reach. Lindbergh and America First argued passionately that the United States should...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>Its most famous spokesman was Charles Lindbergh, the aviator who had become a national hero by flying solo across the Atlantic, and whose fame gave the movement enormous reach. Lindbergh and America First argued passionately that the United States...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Dictators and conquest" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s3"><div class="sl-text"><span class="sl-kick ">Chapter 5</span><h2>Dictators and conquest</h2><p class="lede">In the 1920s and 1930s, three countries came under governments that glorified war and set out to take territory.</p><p>In Italy, Benito Mussolini took power in 1922. He called his movement Fascism. It banned other parties, controlled the press and promised a new Roman empire. In 1935 Italy invaded Ethiopia.</p></div></div></section>
 
-        <section class="slide lab-slide" data-title="WAS ISOLATIONISM WISDOM OR FAILURE?">
-          <div class="slide-kicker">Be the Historian</div>
-          <h2>WAS ISOLATIONISM WISDOM OR FAILURE?</h2>
-          <p class="lede">Isolationism is often dismissed today as foolish or cowardly. But the strongest version of the argument deserves a fair hearing, because the people who held it were not fools.</p>
-          <div class="content-grid">
-            <div class="span-12 source-grid"><div class="source-card"><strong>wisdom case</strong><p>The case that it was wisdom. The isolationists had learned a hard lesson from the First World War: that intervention in foreign quarrels brought mass death and solved little, and that the public had been manipulated into it. They argued that America&#x27;s job was...</p><button class="lab-btn" type="button" data-response="lab1_0">Use this evidence</button></div><div class="source-card"><strong>failure case</strong><p>The case that it was failure. But the rise of Hitler was not an ordinary quarrel. It was the rise of a genocidal tyranny bent on conquering the world and exterminating whole peoples. To stand aside from that, critics argue, was not prudence but moral failure...</p><button class="lab-btn" type="button" data-response="lab1_1">Use this evidence</button></div></div>
-            <div class="span-12 prompt-box"><strong>Your Turn</strong><p>Your turn. Was 1930s isolationism prudent wisdom learned from a terrible war, or a moral failure in the face of a unique evil - and does the answer depend entirely on knowing what Hitler turned out to be? How should a nation decide when a foreign threat is the ordinary kind to avoid, and when it is the kind that must be confronted? This is not a settled question; it returns in every generation. How would you think...</p></div>
-            <div class="span-12 preview" id="activityPreview1">Choose evidence. Then explain what it proves and what it leaves unresolved.</div>
-          </div>
-        </section>
+<section class="slide " data-title="Dictators and conquest (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s4"><div class="sl-text"><span class="sl-kick ">Chapter 5 · Dictators and conquest, continued</span><p>In Germany, Adolf Hitler and his Nazi Party took power in 1933, during the Depression. Hitler ended elections, jailed opponents and taught that Germans were a master race. His government stripped German Jews of citizenship, jobs and property, and in November 1938 organized mobs that burned synagogues and Jewish shops across the country. Hitler rebuilt the army in violation of the peace treaty, then took Austria and part of Czechoslovakia. Britain and France, hoping to avoid another war, agreed to that last demand at a meeting in Munich in 1938. The policy was called appeasement. Hitler took the rest of Czechoslovakia six months later.</p></div></div></section>
 
-        <section class="slide exit-slide" data-title="Exit Claim">
-          <div class="slide-kicker">Synthesis</div>
-          <h2>What does Chapter 5 prove?</h2>
-          <p class="lede">Author&#x27;s note. This is a chapter where I&#x27;ve worked hard to be fair to people whose conclusions I think the evidence ultimately judges harshly. The isolationists were not villains or cowards; many were decent people who had learned a real lesson from a real catastrophe, and I&#x27;ve tried to give their strongest argument its due...</p>
-          <div class="content-grid">
-            <div class="span-7 activity-box">
-              <h3>Build a Deeper Claim</h3>
-              <div class="form-grid">
-                <label class="field-label">Promise<textarea id="promiseField" placeholder="What promise or ideal appears in this chapter?"></textarea></label>
-                <label class="field-label">Practice<textarea id="practiceField" placeholder="What reality complicates or contradicts it?"></textarea></label>
-                <label class="field-label">Evidence<textarea id="evidenceField" placeholder="Which event, law, document, person, or choice proves it?"></textarea></label>
-                <label class="field-label">Interpretation<textarea id="meaningField" placeholder="What should a historian conclude from this evidence?"></textarea></label>
-              </div>
-              <div class="preview" id="reflectionPreview">Your final claim will appear here as you type.</div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Carry Forward</h3><p>Coming next - Chapter 6: the Second World War itself - the two-front war, the grand and uneasy alliance, the staggering global scale of the deadliest conflict in history, the unfolding Holocaust, and the atomic age born beneath a Chicago...</p></div>
-              <div class="info-card"><strong>Vocabulary</strong><div class="vocab-row"><span class="tag">isolationism</span><span class="tag">Neutrality Acts</span><span class="tag">fascism</span><span class="tag">appeasement</span><span class="tag">Pearl Harbor</span><span class="tag">Lend-Lease</span><span class="tag">America First</span><span class="tag">causation</span></div></div>
-            </div>
-          </div>
-        </section></main>
-      <aside class="notebook" aria-live="polite">
-        <h2 id="notebookTitle">Opening</h2>
-        <p id="notebookText">Track the chapter's evidence before writing your claim.</p>
-        <div class="pulse-card"><strong>Current Task</strong><p id="taskText">Explain the opening conflict in one precise sentence.</p></div>
-        <div class="pulse-card"><strong>Evidence Checklist</strong>
-          <div class="mini-stat"><b>1</b><span>Name the promise being made.</span></div>
-          <div class="mini-stat"><b>2</b><span>Identify who benefits and who pays the cost.</span></div>
-          <div class="mini-stat"><b>3</b><span>Use one concrete event, document, law, or person.</span></div>
-        </div>
-      </aside>
-    </div>
-  </div>
-  <script>
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const navItems = Array.from(document.querySelectorAll(".nav-item"));
-    const progressFill = document.getElementById("progressFill");
-    const sectionCounter = document.getElementById("sectionCounter");
-    const phaseLabel = document.getElementById("phaseLabel");
-    const notebookTitle = document.getElementById("notebookTitle");
-    const notebookText = document.getElementById("notebookText");
-    const taskText = document.getElementById("taskText");
-    const responses = {"lab1_0": "wisdom case: The case that it was wisdom. The isolationists had learned a hard lesson from the First World War: that intervention in foreign quarrels brought mass death and solved little, and that the public had been manipulated into it. They argued that America's job was to perfect its own democracy, not to police the world, and...", "lab1_1": "failure case: The case that it was failure. But the rise of Hitler was not an ordinary quarrel. It was the rise of a genocidal tyranny bent on conquering the world and exterminating whole peoples. To stand aside from that, critics argue, was not prudence but moral failure - a refusal to confront an evil that would only grow more..."};
-    const tasks = [
-      "Explain the opening conflict in one precise sentence.",
-      "Map the evidence path before choosing an interpretation.",
-      "Name the claim, evidence, and tension in this section.",
-      "Explain who benefits, who loses, and what changes.",
-      "Choose one historian lens and test what it proves.",
-      "Write a claim that uses evidence and admits complexity.",
-      "Connect this chapter to the unit's promise-versus-practice argument."
-    ];
-    let current = 0;
-    function activeInsight(slide) {
-      const lede = slide.querySelector(".lede");
-      return lede ? lede.textContent.trim() : "Track the chapter evidence before writing your claim.";
-    }
-    function updateSlide(index) {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
-      navItems.forEach((item, i) => {
-        item.classList.toggle("is-active", i === current);
-        item.setAttribute("aria-current", i === current ? "step" : "false");
-      });
-      const active = slides[current];
-      const title = active.dataset.title || `Section ${current + 1}`;
-      sectionCounter.textContent = `Section ${current + 1} of ${slides.length}`;
-      phaseLabel.textContent = title;
-      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-      notebookTitle.textContent = title;
-      notebookText.textContent = activeInsight(active);
-      taskText.textContent = tasks[Math.min(current, tasks.length - 1)];
-    }
-    navItems.forEach((item) => item.addEventListener("click", () => updateSlide(Number(item.dataset.slide))));
-    document.getElementById("prevBtn").addEventListener("click", () => updateSlide(current - 1));
-    document.getElementById("nextBtn").addEventListener("click", () => updateSlide(current + 1));
-    document.querySelectorAll(".lab-btn").forEach((button) => {
-      button.addEventListener("click", () => {
-        const slide = button.closest(".slide");
-        slide.querySelectorAll(".lab-btn").forEach((btn) => btn.classList.remove("is-selected"));
-        button.classList.add("is-selected");
-        const preview = slide.querySelector(".preview");
-        preview.textContent = responses[button.dataset.response] || "Use this evidence in your response.";
-      });
-    });
-    const fields = ["promiseField", "practiceField", "evidenceField", "meaningField"].map((id) => document.getElementById(id)).filter(Boolean);
-    const reflectionPreview = document.getElementById("reflectionPreview");
-    function updateReflection() {
-      if (!reflectionPreview) return;
-      const values = fields.map((field) => field.value.trim());
-      if (values.every((value) => !value)) {
-        reflectionPreview.textContent = "Your final claim will appear here as you type.";
-        return;
-      }
-      const [promise, practice, evidence, meaning] = values;
-      reflectionPreview.textContent = `Final claim: The promise was ${promise || "a national ideal"}. In practice, ${practice || "the chapter shows a conflict over power"}. The clearest evidence is ${evidence || "one event or document from the chapter"}. A historian should conclude ${meaning || "that crisis, depression, and war changed the meaning of American power"}.`;
-    }
-    fields.forEach((field) => field.addEventListener("input", updateReflection));
-    updateSlide(0);
-  </script>
+<section class="slide " data-title="Dictators and conquest (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s5"><div class="sl-text"><span class="sl-kick ">Chapter 5 · Dictators and conquest, continued</span><p class="lede">In Japan, military leaders gained control of the government. Japan seized Manchuria from China in 1931 and invaded the rest of China in 1937. Japanese troops killed large numbers of civilians, most notoriously in the city of Nanjing.</p><p>In August 1939, Hitler signed a pact with Joseph Stalin, the Communist dictator of the Soviet Union. The two secretly agreed to divide Poland. Germany invaded Poland from the west on September 1, and the Soviet Union invaded from the east two weeks later. Britain and France declared war on Germany. By June 1940, Germany had conquered France and most of western Europe. Britain fought on alone.</p></div></div></section>
+
+<section class="slide " data-title="Dictators and conquest (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s6"><div class="sl-text"><span class="sl-kick ">Chapter 5 · Dictators and conquest, continued</span><p>Americans followed these events more closely than any earlier foreign war, because they could hear them. In the summer and fall of 1940, German planes bombed London night after night. The CBS reporter Edward R. Murrow broadcast live from the rooftops, opening each report with the words "This is London." Listeners in Illinois and Iowa heard the sirens and the explosions behind his voice.</p></div></div></section>
+
+<section class="slide " data-title="Dictators and conquest (5)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s7"><div class="sl-text"><span class="sl-kick ">Chapter 5 · Dictators and conquest, continued</span><p>Earlier warnings had come from Spain and from China. From 1936 to 1939 a civil war in Spain drew in German and Italian forces on one side and Soviet aid on the other, and German planes bombed Spanish towns. In December 1937 Japanese planes sank an American gunboat, the <i>Panay</i>, on a river in China. Japan apologized and paid for the damage, and most Americans were relieved to let the matter drop.</p></div></div></section>
+
+<section class="slide " data-title="The argument at home" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s8"><div class="sl-text"><span class="sl-kick ">Chapter 5</span><h2>The argument at home</h2><p>Most Americans in the 1930s wanted to stay out. Their reasons came from experience. More than 116,000 Americans had died in the First World War, which President Wilson had promised would make the world safe for democracy. Twenty years later Europe was at war again. A Senate investigation in the 1930s argued that bankers and weapons makers had profited from that war and had helped push the country in. Many Americans concluded they had been fooled once and would not be fooled twice. Their position was called isolationism, though most of them preferred "non-intervention."</p></div></div></section>
+
+<section class="slide " data-title="The argument at home (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s9"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The argument at home, continued</span><p class="lede">Congress wrote that view into law. The Neutrality Acts of 1935 to 1937 banned selling weapons or lending money to any country at war.</p><p>After France fell, the argument sharpened into two camps.</p></div></div></section>
+
+<section class="slide " data-title="The argument at home (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s10"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The argument at home, continued</span><p><i>Those who wanted to stay out</i> said the oceans protected the United States, that the country should build up its own defenses, and that sending weapons to Britain would drag Americans into the fighting step by step. Some said Europe's wars were Europe's doing. Some distrusted Roosevelt's growing power. The camp included conservatives, pacifists, socialists, and many ordinary people of both parties.</p></div></div></section>
+
+<section class="slide " data-title="The argument at home (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s11"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The argument at home, continued</span><p class="lede"><i>Those who wanted to help Britain</i> said that if Germany controlled Europe and the Atlantic, the United States would face it alone later, on worse terms. They said Nazi Germany was not an ordinary rival and could not be bargained with, and pointed to Munich as proof.</p><p>Polls showed most Americans wanted both things at once: to help Britain and to stay out of the war.</p></div></div></section>
+
+<section class="slide " data-title="The argument at home (5)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s12"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The argument at home, continued</span><p>The 1940 election showed how close the two parties were on the question. Roosevelt ran for a third term, which no president had done. His Republican opponent, Wendell Willkie, attacked the third term and the New Deal but supported aid to Britain and the draft. Both men promised to keep the country out of the war. Roosevelt won with about 55 percent of the vote.</p></div></div></section>
+
+<section class="slide " data-title="The argument at home (6)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s13"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The argument at home, continued</span><p class="lede">The margins in Congress were sometimes much narrower. In August 1941 the House voted on whether to keep the men drafted the year before in the Army beyond their twelve months. The extension passed by one vote, 203 to 202, four months before Pearl Harbor.</p><p>Roosevelt moved in steps, each one debated. In 1939 Congress allowed weapons sales to countries that paid cash and carried the goods away themselves. In 1940 Congress passed the first peacetime draft in American history, and Roosevelt traded fifty old destroyers to Britain for naval bases. In March 1941, after two months of debate, Congress passed Lend-Lease, which let the president lend war supplies to Britain, and later to the Soviet Union after Hitler broke his pact and invaded it. In August 1941 Roosevelt and Britain's prime minister, Winston Churchill, met at sea and issued the Atlantic Charter, a statement of what they wanted the world to look like after the war.</p></div><figure class="sl-media"><img src="images/ch5_atlantic-charter.jpg" alt="Roosevelt and Churchill sit side by side on a ship&#x27;s deck, smiling, with American and British officers standing behind them." loading="lazy" style="--fp:50% 17%;--fw:50% 63%;--fh:50% 36%"><figcaption class="credit">President Roosevelt and Prime Minister Winston Churchill on the deck of the British battleship HMS Prince of Wales during the secret Atlantic Charter meeting — photograph by the U.S. Navy, August 10, 1941, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
+
+<section class="slide " data-title="The argument at home (7)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s14"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The argument at home, continued</span><p>Meanwhile, relations with Japan worsened. To pressure Japan to leave China, the United States stopped selling it scrap steel and then, in July 1941, oil. Japan bought most of its oil from America. Its leaders had to choose between pulling back and seizing the oil fields of Southeast Asia. They chose to seize them and to strike the American fleet first. Talks in Washington were still going on when the planes took off.</p></div></div></section>
+
+<section class="slide " data-title="The argument at home (8)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s15"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The argument at home, continued</span><p>The attack succeeded in part because of missed warnings. American code-breakers had been reading Japan's diplomatic messages and knew war was near, but the messages did not name the target. Most officers expected the blow to fall on the Philippines or Southeast Asia. On the morning of December 7, an Army radar station on Oahu detected a large flight of planes approaching. The officer on duty assumed they were American bombers expected from California. Nearly half of the Americans killed that day, 1,177 men, died when the battleship <i>Arizona</i> exploded. The fleet's three aircraft carriers were at sea and escaped.</p></div></div></section>
+
+<section class="slide " data-title="The argument at home (9)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s16"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The argument at home, continued</span><p>The admiral and the general in command in Hawaii were removed. Several investigations followed, during the war and after it. They found failures of judgment in Hawaii and failures in Washington to pass along what was known. Historians have found no evidence for the charge, made by some of Roosevelt's opponents, that he knew the attack was coming and let it happen.</p></div></div></section>
+
+<section class="slide bth-slide" id="bth-the-debate-of-1940-41" data-title="Be the Historian: The Debate of 1940–41" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s17"><div class="sl-text"><span class="sl-kick ">Be the Historian</span><h2>The Debate of 1940–41</h2><p>Look at the argument as Americans saw it then, before they knew how it would end.</p><p><strong>For staying out.</strong> The last war cost 116,000 American lives and did not bring lasting peace. Two oceans lay between the United States and its possible enemies. Aid to one side is a step toward fighting. The Constitution gives Congress, not the president, the power to take the country to war.</p><p><strong>For aiding Britain.</strong> Germany had broken every agreement it signed. If Britain fell, Germany would control the Atlantic. It is cheaper to supply someone else's army than to send your own. The Nazi government's treatment of its own people showed what it would do to others.</p><p><strong>Your turn.</strong> Which arguments on each side depended on facts that could be checked in 1940, and which depended on guesses about the future? How much did each side have to assume about Hitler's plans? Does knowing what happened later make it easier or harder to judge the people who had to decide then?</p><p class="no-print" style="font:600 15px var(--sans)">Ready to practice? <a href="assignments/ch5.html">Open the Chapter 5 assignment →</a></p></div></div></section>
+
+<section class="slide " data-title="The refugee question" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s18"><div class="sl-text"><span class="sl-kick ">Chapter 5</span><h2>The refugee question</h2><p class="lede">As Nazi persecution grew, hundreds of thousands of German and Austrian Jews tried to leave. Many applied to come to the United States.</p><p>The immigration law of 1924, which you read about in Chapter 2, was still in force. It allowed about 27,000 people a year from Germany and Austria combined. By 1939 the waiting list was several years long. Applicants also had to prove they would not need public support, and American officials overseas applied that rule strictly.</p></div></div></section>
+
+<section class="slide " data-title="The refugee question (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s19"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The refugee question, continued</span><p>Proposals to admit more people did not pass. In 1939 a bill to admit 20,000 refugee children outside the quota died in Congress. Polls showed that large majorities of Americans opposed raising the limits. Unemployment was still about 17 percent, and many feared newcomers would take jobs. Some officials feared German spies would enter among the refugees. Prejudice against Jews was also widespread, and some who opposed admitting refugees said so openly. Other Americans, including church groups, labor leaders and members of Congress from both parties, pressed to let more people in.</p></div></div></section>
+
+<section class="slide " data-title="The refugee question (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s20"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The refugee question, continued</span><p>In May 1939 the ship <i>St. Louis</i> left Germany with 937 passengers, almost all of them Jewish, bound for Cuba. Cuba admitted 28 and turned the rest away. The ship sailed along the Florida coast while its passengers appealed to the United States. The government answered that they would have to wait their turn under the quota. The ship went back to Europe, where Britain, France, Belgium and the Netherlands took the passengers in. Germany conquered three of those countries the next year. Of the passengers, 254 were later killed.</p></div></div></section>
+
+<section class="slide " data-title="The refugee question (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s21"><div class="sl-text"><span class="sl-kick ">Chapter 5 · The refugee question, continued</span><p>Between 1933 and 1945 the United States admitted roughly 200,000 refugees from Nazi rule, more than any other single country. Many more applied and were not admitted. No one in 1939 knew that the Nazi government would go on to murder six million Jews. That program began in 1941.</p></div></div></section>
+
+<section class="slide ill-slide" id="illinois-the-center-of-america-first" data-title="Illinois: the center of &quot;America First&quot;" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s22"><div class="sl-text"><span class="sl-kick green">Illinois Lens</span><h2>Illinois: the center of &quot;America First&quot;</h2><p>The largest organization opposing entry into the war was the America First Committee. It was founded in 1940 and had its headquarters in Chicago. Its chairman was Robert E. Wood, the head of Sears, Roebuck. It grew to about 800,000 members across the country. The <i>Chicago Tribune</i>, the most widely read newspaper in the Midwest, took the same side. Chicago was also home to active groups on the other side that raised money and support for Britain.</p></div></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: the center of &quot;America First&quot; (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s23"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p>America First's best-known speaker was Charles Lindbergh, who had become a national hero in 1927 by flying alone across the Atlantic. He drew huge crowds. In September 1941, in a speech in Des Moines, Iowa, he named three groups he said were pushing the country toward war: the British, the Roosevelt administration, and American Jews. Newspapers and politicians of both parties condemned the speech as an attack on a religious minority, and so did many of America First's own supporters. The committee's support fell afterward.</p></div></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: the center of &quot;America First&quot; (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s24"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p class="lede">Four days after Pearl Harbor, the America First Committee voted to disband and urged its members to support the war. Many of them enlisted.</p><p>Illinois as a whole reflected the national split. The Chicago area, with its large German, Irish and Scandinavian populations and the <i>Tribune</i> on every newsstand, leaned strongly toward staying out. So did much of the rural Midwest. Chicago was also home to one of the largest Polish communities in the world and to large Czech, Greek and Jewish communities, whose homelands had been invaded and who raised money for relief and pressed for aid to the Allies.</p></div></div></section>
+
+<section class="slide " data-title="Summing up" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s25"><div class="sl-text"><span class="sl-kick ">Chapter 5 · Summing up</span><p>In the 1930s most Americans wanted no part of another foreign war, and Congress passed laws to keep the country out. As Germany and Japan conquered their neighbors, Americans argued over how much to help the countries resisting them, and the government moved step by step toward aid. The country kept its immigration limits in place while people tried to flee Nazi rule. On December 7, 1941, Japan's attack ended the argument about entering the war.</p></div><figure class="sl-media"><img src="images/ch5_fdr-signs-declaration.jpg" alt="President Roosevelt, seated at a desk in a dark suit with a black armband, signs a document with a pen while men stand behind him." loading="lazy"><figcaption class="credit">President Franklin D. Roosevelt signs the declaration of war against Japan the day after Pearl Harbor; the black armband is for his mother, who had died that fall — photograph, December 8, 1941, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
+
+<section class="slide " data-title="Summing up (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch5s26"><div class="sl-text"><span class="sl-kick ">Chapter 5 · Summing up</span><p>The United States now faced Japan in the Pacific and Germany and Italy in Europe.</p></div></div></section>
+
+<section class="slide wb-slide" id="word-builder" data-title="Word Builder" aria-roledescription="slide"><div class="sl-in" data-hl="ch5wb"><div class="go-head"><span class="sl-kick">Chapter 5 · Word Builder</span><h2>Break the big words apart</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Long words are built from smaller parts. Learn the parts and you can figure out words you have never seen.</p></div><div class="wb"><div class="wb-row"><h3>isolationism</h3><div class="wb-parts"><span class="wb-part"><b>isolate</b><i>to set apart</i></span><span class="wb-part"><b>-ion</b><i>the act of</i></span><span class="wb-part"><b>-ism</b><i>a belief</i></span></div><p class="wb-mean"><strong>So it means:</strong> The belief that a country should stay apart from other countries&#x27; wars.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">aislacionismo</span></span><span><b>Same family:</b> isolate · isolation · isolationist</span></p></div><div class="wb-row"><h3>neutrality</h3><div class="wb-parts"><span class="wb-part"><b>neutral</b><i>not taking a side</i></span><span class="wb-part"><b>-ity</b><i>the state of</i></span></div><p class="wb-mean"><strong>So it means:</strong> The state of not taking a side in a war or an argument.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">neutralidad</span></span><span><b>Same family:</b> neutral · neutralize</span></p></div><div class="wb-row"><h3>appeasement</h3><div class="wb-parts"><span class="wb-part"><b>appease</b><i>to calm someone by giving what they ask for</i></span><span class="wb-part"><b>-ment</b><i>the act of</i></span></div><p class="wb-mean"><strong>So it means:</strong> Giving in to a demand in the hope of keeping the peace.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">apaciguamiento</span></span><span><b>Same family:</b> appease · peace · peaceful</span></p></div></div></div></section>
+
+<section class="slide " id="vocabulary" data-title="Vocabulary" aria-roledescription="slide"><div class="sl-in" data-hl="ch5voc"><div class="go-head"><span class="sl-kick">Chapter 5 · Words to know</span><h2>Vocabulary</h2></div><div class="terms-list"><div><b><a href="terms.html#t-isolationism">isolationism</a></b><span>The view that the United States should stay out of other countries&#x27; wars. Most people who held it preferred the name non-intervention.</span></div><div><b><a href="terms.html#t-neutrality-acts">Neutrality Acts</a></b><span>Laws passed from 1935 to 1937 to keep the United States out of foreign wars. They banned selling weapons or lending money to any country at war.</span></div><div><b><a href="terms.html#t-fascism">fascism</a></b><span>The movement led by Benito Mussolini, who took power in Italy in 1922. It banned other parties, controlled the press and glorified war.</span></div><div><b><a href="terms.html#t-appeasement">appeasement</a></b><span>Giving in to a demand in the hope of avoiding war. In 1938 Britain and France agreed to let Hitler take part of Czechoslovakia.</span></div><div><b><a href="terms.html#t-pearl-harbor">Pearl Harbor</a></b><span>The American naval base in Hawaii that Japanese planes attacked on December 7, 1941. The next day the United States declared war on Japan.</span></div><div><b><a href="terms.html#t-lend-lease">Lend-Lease</a></b><span>A 1941 law that let the president lend war supplies to Britain, and later to the Soviet Union.</span></div><div><b><a href="terms.html#t-america-first">America First</a></b><span>The America First Committee was the largest group that opposed entering the Second World War. It began in 1940 and voted to disband four days after Pearl Harbor.</span></div><div><b><a href="terms.html#t-causation">causation</a></b><span>The study of why things happen. Most events have more than one cause, and historians weigh which causes mattered most.</span></div></div><p class="note-small"><strong>Author's note.</strong> The people in this chapter had to decide without knowing what came next. We know. That makes it easy to be sure what they should have done. A fair test is to ask what a person knew at the moment of the decision, what that person could reasonably have found out, and what each choice risked. Then compare the decision with what followed. Both steps matter.</p></div></section>
+
+<section class="slide " id="go-deeper" data-title="Go deeper" aria-roledescription="slide"><div class="sl-in"><div class="go-head"><span class="sl-kick">Chapter 5 · Go deeper</span><h2>Investigations and practice</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Do the assignment, then open a deep dive.</p></div><div class="go-grid"><a class="card" href="assignments/ch5.html"><img src="images/ch5_atlantic-charter.jpg" alt="Roosevelt and Churchill sit side by side on a ship&#x27;s deck, smiling, with American and British officers standing behind them." loading="lazy" style="--fp:50% 17%;--fw:50% 63%;--fh:50% 36%"><div class="body"><span class="lbl green">Assignment · Ch 5</span><span class="t">Stay Out or Aid Britain?</span><span class="d">Sort the arguments by side + fact-or-guess sort + write both cases · opens on its own page</span></div></a>
+<a class="card" href="quizzes/world-war.html"><img src="images/ch6_great-lakes-recruits.jpg" alt="Rows of sailors in white uniforms stand at attention on a lawn in front of a brick barracks building." loading="lazy" style="--fp:50% 100%;--fw:50% 100%;--fh:50% 69%"><div class="body"><span class="lbl gold">Quiz</span><span class="t">The World at War Quiz</span><span class="d">10 questions</span></div></a>
+<a class="card" href="chapter6.html"><img src="images/ch6_united-we-are-strong.jpg" alt="A poster shows a row of cannon barrels firing upward, each barrel wrapped in the flag of an Allied nation." loading="lazy" style="--fp:50% 69%;--fw:50% 81%;--fh:50% 64%"><div class="body"><span class="lbl gray">Next · Chapter 6</span><span class="t">A World at War</span><span class="d">Chapter 6: the Second World War — the fighting on two fronts, the alliance of the United States, Britain and the Soviet Union, the Holocaust, and the …</span></div></a>
+</div><p style="margin:0"><a class="btn" href="index.html#chapters">← Back to the Unit 5 hub</a></p></div></section>
+
+</div>
+<div class="deck-nav no-print"><button type="button" class="arrow" data-go="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-label="Slides"></div><button type="button" class="arrow" data-go="next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="kbd-hint no-print">Use the arrows, the dots, or the ← → keys on your keyboard. On a tablet, swipe.</p></div>
+
+</main>
+<footer class="rights"><div class="wrap">© 2026 ShadowDog Digital Studios. All Rights Reserved.</div></footer>
+<script src="assets/search.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/sds.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/watermark.js"></script>
+<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})})();</script>
 </body>
 </html>

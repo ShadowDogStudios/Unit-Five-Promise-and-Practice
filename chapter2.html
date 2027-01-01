@@ -1,508 +1,101 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unit 5 Chapter 2: Culture Clash in the Twenties</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0d0c0b;
-      --ink: #f7f0e4;
-      --muted: #cfc4b6;
-      --quiet: #948779;
-      --line: rgba(255,255,255,.15);
-      --gold: #efb84f;
-      --amber: #efb84f;
-      --teal: #78c9a0;
-      --mint: #78c9a0;
-      --coral: #d95f4f;
-      --red: #d95f4f;
-      --green: #9fbd65;
-      --blue: #6bb1df;
-      --panel: rgba(18,15,13,.84);
-      --panel-strong: rgba(27,21,18,.94);
-      --paper: #eadfc4;
-      --ink-dark: #241b12;
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; width: 100%; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-    }
-    button, textarea { font: inherit; color: inherit; }
-    h1, h2, h3, p { margin-top: 0; }
-    .app {
-      min-height: 100vh;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(239,198,91,.16), transparent 30%),
-        linear-gradient(225deg, rgba(79,199,183,.13), transparent 34%),
-        linear-gradient(180deg, #0d0c0b, #1d1713 58%, #080807);
-    }
-    .app::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 70px 70px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 82%);
-    }
-    .topbar {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(300px, 1.2fr) minmax(220px, .8fr) auto;
-      gap: 16px;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(13,12,11,.86);
-      backdrop-filter: blur(18px);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 54px;
-      height: 54px;
-      flex: 0 0 auto;
-      border: 2px solid rgba(255,255,255,.62);
-      border-radius: 8px;
-      color: #17120a;
-      background: linear-gradient(135deg, var(--amber), var(--mint));
-      font-weight: 950;
-    }
-    .eyebrow { display: block; color: var(--gold); font-size: 12px; font-weight: 950; text-transform: uppercase; }
-    h1 { margin-bottom: 0; font-size: 21px; line-height: 1.12; letter-spacing: 0; }
-    .meter-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 850; }
-    .phase { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
-    .progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.12); }
-    .progress-fill { width: 10%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--amber), var(--mint), var(--blue)); transition: width .35s ease; }
-    .top-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; }
-    .icon-btn, .link-btn {
-      display: inline-grid;
-      place-items: center;
-      min-width: 42px;
-      min-height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255,255,255,.08);
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform .16s ease, background .16s ease, border-color .16s ease;
-    }
-    .link-btn { padding: 0 12px; color: var(--ink); font-weight: 900; font-size: 13px; }
-    .icon-btn:hover, .icon-btn:focus-visible, .link-btn:hover, .link-btn:focus-visible { transform: translateY(-1px); border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.14); outline: none; }
-    .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .shell {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 264px minmax(0, 1fr) 318px;
-      gap: 14px;
-      height: calc(100vh - 83px);
-      padding: 14px;
-      min-height: 0;
-    }
-    .rail, .notebook, .stage {
-      min-height: 0;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 60px rgba(0,0,0,.24);
-    }
-    .rail { padding: 12px; }
-    .rail-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; }
-    .lesson-nav { display: grid; gap: 10px; }
-    .nav-item { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; width: 100%; min-height: 58px; padding: 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: var(--ink); background: rgba(255,255,255,.055); cursor: pointer; text-align: left; }
-    .nav-item:hover, .nav-item:focus-visible, .nav-item.is-active { border-color: rgba(239,198,91,.78); background: rgba(239,198,91,.12); outline: none; }
-    .nav-num { display: grid; place-items: center; width: 40px; height: 34px; border-radius: 8px; color: #17120a; background: linear-gradient(135deg, var(--gold), #f5d97c); font-weight: 950; }
-    .nav-copy { display: grid; gap: 2px; min-width: 0; }
-    .nav-copy strong { overflow-wrap: anywhere; font-size: 13px; line-height: 1.1; }
-    .nav-copy span { color: var(--muted); font-size: 12px; line-height: 1.15; }
-    .stage { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025)), rgba(10,11,10,.78); }
-    .slide { display: none; min-height: 100%; padding: 48px; animation: slideIn .28s ease both; }
-    .slide.is-active { display: block; }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .slide-kicker { margin-bottom: 16px; color: var(--gold); font-size: 13px; font-weight: 950; text-transform: uppercase; }
-    .slide h2 { max-width: 940px; margin-bottom: 16px; font-size: clamp(36px, 5.7vw, 64px); line-height: 1; letter-spacing: 0; }
-    .lab-slide h2, .path-slide h2 { max-width: 980px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; }
-    .lede { max-width: 880px; color: var(--muted); font-size: clamp(18px, 2vw, 23px); line-height: 1.45; }
-    .content-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
-    .span-12 { grid-column: span 12; } .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; }
-    .stack { display: grid; gap: 12px; align-content: start; }
-    .callout, .info-card, .source-card, .activity-box, .preview, .prompt-box, .mini-lab, .path-step {
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 8px;
-      background: rgba(255,255,255,.055);
-      box-shadow: 0 18px 42px rgba(0,0,0,.18);
-      padding: 16px;
-    }
-    .callout, .prompt-box { border-color: rgba(239,198,91,.32); background: linear-gradient(135deg, rgba(239,198,91,.14), rgba(255,255,255,.045)); }
-    .callout h3, .info-card strong, .source-card strong, .activity-box h3, .prompt-box strong, .mini-lab strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 15px; line-height: 1.2; }
-    .callout p, .info-card p, .source-card p, .prompt-box p, .mini-lab span { margin-bottom: 0; color: var(--muted); line-height: 1.45; }
-    .hero-board, .visual { position: relative; min-height: 360px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: linear-gradient(135deg, rgba(219,115,95,.13), rgba(79,199,183,.1)), rgba(255,255,255,.045); }
-    .hero-path, .route-line, .time-line { position: absolute; left: 10%; right: 10%; top: 50%; height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.8s ease-in-out infinite; }
-    @keyframes pulseLine { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-    .hero-node { position: absolute; width: 215px; padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(8,10,10,.82); box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .hero-node strong { display: block; color: var(--gold); margin-bottom: 6px; }
-    .hero-node span { color: var(--muted); font-size: 13px; line-height: 1.35; }
-    .hero-node.one { left: 8%; top: 14%; } .hero-node.two { right: 8%; top: 34%; } .hero-node.three { left: 22%; bottom: 10%; }
-    .path-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .path-step { display: grid; grid-template-columns: 42px 1fr; gap: 10px; align-items: center; min-height: 70px; }
-    .path-step b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: #17120a; background: var(--teal); }
-    .path-step span { color: var(--muted); line-height: 1.25; }
-    .map-land { position: absolute; width: 110px; height: 90px; border-radius: 8px; background: rgba(239,198,91,.7); box-shadow: 0 16px 34px rgba(0,0,0,.24); }
-    .map-land.one { left: 10%; top: 18%; } .map-land.two { right: 12%; top: 30%; background: rgba(79,199,183,.72); } .map-land.three { left: 36%; bottom: 16%; background: rgba(219,115,95,.72); }
-    .route-line { transform: rotate(-8deg); } .route-arrow { position: absolute; left: 48%; top: 42%; width: 18px; height: 18px; border-top: 4px solid var(--ink); border-right: 4px solid var(--ink); transform: rotate(45deg); animation: arrowMove 2.6s ease-in-out infinite; }
-    @keyframes arrowMove { 0%,100% { translate: -18px 8px; opacity: .45; } 50% { translate: 26px 0; opacity: 1; } }
-    .map-label { position: absolute; padding: 8px 10px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; font-size: 12px; }
-    .map-label.left { left: 8%; bottom: 12%; } .map-label.right { right: 8%; top: 12%; background: var(--coral); }
-    .pressure-bar { position: absolute; bottom: 0; width: 16%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--coral), rgba(219,115,95,.22)); animation: barRise 2.2s ease-in-out infinite; }
-    .b1 { left: 12%; height: 30%; } .b2 { left: 32%; height: 62%; animation-delay: .2s; } .b3 { left: 52%; height: 45%; background: linear-gradient(180deg, var(--gold), rgba(239,198,91,.2)); animation-delay: .4s; } .b4 { left: 72%; height: 78%; background: linear-gradient(180deg, var(--teal), rgba(79,199,183,.2)); animation-delay: .6s; }
-    @keyframes barRise { 0%,100% { transform: scaleY(.9); opacity: .65; } 50% { transform: scaleY(1); opacity: 1; } }
-    .spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 30px var(--gold); animation: spark 1.8s ease-in-out infinite; }
-    .s1 { left: 18%; top: 22%; } .s2 { left: 58%; top: 18%; animation-delay: .35s; } .s3 { right: 20%; top: 44%; animation-delay: .7s; }
-    @keyframes spark { 0%,100% { scale: .7; opacity: .45; } 50% { scale: 1.2; opacity: 1; } }
-    .paper-sheet { position: absolute; left: 12%; top: 12%; width: 50%; min-height: 72%; padding: 18px; border-radius: 8px; color: var(--ink-dark); background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(39,32,22,.13) 31px 32px), var(--paper); box-shadow: 0 18px 44px rgba(0,0,0,.32); transform: rotate(-2deg); }
-    .paper-sheet strong { display: block; margin-bottom: 12px; font-size: 20px; }
-    .paper-sheet span { display: block; margin-top: 10px; font-weight: 800; }
-    .stamp { position: absolute; right: 12%; bottom: 16%; padding: 18px; border: 3px solid var(--coral); border-radius: 8px; color: var(--coral); font-weight: 950; text-transform: uppercase; transform: rotate(8deg); }
-    .speech { position: absolute; max-width: 190px; padding: 14px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .speech.one { left: 10%; top: 18%; } .speech.two { right: 12%; top: 38%; background: var(--teal); } .speech.three { left: 30%; bottom: 12%; background: var(--coral); }
-    .sound-line { position: absolute; left: 12%; right: 12%; top: 52%; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.4s ease-in-out infinite; }
-    .field-row { position: absolute; left: 8%; right: 8%; height: 36px; border-radius: 999px; background: repeating-linear-gradient(90deg, rgba(139,194,109,.85) 0 18px, rgba(239,198,91,.55) 18px 28px); animation: fieldMove 3.6s linear infinite; }
-    .field-row:nth-child(1) { top: 22%; } .field-row:nth-child(2) { top: 42%; animation-delay: .4s; } .field-row:nth-child(3) { top: 62%; animation-delay: .8s; }
-    @keyframes fieldMove { from { background-position: 0 0; } to { background-position: 56px 0; } }
-    .ledger-strip { position: absolute; left: 10%; right: 10%; bottom: 12%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .ledger-strip span { display: grid; place-items: center; min-height: 46px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; }
-    .pillar { position: absolute; bottom: 20%; width: 70px; height: 190px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--paper), rgba(239,227,198,.65)); animation: cardFloat 3s ease-in-out infinite; }
-    .p1 { left: 22%; } .p2 { left: 43%; animation-delay: .35s; } .p3 { left: 64%; animation-delay: .7s; }
-    .foundation { position: absolute; left: 16%; right: 16%; bottom: 12%; min-height: 48px; display: grid; place-items: center; border-radius: 8px; color: #17120a; background: var(--teal); font-weight: 950; text-transform: uppercase; }
-    @keyframes cardFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .time-line { top: 48%; } .time-dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 24px rgba(239,198,91,.4); animation: spark 2.2s ease-in-out infinite; }
-    .d1 { left: 18%; top: 43%; } .d2 { left: 48%; top: 43%; animation-delay: .35s; } .d3 { right: 18%; top: 43%; animation-delay: .7s; }
-    .time-card { position: absolute; left: 28%; right: 28%; bottom: 14%; display: grid; place-items: center; min-height: 64px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; }
-    .source-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .source-card { display: grid; gap: 10px; min-height: 220px; align-content: start; }
-    .lab-btn { justify-self: start; min-height: 38px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; color: #17120a; background: var(--gold); cursor: pointer; font-weight: 900; }
-    .lab-btn:hover, .lab-btn:focus-visible, .lab-btn.is-selected { background: var(--teal); outline: none; }
-    .preview { color: var(--ink); background: rgba(79,199,183,.1); line-height: 1.5; min-height: 70px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .field-label { display: grid; gap: 7px; color: var(--gold); font-size: 13px; font-weight: 900; }
-    textarea { width: 100%; min-height: 82px; resize: vertical; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 10px; color: var(--ink); background: rgba(0,0,0,.24); outline: none; }
-    textarea:focus { border-color: rgba(79,199,183,.8); box-shadow: 0 0 0 3px rgba(79,199,183,.14); }
-    .vocab-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { display: inline-flex; align-items: center; min-height: 32px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.06); font-size: 12px; font-weight: 850; }
-    .notebook { padding: 18px; }
-    .notebook h2 { margin-bottom: 10px; color: var(--gold); font-size: 22px; line-height: 1.15; }
-    .notebook p { color: var(--muted); line-height: 1.46; }
-    .pulse-card { padding: 13px; margin-top: 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.055); }
-    .pulse-card strong { display: block; margin-bottom: 8px; color: var(--ink); }
-    .mini-stat { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; margin-top: 10px; }
-    .mini-stat b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; color: #17120a; background: var(--teal); font-size: 18px; }
-    .mini-stat span { color: var(--muted); font-size: 13px; line-height: 1.3; }
-    @media (max-width: 1180px) {
-      .topbar { grid-template-columns: minmax(240px, 1fr) minmax(200px, 1fr); align-items: start; }
-      .top-controls { grid-column: 1 / -1; justify-content: flex-start; }
-      .shell { height: calc(100vh - 132px); }
-      .shell { grid-template-columns: 224px minmax(0, 1fr); }
-      .notebook { display: none; }
-      .span-7, .span-5 { grid-column: span 12; }
-      .source-grid, .path-board { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 820px) {
-      .app { overflow: auto; }
-      .topbar { grid-template-columns: 1fr; gap: 10px; }
-      .top-controls { justify-content: flex-start; flex-wrap: wrap; }
-      .shell { height: auto; min-height: 0; grid-template-columns: 1fr; }
-      .rail { overflow-x: auto; overflow-y: hidden; }
-      .lesson-nav { grid-auto-flow: column; grid-auto-columns: 210px; }
-      .stage { overflow: visible; }
-      .slide { min-height: 0; padding: 20px; }
-      .content-grid, .form-grid { grid-template-columns: 1fr; }
-      .content-grid > * { grid-column: span 12; }
-      h1 { font-size: 18px; }
-      .phase { max-width: 100%; }
-      .slide h2, .lab-slide h2, .path-slide h2 { font-size: 32px; }
-      .lede { font-size: 18px; }
-      .hero-board, .visual { min-height: 310px; }
-      .hero-node { position: relative; inset: auto !important; width: auto; margin: 10px; }
-      .hero-path { opacity: .4; }
-      .source-card { min-height: 0; }
-      .paper-sheet { position: relative; left: auto; top: auto; width: auto; min-height: 220px; margin: 14px; transform: none; }
-      .stamp { right: 18px; bottom: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 ShadowDog Digital Studios. All Rights Reserved.">
+<!-- sds:SDS-U5-STUDENT-20261220:61fadf66408c5fcf -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="ShadowDog Digital Studios">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12z' fill='%23B1442F'/%3E%3C/svg%3E">
+<title>Chapter 2: Culture Clash in the Twenties — Promise &amp; Practice</title>
+<link rel="stylesheet" href="assets/sds.css">
+<style>#sds-lock{background-image:url(images/ch3_migrant-mother.jpg)}:root{--lock-credit:'"Migrant Mother": Florence Owens Thompson, a 32-year-old pea picker and mother of seven, in Nipomo, California — photograph by Dorothea Lange, March 1936, No known copyright restrictions (Library of Congress)'}</style>
+
 </head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand"><div class="mark">U5</div><div><span class="eyebrow">Crisis & Conflict</span><h1>Chapter 2: Culture Clash in the Twenties</h1></div></div>
-      <div class="meter" aria-live="polite">
-        <div class="meter-row"><span id="sectionCounter">Section 1 of 9</span><span class="phase" id="phaseLabel">Opening</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-      <div class="top-controls">
-        <a class="link-btn" href="index.html">Unit Home</a>
-        <a class="link-btn" href="chapter1.html">Previous</a>
-        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
-        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></button>
-        <a class="link-btn" href="chapter3.html">Next</a>
-      </div>
-    </header>
-    <div class="shell">
-      <aside class="rail">
-        <div class="rail-title"><span>Investigation Path</span><span>Ch. 2</span></div>
-        <nav class="lesson-nav" aria-label="Chapter sections"><button class="nav-item is-active" type="button" data-slide="0"><span class="nav-num">1</span><span class="nav-copy"><strong>Opening</strong><span>Start here</span></span></button>
-<button class="nav-item" type="button" data-slide="1"><span class="nav-num">2</span><span class="nav-copy"><strong>Evidence Path</strong><span>Unit thread</span></span></button>
-<button class="nav-item" type="button" data-slide="2"><span class="nav-num">3</span><span class="nav-copy"><strong>Modernism versus fundamentalism</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="3"><span class="nav-num">4</span><span class="nav-copy"><strong>The Klan reborn</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="4"><span class="nav-num">5</span><span class="nav-copy"><strong>Slamming the golden door</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="5"><span class="nav-num">6</span><span class="nav-copy"><strong>Illinois: the culture war in an...</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="6"><span class="nav-num">7</span><span class="nav-copy"><strong>Historian Lab</strong><span>Analyze</span></span></button>
-<button class="nav-item" type="button" data-slide="7"><span class="nav-num">8</span><span class="nav-copy"><strong>Historian Lab</strong><span>Analyze</span></span></button>
-<button class="nav-item" type="button" data-slide="8"><span class="nav-num">9</span><span class="nav-copy"><strong>Exit Claim</strong><span>Write</span></span></button></nav>
-      </aside>
-      <main class="stage">
-        <section class="slide is-active opening-slide" data-title="Opening">
-          <div class="slide-kicker">The backlash beneath the boom, 1920-1929</div>
-          <h2>Culture Clash in the Twenties</h2>
-          <p class="lede">In the sweltering summer of 1925, in the small town of Dayton, Tennessee, a high school teacher went on trial for the crime of teaching his students that human beings had evolved - and the whole roaring conflict of the decade crowded into one hot, crowded courtroom.</p>
-          <div class="content-grid">
-            <div class="span-7 hero-board">
-              <div class="hero-path"></div>
-              <div class="hero-node one"><strong>Promise</strong><span>What the nation said it stood for</span></div>
-              <div class="hero-node two"><strong>Practice</strong><span>Who paid the cost as it grew</span></div>
-              <div class="hero-node three"><strong>Question</strong><span>The teacher was John Scopes, and the case became known as the Scopes &quot;Monkey Trial.&quot; Tennessee had passed a law making...</span></div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Chapter Thread</h3><p>Threads: BELONGING | VOICE</p></div>
-              <div class="info-card"><strong>Opening Evidence</strong><p>The teacher was John Scopes, and the case became known as the Scopes &quot;Monkey Trial.&quot; Tennessee had passed a law making it illegal to teach evolution in public schools, on the grounds that it contradicted the Bible&#x27;s account of creation...</p></div>
-              <div class="info-card"><strong>Investigation Move</strong><p>Track who gets a voice, who gets land, who controls labor, and who is counted as belonging.</p></div>
-            </div>
-          </div>
-        </section>
+<body data-page="u5-ch2" data-root="" data-notes class="deck-page">
+<a class="sr" href="#main">Skip to content</a>
 
-        <section class="slide path-slide" data-title="Evidence Path">
-          <div class="slide-kicker">Chapter Map</div>
-          <h2>Follow the evidence before you argue the claim.</h2>
-          <p class="lede">This chapter moves through specific turning points, then asks you to judge the evidence like a historian.</p>
-          <div class="content-grid">
-            <div class="span-7 path-board"><div class="path-step"><b>1</b><span>Modernism versus fundamentalism</span></div><div class="path-step"><b>2</b><span>The Klan reborn</span></div><div class="path-step"><b>3</b><span>Slamming the golden door</span></div><div class="path-step"><b>4</b><span>Illinois: the culture war in an immigrant city</span></div></div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Historian Labs</h3><p>Each activity asks you to test competing interpretations, not just remember a fact.</p></div>
-              <div class="mini-lab"><strong>WHY DID THE KLAN SURGE - IN THE NORTH?</strong><span>The most surprising fact about the 1920s Klan is its strength in the North and Midwest, far from the old...</span></div><div class="mini-lab"><strong>READING THE QUOTAS&#x27; INTENT</strong><span>The 1924 immigration law set numerical quotas by country. On the surface, that sounds like neutral bookkeeping...</span></div>
-            </div>
-          </div>
-        </section>
 
-        <section class="slide story-slide" data-title="Modernism versus fundamentalism">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>Modernism versus fundamentalism</h2>
-          <p class="lede">The Scopes trial dramatized a genuine and deep divide that the modern age had opened: the clash between modernism and fundamentalism. The new century had brought a flood of unsettling change - Darwin&#x27;s theory of evolution, new scientific understandings of the universe, modern ideas in art and morality, the...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual voice-board" aria-label="Modernism versus fundamentalism voice visual">
-            <div class="speech one">claim</div><div class="speech two">answer</div><div class="speech three">challenge</div>
-            <div class="sound-line"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The Scopes trial dramatized a genuine and deep divide that the modern age had opened: the clash between modernism and fundamentalism. The new century had brought a flood of unsettling change - Darwin&#x27;s theory of evolution, new scientific understandings of the...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>Fundamentalism arose as a movement to defend traditional religious belief against this modern tide, insisting on the literal truth of the Bible against the claims of modern science. The Scopes trial was the clash made visible. In the courtroom, Darrow...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>Fundamentalism arose as a movement to defend traditional religious belief against this modern tide, insisting on the literal truth of the Bible against the claims of modern science. The Scopes trial was the clash made visible. In the courtroom...</p></div>
-    </div>
-          </div>
-        </section>
+<header class="mast" hidden><div class="wrap">
+<div class="row"><a class="logo" href="index.html"><b>Promise &amp; Practice</b><span>Unit 5 · 1920–1945</span></a>
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6358" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><label class="sr" for="q">Search Unit 5</label><input id="q" type="search" autocomplete="off" placeholder="Search people, places, terms…"></div></div>
+<nav class="nav" aria-label="Unit 5 sections"><a href="index.html">Home</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="index.html#assignments">Assignments</a><a href="index.html#quizzes">Quizzes</a><a href="index.html#review">Exam Review</a><a href="timeline.html">Timeline</a><a href="images.html">Images</a><a href="flipbook/index.html">Flip-Book</a><a href="terms.html">Key Terms A–Z</a></nav>
+</div></header>
+<main id="main">
+<div class="deck-bar"><div class="wrap"><span class="count" aria-live="polite">01 / 28</span><span class="where"><b>Chapter 2</b> · Culture Clash in the Twenties</span>
+<a class="btn" href="flipbook/index.html#ch2" data-reader="2">Read it in the book</a><a class="btn" href="index.html">← Unit 5 hub</a></div></div>
+<div class="deck" data-deck="u5-ch2"><div class="slides">
+<section class="slide cover on" data-title="Culture Clash in the Twenties" aria-roledescription="slide"><img src="images/ch2_scopes-cartoon-dayton.jpg" alt="A two-part cartoon: on the left a man labeled Dayton naps under a tree five months ago; on the right the same man stands proudly at a microphone, surrounded by photographers, saying This is the life." loading="lazy" style="--fp:50% 14%;--fw:50% 56%;--fh:50% 33%"><div class="sl-in"><span class="cover-kick">Unit 5 · Chapter 2 · The Twenties</span><span class="cover-rule"></span><h1>Culture Clash in the Twenties</h1><p class="cover-sub">The disputes of the decade, 1920–1929</p><div class="dq"><span>Driving question</span><p>What were Americans arguing about in the 1920s, and what did each side want to protect?</p></div><button type="button" class="btn primary" data-go="next-slide">Begin →</button></div><span class="cover-credit">&quot;Evolution in Tennessee&quot;: a newspaper cartoon showing sleepy little Dayton turned into a famous town full of cameras and reporters by the Scopes trial — cartoon by Clifford K. Berryman, 1925, No known copyright restrictions (Library of Congress)</span></section>
 
-        <section class="slide story-slide" data-title="The Klan reborn">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The Klan reborn</h2>
-          <p class="lede">The decade&#x27;s backlash had a far darker side than a courtroom debate, and it is one of the most disturbing and least understood stories in American history: in the 1920s, the Ku Klux Klan was reborn as a mass national movement, with millions of members, and it was powerful not only in the South but across the...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual voice-board" aria-label="The Klan reborn voice visual">
-            <div class="speech one">claim</div><div class="speech two">answer</div><div class="speech three">challenge</div>
-            <div class="sound-line"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The decade&#x27;s backlash had a far darker side than a courtroom debate, and it is one of the most disturbing and least understood stories in American history: in the 1920s, the Ku Klux Klan was reborn as a mass national movement, with millions of members, and it...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>This new Klan was different from the Reconstruction-era terror group you met in Unit 2. It was still violently racist against Black Americans, but it had broadened its hatred to match the anxieties of the decade: it was now also fiercely anti-Catholic...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>This new Klan was different from the Reconstruction-era terror group you met in Unit 2. It was still violently racist against Black Americans, but it had broadened its hatred to match the anxieties of the decade: it was now also fiercely...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s1"><div class="sl-text"><span class="sl-kick ">Chapter 2 · Opening</span><p class="lede">In the hot summer of 1925, in the small town of Dayton, Tennessee, a high school teacher went on trial for teaching his students that human beings had evolved from earlier forms of life.</p><p>The teacher was John Scopes. Tennessee had just passed a law, the Butler Act, that made it illegal for public schools to teach that humans descended from other animals. A civil liberties group in New York offered to defend any teacher willing to test the law, and town leaders in Dayton, hoping to put their town on the map, asked Scopes to be that teacher. He agreed. Reporters came from across the country, and a Chicago radio station carried the trial live, the first time a trial had been broadcast.</p></div></div></section>
 
-        <section class="slide story-slide" data-title="Slamming the golden door">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>Slamming the golden door</h2>
-          <p class="lede">The decade&#x27;s backlash also became law, and its most lasting achievement was to end the great wave of immigration you studied in Unit 3. The nativist movement, which had been building for decades, finally triumphed in the immigration acts of the early 1920s, especially the sweeping quota law of 1924.</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual voice-board" aria-label="Slamming the golden door voice visual">
-            <div class="speech one">claim</div><div class="speech two">answer</div><div class="speech three">challenge</div>
-            <div class="sound-line"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The decade&#x27;s backlash also became law, and its most lasting achievement was to end the great wave of immigration you studied in Unit 3. The nativist movement, which had been building for decades, finally triumphed in the immigration acts of the early 1920s...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>These laws did exactly what the nativists had long wanted. They sharply limited total immigration, and - crucially - they set quotas for each country designed to favor immigrants from northern and western Europe while drastically cutting those from southern...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>These laws did exactly what the nativists had long wanted. They sharply limited total immigration, and - crucially - they set quotas for each country designed to favor immigrants from northern and western Europe while drastically cutting those from...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s2"><div class="sl-text"><span class="sl-kick ">Chapter 2 · Opening</span><p>The last chapter covered the growth and the new culture of the 1920s. This chapter covers three arguments Americans had in the same years: over religion and science, over the Ku Klux Klan, and over immigration.</p></div></div></section>
 
-        <section class="slide story-slide" data-title="Illinois: the culture war in an immigrant city">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>Illinois: the culture war in an immigrant city</h2>
-          <p class="lede">Illinois sat squarely in the path of every front of this culture war, because Illinois - and Chicago above all - was exactly the kind of modern, immigrant, diverse place the backlash was reacting against. The 1920s Klan drew a substantial membership in Illinois, part of its surprising Northern strength...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual conflict-board" aria-label="Illinois: the culture war in an immigrant city conflict visual">
-            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
-            <div class="pressure-bar b1"></div><div class="pressure-bar b2"></div><div class="pressure-bar b3"></div><div class="pressure-bar b4"></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>Illinois sat squarely in the path of every front of this culture war, because Illinois - and Chicago above all - was exactly the kind of modern, immigrant, diverse place the backlash was reacting against. The 1920s Klan drew a substantial membership in...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>So the culture war was not an abstraction in Illinois; it ran down the actual streets of Chicago, between the Klansman and the Catholic, between the nativist and the newcomer, between the modern metropolis and those who feared it. The same city that was...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>So the culture war was not an abstraction in Illinois; it ran down the actual streets of Chicago, between the Klansman and the Catholic, between the nativist and the newcomer, between the modern metropolis and those who feared it. The same city that...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Modernism versus fundamentalism" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s3"><div class="sl-text"><span class="sl-kick ">Chapter 2</span><h2>Modernism versus fundamentalism</h2><p>By the 1920s, Charles Darwin's theory of evolution was taught in most colleges and in many high schools. Other ideas were changing too, in science, in art and in how people behaved. Americans who welcomed these changes were often called modernists. They saw no conflict between science and faith, or thought science should have the last word in a science class.</p></div></div></section>
 
-        <section class="slide lab-slide" data-title="WHY DID THE KLAN SURGE - IN THE NORTH?">
-          <div class="slide-kicker">Be the Historian</div>
-          <h2>WHY DID THE KLAN SURGE - IN THE NORTH?</h2>
-          <p class="lede">The most surprising fact about the 1920s Klan is its strength in the North and Midwest, far from the old Confederacy. Why did it surge there, and then?</p>
-          <div class="content-grid">
-            <div class="span-12 source-grid"><div class="source-card"><strong>The anxieties it fed on</strong><p>The anxieties it fed on. The 1920s North was being transformed by forces that frightened many native-born white Protestants: waves of Catholic and Jewish immigrants in the cities, the Great Migration of Black Southerners into Northern neighborhoods, the...</p><button class="lab-btn" type="button" data-response="lab1_0">Use this evidence</button></div><div class="source-card"><strong>The respectable mask</strong><p>The respectable mask. Unlike the night-riding terrorists of Reconstruction, the 1920s Klan often presented itself as a wholesome fraternal and patriotic organization - with picnics, parades, and community events - which let ordinary, &quot;respectable&quot; people join...</p><button class="lab-btn" type="button" data-response="lab1_1">Use this evidence</button></div></div>
-            <div class="span-12 prompt-box"><strong>Your Turn</strong><p>Your turn. What does it tell you that a movement of racial and religious hatred could become mainstream across the modern North in the 1920s? Why do movements like this tend to surge during periods of rapid change and economic or cultural anxiety? And what does the &quot;respectable&quot; mask reveal about how dangerous ideas spread - not always through obvious villains, but through ordinary people persuaded they are...</p></div>
-            <div class="span-12 preview" id="activityPreview1">Choose evidence. Then explain what it proves and what it leaves unresolved.</div>
-          </div>
-        </section>
+<section class="slide " data-title="Modernism versus fundamentalism (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s4"><div class="sl-text"><span class="sl-kick ">Chapter 2 · Modernism versus fundamentalism, continued</span><p>Many other Americans, especially in small towns and rural areas, believed these changes were pushing religion out of public life. Protestants who held that the Bible was true in every word became known as fundamentalists. They did not want public schools, paid for by their taxes, teaching their children something that contradicted what they taught at home and in church.</p></div></div></section>
 
-        <section class="slide lab-slide" data-title="READING THE QUOTAS&#x27; INTENT">
-          <div class="slide-kicker">Be the Historian</div>
-          <h2>READING THE QUOTAS&#x27; INTENT</h2>
-          <p class="lede">The 1924 immigration law set numerical quotas by country. On the surface, that sounds like neutral bookkeeping. Read it for its real intent - a skill you have practiced before.</p>
-          <div class="content-grid">
-            <div class="span-12 source-grid"><div class="source-card"><strong>The neutral surface</strong><p>The neutral surface. The law simply assigned each nation a maximum number of immigrants per year, tied to how many people of that origin were already in the United States (using an older census deliberately chosen to favor certain groups).</p><button class="lab-btn" type="button" data-response="lab2_0">Use this evidence</button></div><div class="source-card"><strong>The real intent</strong><p>The real intent. By tying quotas to the population of decades earlier, the law guaranteed large quotas for Britain, Germany, and Scandinavia and tiny ones for Italy, Poland, Russia, and the rest of southern and eastern Europe - while excluding most of Asia...</p><button class="lab-btn" type="button" data-response="lab2_1">Use this evidence</button></div></div>
-            <div class="span-12 prompt-box"><strong>Your Turn</strong><p>Your turn. How does a law that mentions only numbers and nations actually function as a tool of racial sorting? What evidence - the law&#x27;s effects, its designers&#x27; own statements, its choice of which census to use - would you cite to prove its real intent? And why is it important to read laws this way, rather than taking their neutral language at face value? Where else in this book have you seen the same technique at...</p></div>
-            <div class="span-12 preview" id="activityPreview2">Choose evidence. Then explain what it proves and what it leaves unresolved.</div>
-          </div>
-        </section>
+<section class="slide " data-title="Modernism versus fundamentalism (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s5"><div class="sl-text"><span class="sl-kick ">Chapter 2 · Modernism versus fundamentalism, continued</span><p>Two famous men faced each other in Dayton. William Jennings Bryan, three times the Democratic candidate for president, helped the prosecution. He argued that parents and taxpayers, through their elected legislature, had the right to decide what public schools taught. He also worried that "survival of the fittest," applied to human beings, would be used to excuse the strong mistreating the weak. Clarence Darrow of Chicago, the best-known defense lawyer in the country, defended Scopes. He argued that the state had no business writing one religious view into the science curriculum, and that teachers should be free to teach what scientists had found.</p></div></div></section>
 
-        <section class="slide exit-slide" data-title="Exit Claim">
-          <div class="slide-kicker">Synthesis</div>
-          <h2>What does Chapter 2 prove?</h2>
-          <p class="lede">Author&#x27;s note. The fact in this chapter I most want to lodge in your memory is the 1920s Klan&#x27;s strength in the North - millions of members, marching through Washington, powerful in states like Indiana and Illinois. It is tempting to file racism and bigotry away as a Southern problem, or a problem of the distant past, and this...</p>
-          <div class="content-grid">
-            <div class="span-7 activity-box">
-              <h3>Build a Deeper Claim</h3>
-              <div class="form-grid">
-                <label class="field-label">Promise<textarea id="promiseField" placeholder="What promise or ideal appears in this chapter?"></textarea></label>
-                <label class="field-label">Practice<textarea id="practiceField" placeholder="What reality complicates or contradicts it?"></textarea></label>
-                <label class="field-label">Evidence<textarea id="evidenceField" placeholder="Which event, law, document, person, or choice proves it?"></textarea></label>
-                <label class="field-label">Interpretation<textarea id="meaningField" placeholder="What should a historian conclude from this evidence?"></textarea></label>
-              </div>
-              <div class="preview" id="reflectionPreview">Your final claim will appear here as you type.</div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Carry Forward</h3><p>Coming next - Chapter 3: the Great Crash and the Great Depression - the collapse of the stock market, breadlines and Hoovervilles, the Dust Bowl, and the shattering of America&#x27;s faith in its own economic system.</p></div>
-              <div class="info-card"><strong>Vocabulary</strong><div class="vocab-row"><span class="tag">Scopes Trial</span><span class="tag">fundamentalism</span><span class="tag">KKK</span><span class="tag">immigration quotas</span><span class="tag">nativism</span><span class="tag">&quot;100% Americanism&quot;</span><span class="tag">causation</span><span class="tag">belonging</span></div></div>
-            </div>
-          </div>
-        </section></main>
-      <aside class="notebook" aria-live="polite">
-        <h2 id="notebookTitle">Opening</h2>
-        <p id="notebookText">Track the chapter's evidence before writing your claim.</p>
-        <div class="pulse-card"><strong>Current Task</strong><p id="taskText">Explain the opening conflict in one precise sentence.</p></div>
-        <div class="pulse-card"><strong>Evidence Checklist</strong>
-          <div class="mini-stat"><b>1</b><span>Name the promise being made.</span></div>
-          <div class="mini-stat"><b>2</b><span>Identify who benefits and who pays the cost.</span></div>
-          <div class="mini-stat"><b>3</b><span>Use one concrete event, document, law, or person.</span></div>
-        </div>
-      </aside>
-    </div>
-  </div>
-  <script>
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const navItems = Array.from(document.querySelectorAll(".nav-item"));
-    const progressFill = document.getElementById("progressFill");
-    const sectionCounter = document.getElementById("sectionCounter");
-    const phaseLabel = document.getElementById("phaseLabel");
-    const notebookTitle = document.getElementById("notebookTitle");
-    const notebookText = document.getElementById("notebookText");
-    const taskText = document.getElementById("taskText");
-    const responses = {"lab1_0": "The anxieties it fed on: The anxieties it fed on. The 1920s North was being transformed by forces that frightened many native-born white Protestants: waves of Catholic and Jewish immigrants in the cities, the Great Migration of Black Southerners into Northern neighborhoods, the loosening morals of the Jazz Age, the rise of the modern city...", "lab1_1": "The respectable mask: The respectable mask. Unlike the night-riding terrorists of Reconstruction, the 1920s Klan often presented itself as a wholesome fraternal and patriotic organization - with picnics, parades, and community events - which let ordinary, \"respectable\" people join without seeing themselves as extremists.", "lab2_0": "The neutral surface: The neutral surface. The law simply assigned each nation a maximum number of immigrants per year, tied to how many people of that origin were already in the United States (using an older census deliberately chosen to favor certain groups).", "lab2_1": "The real intent: The real intent. By tying quotas to the population of decades earlier, the law guaranteed large quotas for Britain, Germany, and Scandinavia and tiny ones for Italy, Poland, Russia, and the rest of southern and eastern Europe - while excluding most of Asia outright. Its designers said openly that the goal was to..."};
-    const tasks = [
-      "Explain the opening conflict in one precise sentence.",
-      "Map the evidence path before choosing an interpretation.",
-      "Name the claim, evidence, and tension in this section.",
-      "Explain who benefits, who loses, and what changes.",
-      "Choose one historian lens and test what it proves.",
-      "Write a claim that uses evidence and admits complexity.",
-      "Connect this chapter to the unit's promise-versus-practice argument."
-    ];
-    let current = 0;
-    function activeInsight(slide) {
-      const lede = slide.querySelector(".lede");
-      return lede ? lede.textContent.trim() : "Track the chapter evidence before writing your claim.";
-    }
-    function updateSlide(index) {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
-      navItems.forEach((item, i) => {
-        item.classList.toggle("is-active", i === current);
-        item.setAttribute("aria-current", i === current ? "step" : "false");
-      });
-      const active = slides[current];
-      const title = active.dataset.title || `Section ${current + 1}`;
-      sectionCounter.textContent = `Section ${current + 1} of ${slides.length}`;
-      phaseLabel.textContent = title;
-      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-      notebookTitle.textContent = title;
-      notebookText.textContent = activeInsight(active);
-      taskText.textContent = tasks[Math.min(current, tasks.length - 1)];
-    }
-    navItems.forEach((item) => item.addEventListener("click", () => updateSlide(Number(item.dataset.slide))));
-    document.getElementById("prevBtn").addEventListener("click", () => updateSlide(current - 1));
-    document.getElementById("nextBtn").addEventListener("click", () => updateSlide(current + 1));
-    document.querySelectorAll(".lab-btn").forEach((button) => {
-      button.addEventListener("click", () => {
-        const slide = button.closest(".slide");
-        slide.querySelectorAll(".lab-btn").forEach((btn) => btn.classList.remove("is-selected"));
-        button.classList.add("is-selected");
-        const preview = slide.querySelector(".preview");
-        preview.textContent = responses[button.dataset.response] || "Use this evidence in your response.";
-      });
-    });
-    const fields = ["promiseField", "practiceField", "evidenceField", "meaningField"].map((id) => document.getElementById(id)).filter(Boolean);
-    const reflectionPreview = document.getElementById("reflectionPreview");
-    function updateReflection() {
-      if (!reflectionPreview) return;
-      const values = fields.map((field) => field.value.trim());
-      if (values.every((value) => !value)) {
-        reflectionPreview.textContent = "Your final claim will appear here as you type.";
-        return;
-      }
-      const [promise, practice, evidence, meaning] = values;
-      reflectionPreview.textContent = `Final claim: The promise was ${promise || "a national ideal"}. In practice, ${practice || "the chapter shows a conflict over power"}. The clearest evidence is ${evidence || "one event or document from the chapter"}. A historian should conclude ${meaning || "that crisis, depression, and war changed the meaning of American power"}.`;
-    }
-    fields.forEach((field) => field.addEventListener("input", updateReflection));
-    updateSlide(0);
-  </script>
+<section class="slide " data-title="Modernism versus fundamentalism (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s6"><div class="sl-text"><span class="sl-kick ">Chapter 2 · Modernism versus fundamentalism, continued</span><p>Near the end, Darrow called Bryan himself to the stand and questioned him about whether every story in the Bible should be read literally. Reporters from big-city papers thought Darrow got the better of the exchange. Many people in Tennessee thought Bryan had stood up for their beliefs. The jury took a few minutes to find Scopes guilty, since he had in fact broken the law, and he was fined $100. A higher court later threw out the fine on a technicality but left the law in place. It stayed on the books until 1967.</p></div></div></section>
+
+<section class="slide " data-title="Modernism versus fundamentalism (5)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s7"><div class="sl-text"><span class="sl-kick ">Chapter 2 · Modernism versus fundamentalism, continued</span><p>Two details of the trial are often left out. Bryan died in Dayton five days after it ended. And the biology textbook at issue, which Tennessee itself had approved, taught more than evolution. It also taught that some human families were unfit and should be kept from having children, an idea called eugenics that many scientists of the day accepted and that Bryan found repellent. Much of what Americans later believed about the trial came from the reports of H. L. Mencken, a Baltimore columnist who mocked the townspeople as ignorant. People in Dayton said he had not tried to understand them.</p></div></div></section>
+
+<section class="slide " data-title="Modernism versus fundamentalism (6)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s10"><div class="sl-text"><span class="sl-kick ">Chapter 2 · Modernism versus fundamentalism, continued</span><p>The trial settled very little. Americans have continued to argue about what public schools should teach, and who decides, ever since.</p></div></div></section>
+
+<section class="slide " data-title="A trial that divided the country" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s8"><div class="sl-text"><span class="sl-kick ">Chapter 2</span><h2>A trial that divided the country</h2><p>Another case split Americans along some of the same lines. In 1920 a paymaster and a guard were shot dead during a robbery in South Braintree, Massachusetts. Police arrested two Italian immigrants, Nicola Sacco and Bartolomeo Vanzetti. Both were anarchists, people who believed all government should be abolished, and both were carrying guns when arrested. A jury convicted them in 1921.</p></div></div></section>
+
+<section class="slide " data-title="A trial that divided the country (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s9"><div class="sl-text"><span class="sl-kick ">Chapter 2 · A trial that divided the country, continued</span><p>For six years the case was argued in the courts and the newspapers. Defenders said the evidence was thin and that the two men had been convicted for their politics and their nationality at a time when the country feared foreign radicals. The judge had insulted the defendants in private. Those who thought the verdict correct pointed to the ballistics evidence and the men's false statements to police, and noted that anarchists had set off bombs in American cities, including one on Wall Street in 1920 that killed 38 people. A committee appointed by the governor reviewed the trial and found it fair. Sacco and Vanzetti were executed in 1927. Historians still disagree about whether one or both were guilty.</p></div></div></section>
+
+<section class="slide " data-title="The Klan of the 1920s" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s11"><div class="sl-text"><span class="sl-kick ">Chapter 2</span><h2>The Klan of the 1920s</h2><p>The Ku Klux Klan of the Reconstruction years, which you met in Unit 2, had been broken up by the federal government in the 1870s. In 1915 a new organization took the same name. By the middle of the 1920s it claimed between two and five million members, and it was as strong in Indiana, Ohio, Oregon and Illinois as in the South.</p></div></div></section>
+
+<section class="slide " data-title="The Klan of the 1920s (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s12"><div class="sl-text"><span class="sl-kick ">Chapter 2 · The Klan of the 1920s, continued</span><p>The new Klan said it stood for "100% Americanism," Protestant religion, Prohibition and law and order. It admitted only white, native-born Protestants. It was hostile to Black Americans, Catholics, Jews and recent immigrants, and it said so openly. It held picnics and parades, sold memberships and robes, and ran candidates for office. In several states its members also whipped, threatened and in some cases killed people, and it organized boycotts of Catholic and Jewish businesses. In August 1925, tens of thousands of Klan members marched in robes down Pennsylvania Avenue in Washington.</p></div><figure class="sl-media"><img src="images/ch2_klan-parade-washington.jpg" alt="Seen from a rooftop, long rows of marchers in white robes fill a wide avenue lined with crowds, with the Capitol dome in the distance." loading="lazy"><figcaption class="credit">Thousands of robed Ku Klux Klan members march down Pennsylvania Avenue from the U.S. Capitol in Washington, D.C. — photograph, September 13, 1926, No known copyright restrictions (Library of Congress)</figcaption></figure></div></section>
+
+<section class="slide " data-title="The Klan of the 1920s (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s13"><div class="sl-text"><span class="sl-kick ">Chapter 2 · The Klan of the 1920s, continued</span><p class="lede">Historians give several reasons for its growth. Cities were growing fast. Millions of Catholic and Jewish immigrants had arrived in the previous thirty years. Black Southerners were moving north. Many people believed crime and drinking were rising. The Klan also paid recruiters a share of every membership fee.</p><p>It had strong opponents. Catholic and Jewish organizations, the NAACP, many Protestant ministers and many newspapers campaigned against it. A group in Chicago published the names of Klan members. Several states passed laws against wearing masks in public.</p></div></div></section>
+
+<section class="slide " data-title="The Klan of the 1920s (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s14"><div class="sl-text"><span class="sl-kick ">Chapter 2 · The Klan of the 1920s, continued</span><p class="lede">The Klan fell almost as fast as it rose. In 1925 the leader of the Indiana Klan was convicted of murder, and other leaders were caught stealing from the organization. By 1930 membership had dropped to a small fraction of its peak.</p><p>At its height the Klan mattered in national politics. In 1924 it helped elect governors in several states, including Indiana. At the Democratic convention in New York that summer, delegates fought for days over whether to condemn the Klan by name. The proposal lost by about one vote out of more than a thousand, and the convention needed 103 ballots to choose a candidate. Four years later the Democrats nominated Al Smith, the governor of New York and a Catholic. He lost to Hoover in a landslide, and lost several Southern states that had voted Democratic since the Civil War. Prosperity under the Republicans, Smith's opposition to Prohibition and his religion all played a part, and historians weigh them differently.</p></div></div></section>
+
+<section class="slide bth-slide" id="bth-why-did-the-klan-rise-and-fall-so-fast" data-title="Be the Historian: Why Did the Klan Rise and Fall So Fast?" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s15"><div class="sl-text"><span class="sl-kick ">Be the Historian</span><h2>Why Did the Klan Rise and Fall So Fast?</h2><p>In about ten years the Klan went from a few thousand members to several million and back down again. Historians have offered different explanations.</p><p><strong>Explanations for the rise.</strong> Fear of rapid change in cities, religion and morals. Hostility to immigrants, Catholics, Jews and Black Americans. A paid sales force and the appeal of belonging to a club. Support for Prohibition and anger at lawbreaking.</p><p><strong>Explanations for the fall.</strong> The crimes and scandals of its leaders. Organized opposition from churches, newspapers and civil rights groups. The 1924 immigration law, which gave members much of what they wanted. Members who quit once they saw the violence.</p><p><strong>Your turn.</strong> Which explanation for the rise do you find best supported, and what evidence would you look for to test it? Does your explanation for the rise also explain the fall? If not, what is missing?</p><p class="no-print" style="font:600 15px var(--sans)">Ready to practice? <a href="assignments/ch2.html">Open the Chapter 2 assignment →</a></p></div></div></section>
+
+<section class="slide " data-title="The immigration laws of 1921 and 1924" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s16"><div class="sl-text"><span class="sl-kick ">Chapter 2</span><h2>The immigration laws of 1921 and 1924</h2><p class="lede">Between 1880 and 1920, more than twenty million immigrants came to the United States, most of them from southern and eastern Europe. You studied that wave in Unit 3. After the World War, Congress changed the rules.</p><p>A 1921 law set a yearly limit for each country. The Immigration Act of 1924 lowered the limits and changed the formula. Each country's quota was set at 2 percent of the number of people from that country living in the United States in 1890. Because most Italians, Poles, Russians and Greeks had arrived after 1890, their quotas were small. The quotas for Britain, Germany and Scandinavia were large. The law also barred nearly all immigration from Asia. It set no quotas for Mexico, Canada or the rest of the Americas. The same year, Congress created the Border Patrol.</p></div><figure class="sl-media"><img src="images/ch2_quota-map.jpg" alt="A world map shaded by quota area, with a long table at the right listing each country&#x27;s yearly immigration quota." loading="lazy"><figcaption class="credit">World map of the &#x27;quota areas&#x27; set up by the Immigration Act of 1924, with a table of how many people each country could send — map by the U.S. Department of State, 1940, No known copyright restrictions (National Archives)</figcaption></figure></div></section>
+
+<section class="slide " data-title="The immigration laws of 1921 and 1924 (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s17"><div class="sl-text"><span class="sl-kick ">Chapter 2 · The immigration laws of 1921 and 1924, continued</span><p>The year 1924 changed the legal standing of two other groups. The immigration law's bar on Asian immigrants rested on an older rule that only white persons and persons of African descent could become naturalized citizens. The Supreme Court had ruled in 1922 and 1923 that Japanese and Indian immigrants did not qualify. Their American-born children, however, were citizens by birth. And in June 1924 Congress passed a separate law declaring all Native Americans born in the United States to be citizens. Many had already gained citizenship through military service or other laws. Some states still kept Native Americans from voting for another generation.</p></div></div></section>
+
+<section class="slide " data-title="The immigration laws of 1921 and 1924 (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s18"><div class="sl-text"><span class="sl-kick ">Chapter 2 · The immigration laws of 1921 and 1924, continued</span><p>Supporters gave several reasons. Labor unions, including the American Federation of Labor, said a steady supply of new workers held wages down. Others said the country needed time to absorb the millions who had already come. After the Russian Revolution of 1917, some feared immigrants would bring revolutionary politics with them. And many supporters, including experts who testified to Congress, argued that northern Europeans were a superior stock. That belief was common at the time and has since been rejected by scientists.</p></div></div></section>
+
+<section class="slide " data-title="The immigration laws of 1921 and 1924 (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s19"><div class="sl-text"><span class="sl-kick ">Chapter 2 · The immigration laws of 1921 and 1924, continued</span><p class="lede">Opponents included many employers, who wanted the workers, and immigrant communities and their representatives in Congress, who said the formula insulted Americans of Italian, Polish and Jewish background. Japan protested its exclusion.</p><p>The law passed both houses of Congress by large margins, and President Coolidge signed it. Immigration from southern and eastern Europe fell by more than nine-tenths. The quota system lasted, with changes, until 1965. In the 1930s it limited how many refugees from Nazi Germany could enter the country, a subject Chapter 5 takes up.</p></div></div></section>
+
+<section class="slide bth-slide" id="bth-three-kinds-of-evidence-about-a-law" data-title="Be the Historian: Three Kinds of Evidence About a Law" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s20"><div class="sl-text"><span class="sl-kick ">Be the Historian</span><h2>Three Kinds of Evidence About a Law</h2><p>To understand why a law was passed, historians look at more than one kind of evidence.</p><p><strong>The text.</strong> The 1924 law set each country's quota at 2 percent of its 1890 population in the United States, barred immigrants from Asia, and set no limit for the Americas.</p><p><strong>What supporters said.</strong> Some spoke about wages and jobs. Some spoke about giving newcomers time to assimilate. Some said plainly that they wanted to keep the country's population mostly northern European.</p><p><strong>What happened.</strong> Arrivals from Italy fell from about 200,000 a year before the war to under 4,000. Arrivals from Mexico and Canada rose.</p><p><strong>Your turn.</strong> What can each kind of evidence tell you, and what can it not? Supporters gave different reasons. How would you decide which reasons mattered most to the members of Congress who voted for it? Why might the choice of the 1890 census, and not 1910 or 1920, be important evidence?</p><p class="no-print" style="font:600 15px var(--sans)">Ready to practice? <a href="assignments/ch2.html">Open the Chapter 2 assignment →</a></p></div></div></section>
+
+<section class="slide ill-slide" id="illinois-the-disputes-in-an-immigrant-city" data-title="Illinois: the disputes in an immigrant city" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s21"><div class="sl-text"><span class="sl-kick green">Illinois Lens</span><h2>Illinois: the disputes in an immigrant city</h2><p class="lede">Illinois was in the middle of all three arguments.</p><p>Clarence Darrow lived and practiced law in Chicago, and it was a Chicago radio station that carried the Scopes trial to listeners across the Midwest.</p></div></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: the disputes in an immigrant city (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s22"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p class="lede">The Klan signed up tens of thousands of members in Illinois, in Chicago and in downstate towns. Chicago was also where some of its most active opponents organized, including the group that printed members' names in its newspaper.</p><p>The immigration laws mattered more in Chicago than almost anywhere. The city was home to some of the largest Polish, Italian, Czech, Jewish and Greek communities in the country. After 1924, far fewer relatives and neighbors from the old country could join them. Over the next generation, the children of those neighborhoods grew up speaking English, and employers looking for workers turned to Black Southerners and to Mexican immigrants, who were not covered by the quotas.</p></div><figure class="sl-media"><img src="images/ch2_klan-chicago.jpg" alt="Klan members in white robes and pointed hoods stand at night around a tree-stump altar draped with an American flag." loading="lazy"><figcaption class="credit">Robed and hooded Ku Klux Klan members at a night meeting of nearly 30,000 Klansmen from Chicago and northern Illinois — photograph by Underwood &amp; Underwood, about 1920s, No known copyright restrictions (Library of Congress)</figcaption></figure></div></section>
+
+<section class="slide " data-title="Summing up" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s23"><div class="sl-text"><span class="sl-kick ">Chapter 2 · Summing up</span><p>The 1920s were a decade of growth and new culture, and a decade of hard arguments. Americans disagreed about what schools should teach and who should decide. Millions joined an organization built on hostility to Black Americans, Catholics, Jews and immigrants, and millions of others opposed it. Congress, by large majorities, cut immigration to a small share of what it had been.</p></div></div></section>
+
+<section class="slide " data-title="Summing up (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch2s24"><div class="sl-text"><span class="sl-kick ">Chapter 2 · Summing up</span><p>By the end of the decade, a larger event pushed these disputes into the background. The stock market that had risen for years fell in October 1929.</p></div></div></section>
+
+<section class="slide wb-slide" id="word-builder" data-title="Word Builder" aria-roledescription="slide"><div class="sl-in" data-hl="ch2wb"><div class="go-head"><span class="sl-kick">Chapter 2 · Word Builder</span><h2>Break the big words apart</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Long words are built from smaller parts. Learn the parts and you can figure out words you have never seen.</p></div><div class="wb"><div class="wb-row"><h3>fundamentalism</h3><div class="wb-parts"><span class="wb-part"><b>fundament</b><i>base, foundation</i></span><span class="wb-part"><b>-al</b><i>about</i></span><span class="wb-part"><b>-ism</b><i>a belief</i></span></div><p class="wb-mean"><strong>So it means:</strong> A belief that holds to the basic teachings of a religion. In the 1920s, the belief that the Bible is true in every word.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">fundamentalismo</span></span><span><b>Same family:</b> fundamental · foundation · fundamentalist</span></p></div><div class="wb-row"><h3>nativism</h3><div class="wb-parts"><span class="wb-part"><b>native</b><i>born in a place</i></span><span class="wb-part"><b>-ism</b><i>a belief</i></span></div><p class="wb-mean"><strong>So it means:</strong> The belief that people born in a country should come before newcomers.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">nativismo</span></span><span><b>Same family:</b> native · nation · nativist</span></p></div><div class="wb-row"><h3>immigration</h3><div class="wb-parts"><span class="wb-part"><b>im-</b><i>into</i></span><span class="wb-part"><b>migrate</b><i>to move</i></span><span class="wb-part"><b>-ion</b><i>the act of</i></span></div><p class="wb-mean"><strong>So it means:</strong> The act of moving into a new country to live.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">inmigración</span></span><span><b>Same family:</b> immigrant · immigrate · migration</span></p></div></div></div></section>
+
+<section class="slide " id="vocabulary" data-title="Vocabulary" aria-roledescription="slide"><div class="sl-in" data-hl="ch2voc"><div class="go-head"><span class="sl-kick">Chapter 2 · Words to know</span><h2>Vocabulary</h2></div><div class="terms-list"><div><b><a href="terms.html#t-scopes-trial">Scopes Trial</a></b><span>The 1925 trial of John Scopes, a Tennessee high school teacher charged with breaking a state law against teaching that humans descended from other animals.</span></div><div><b><a href="terms.html#t-fundamentalism">fundamentalism</a></b><span>The belief of Protestants who held that the Bible is true in every word.</span></div><div><b><a href="terms.html#t-kkk">KKK</a></b><span>The Ku Klux Klan. The Klan of the 1920s admitted only white, native-born Protestants and was hostile to Black Americans, Catholics, Jews and recent immigrants.</span></div><div><b><a href="terms.html#t-immigration-quotas">immigration quotas</a></b><span>Yearly limits on how many people could move to the United States from each country. Laws passed in 1921 and 1924 set them.</span></div><div><b><a href="terms.html#t-nativism">nativism</a></b><span>The belief that people born in a country should come before newcomers, and that immigration should be limited.</span></div><div><b><a href="terms.html#t-100-americanism">100% Americanism</a></b><span>A slogan the Ku Klux Klan of the 1920s used for what it said it stood for. The Klan admitted only white, native-born Protestants.</span></div><div><b><a href="terms.html#t-causation">causation</a></b><span>The study of why things happen. Most events have more than one cause, and historians weigh which causes mattered most.</span></div><div><b><a href="terms.html#t-belonging">belonging</a></b><span>Being accepted as a full member of a community or a country. In history, it is the question of who was treated as an American and how that was decided.</span></div></div><p class="note-small"><strong>Author's note.</strong> Each dispute in this chapter had people on more than one side who believed they were protecting something important. To understand them, start with what each side said in its own words, then look at what each side did. You do not have to agree with a person to explain accurately what that person thought. That skill is most of what a historian does.</p></div></section>
+
+<section class="slide " id="go-deeper" data-title="Go deeper" aria-roledescription="slide"><div class="sl-in"><div class="go-head"><span class="sl-kick">Chapter 2 · Go deeper</span><h2>Investigations and practice</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Do the assignment, then open a deep dive.</p></div><div class="go-grid"><a class="card" href="assignments/ch2.html"><img src="images/ch2_scopes-cartoon-dayton.jpg" alt="A two-part cartoon: on the left a man labeled Dayton naps under a tree five months ago; on the right the same man stands proudly at a microphone, surrounded by photographers, saying This is the life." loading="lazy" style="--fp:50% 14%;--fw:50% 56%;--fh:50% 33%"><div class="body"><span class="lbl green">Assignment · Ch 2</span><span class="t">Explaining the Rise and the Fall</span><span class="d">Put events in order + sort explanations + match evidence + write · opens on its own page</span></div></a>
+<a class="card" href="quizzes/twenties.html"><img src="images/ch1_prohibition-liquor.jpg" alt="Two men in straw hats bend over a storm drain on a city street, emptying bottles of liquor into it beside wooden barrels." loading="lazy" style="--fp:50% 50%;--fw:50% 96%;--fh:50% 50%"><div class="body"><span class="lbl gold">Quiz</span><span class="t">The Twenties Quiz</span><span class="d">10 questions</span></div></a>
+<a class="card" href="chapter3.html"><img src="images/ch3_migrant-mother.jpg" alt="A worried woman looks into the distance with her hand at her chin while two children lean on her shoulders, faces turned away." loading="lazy" style="--fp:50% 0%;--fw:50% 19%;--fh:50% 13%"><div class="body"><span class="lbl gray">Next · Chapter 3</span><span class="t">The Crash and the Great Depression</span><span class="d">Chapter 3: the Great Crash and the Great Depression — the collapse of the stock market, breadlines and Hoovervilles, the Dust Bowl, and the debate ove…</span></div></a>
+</div><p style="margin:0"><a class="btn" href="index.html#chapters">← Back to the Unit 5 hub</a></p></div></section>
+
+</div>
+<div class="deck-nav no-print"><button type="button" class="arrow" data-go="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-label="Slides"></div><button type="button" class="arrow" data-go="next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="kbd-hint no-print">Use the arrows, the dots, or the ← → keys on your keyboard. On a tablet, swipe.</p></div>
+
+</main>
+<footer class="rights"><div class="wrap">© 2026 ShadowDog Digital Studios. All Rights Reserved.</div></footer>
+<script src="assets/search.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/sds.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/watermark.js"></script>
+<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})})();</script>
 </body>
 </html>

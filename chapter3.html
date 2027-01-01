@@ -1,489 +1,95 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unit 5 Chapter 3: The Crash and the Great Depression</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0d0c0b;
-      --ink: #f7f0e4;
-      --muted: #cfc4b6;
-      --quiet: #948779;
-      --line: rgba(255,255,255,.15);
-      --gold: #efb84f;
-      --amber: #efb84f;
-      --teal: #78c9a0;
-      --mint: #78c9a0;
-      --coral: #d95f4f;
-      --red: #d95f4f;
-      --green: #9fbd65;
-      --blue: #6bb1df;
-      --panel: rgba(18,15,13,.84);
-      --panel-strong: rgba(27,21,18,.94);
-      --paper: #eadfc4;
-      --ink-dark: #241b12;
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; width: 100%; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-    }
-    button, textarea { font: inherit; color: inherit; }
-    h1, h2, h3, p { margin-top: 0; }
-    .app {
-      min-height: 100vh;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(239,198,91,.16), transparent 30%),
-        linear-gradient(225deg, rgba(79,199,183,.13), transparent 34%),
-        linear-gradient(180deg, #0d0c0b, #1d1713 58%, #080807);
-    }
-    .app::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 70px 70px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 82%);
-    }
-    .topbar {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(300px, 1.2fr) minmax(220px, .8fr) auto;
-      gap: 16px;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(13,12,11,.86);
-      backdrop-filter: blur(18px);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 54px;
-      height: 54px;
-      flex: 0 0 auto;
-      border: 2px solid rgba(255,255,255,.62);
-      border-radius: 8px;
-      color: #17120a;
-      background: linear-gradient(135deg, var(--amber), var(--mint));
-      font-weight: 950;
-    }
-    .eyebrow { display: block; color: var(--gold); font-size: 12px; font-weight: 950; text-transform: uppercase; }
-    h1 { margin-bottom: 0; font-size: 21px; line-height: 1.12; letter-spacing: 0; }
-    .meter-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 850; }
-    .phase { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
-    .progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.12); }
-    .progress-fill { width: 10%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--amber), var(--mint), var(--blue)); transition: width .35s ease; }
-    .top-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; }
-    .icon-btn, .link-btn {
-      display: inline-grid;
-      place-items: center;
-      min-width: 42px;
-      min-height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255,255,255,.08);
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform .16s ease, background .16s ease, border-color .16s ease;
-    }
-    .link-btn { padding: 0 12px; color: var(--ink); font-weight: 900; font-size: 13px; }
-    .icon-btn:hover, .icon-btn:focus-visible, .link-btn:hover, .link-btn:focus-visible { transform: translateY(-1px); border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.14); outline: none; }
-    .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .shell {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 264px minmax(0, 1fr) 318px;
-      gap: 14px;
-      height: calc(100vh - 83px);
-      padding: 14px;
-      min-height: 0;
-    }
-    .rail, .notebook, .stage {
-      min-height: 0;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 60px rgba(0,0,0,.24);
-    }
-    .rail { padding: 12px; }
-    .rail-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; }
-    .lesson-nav { display: grid; gap: 10px; }
-    .nav-item { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; width: 100%; min-height: 58px; padding: 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: var(--ink); background: rgba(255,255,255,.055); cursor: pointer; text-align: left; }
-    .nav-item:hover, .nav-item:focus-visible, .nav-item.is-active { border-color: rgba(239,198,91,.78); background: rgba(239,198,91,.12); outline: none; }
-    .nav-num { display: grid; place-items: center; width: 40px; height: 34px; border-radius: 8px; color: #17120a; background: linear-gradient(135deg, var(--gold), #f5d97c); font-weight: 950; }
-    .nav-copy { display: grid; gap: 2px; min-width: 0; }
-    .nav-copy strong { overflow-wrap: anywhere; font-size: 13px; line-height: 1.1; }
-    .nav-copy span { color: var(--muted); font-size: 12px; line-height: 1.15; }
-    .stage { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025)), rgba(10,11,10,.78); }
-    .slide { display: none; min-height: 100%; padding: 48px; animation: slideIn .28s ease both; }
-    .slide.is-active { display: block; }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .slide-kicker { margin-bottom: 16px; color: var(--gold); font-size: 13px; font-weight: 950; text-transform: uppercase; }
-    .slide h2 { max-width: 940px; margin-bottom: 16px; font-size: clamp(36px, 5.7vw, 64px); line-height: 1; letter-spacing: 0; }
-    .lab-slide h2, .path-slide h2 { max-width: 980px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; }
-    .lede { max-width: 880px; color: var(--muted); font-size: clamp(18px, 2vw, 23px); line-height: 1.45; }
-    .content-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
-    .span-12 { grid-column: span 12; } .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; }
-    .stack { display: grid; gap: 12px; align-content: start; }
-    .callout, .info-card, .source-card, .activity-box, .preview, .prompt-box, .mini-lab, .path-step {
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 8px;
-      background: rgba(255,255,255,.055);
-      box-shadow: 0 18px 42px rgba(0,0,0,.18);
-      padding: 16px;
-    }
-    .callout, .prompt-box { border-color: rgba(239,198,91,.32); background: linear-gradient(135deg, rgba(239,198,91,.14), rgba(255,255,255,.045)); }
-    .callout h3, .info-card strong, .source-card strong, .activity-box h3, .prompt-box strong, .mini-lab strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 15px; line-height: 1.2; }
-    .callout p, .info-card p, .source-card p, .prompt-box p, .mini-lab span { margin-bottom: 0; color: var(--muted); line-height: 1.45; }
-    .hero-board, .visual { position: relative; min-height: 360px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: linear-gradient(135deg, rgba(219,115,95,.13), rgba(79,199,183,.1)), rgba(255,255,255,.045); }
-    .hero-path, .route-line, .time-line { position: absolute; left: 10%; right: 10%; top: 50%; height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.8s ease-in-out infinite; }
-    @keyframes pulseLine { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-    .hero-node { position: absolute; width: 215px; padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(8,10,10,.82); box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .hero-node strong { display: block; color: var(--gold); margin-bottom: 6px; }
-    .hero-node span { color: var(--muted); font-size: 13px; line-height: 1.35; }
-    .hero-node.one { left: 8%; top: 14%; } .hero-node.two { right: 8%; top: 34%; } .hero-node.three { left: 22%; bottom: 10%; }
-    .path-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .path-step { display: grid; grid-template-columns: 42px 1fr; gap: 10px; align-items: center; min-height: 70px; }
-    .path-step b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: #17120a; background: var(--teal); }
-    .path-step span { color: var(--muted); line-height: 1.25; }
-    .map-land { position: absolute; width: 110px; height: 90px; border-radius: 8px; background: rgba(239,198,91,.7); box-shadow: 0 16px 34px rgba(0,0,0,.24); }
-    .map-land.one { left: 10%; top: 18%; } .map-land.two { right: 12%; top: 30%; background: rgba(79,199,183,.72); } .map-land.three { left: 36%; bottom: 16%; background: rgba(219,115,95,.72); }
-    .route-line { transform: rotate(-8deg); } .route-arrow { position: absolute; left: 48%; top: 42%; width: 18px; height: 18px; border-top: 4px solid var(--ink); border-right: 4px solid var(--ink); transform: rotate(45deg); animation: arrowMove 2.6s ease-in-out infinite; }
-    @keyframes arrowMove { 0%,100% { translate: -18px 8px; opacity: .45; } 50% { translate: 26px 0; opacity: 1; } }
-    .map-label { position: absolute; padding: 8px 10px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; font-size: 12px; }
-    .map-label.left { left: 8%; bottom: 12%; } .map-label.right { right: 8%; top: 12%; background: var(--coral); }
-    .pressure-bar { position: absolute; bottom: 0; width: 16%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--coral), rgba(219,115,95,.22)); animation: barRise 2.2s ease-in-out infinite; }
-    .b1 { left: 12%; height: 30%; } .b2 { left: 32%; height: 62%; animation-delay: .2s; } .b3 { left: 52%; height: 45%; background: linear-gradient(180deg, var(--gold), rgba(239,198,91,.2)); animation-delay: .4s; } .b4 { left: 72%; height: 78%; background: linear-gradient(180deg, var(--teal), rgba(79,199,183,.2)); animation-delay: .6s; }
-    @keyframes barRise { 0%,100% { transform: scaleY(.9); opacity: .65; } 50% { transform: scaleY(1); opacity: 1; } }
-    .spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 30px var(--gold); animation: spark 1.8s ease-in-out infinite; }
-    .s1 { left: 18%; top: 22%; } .s2 { left: 58%; top: 18%; animation-delay: .35s; } .s3 { right: 20%; top: 44%; animation-delay: .7s; }
-    @keyframes spark { 0%,100% { scale: .7; opacity: .45; } 50% { scale: 1.2; opacity: 1; } }
-    .paper-sheet { position: absolute; left: 12%; top: 12%; width: 50%; min-height: 72%; padding: 18px; border-radius: 8px; color: var(--ink-dark); background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(39,32,22,.13) 31px 32px), var(--paper); box-shadow: 0 18px 44px rgba(0,0,0,.32); transform: rotate(-2deg); }
-    .paper-sheet strong { display: block; margin-bottom: 12px; font-size: 20px; }
-    .paper-sheet span { display: block; margin-top: 10px; font-weight: 800; }
-    .stamp { position: absolute; right: 12%; bottom: 16%; padding: 18px; border: 3px solid var(--coral); border-radius: 8px; color: var(--coral); font-weight: 950; text-transform: uppercase; transform: rotate(8deg); }
-    .speech { position: absolute; max-width: 190px; padding: 14px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .speech.one { left: 10%; top: 18%; } .speech.two { right: 12%; top: 38%; background: var(--teal); } .speech.three { left: 30%; bottom: 12%; background: var(--coral); }
-    .sound-line { position: absolute; left: 12%; right: 12%; top: 52%; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.4s ease-in-out infinite; }
-    .field-row { position: absolute; left: 8%; right: 8%; height: 36px; border-radius: 999px; background: repeating-linear-gradient(90deg, rgba(139,194,109,.85) 0 18px, rgba(239,198,91,.55) 18px 28px); animation: fieldMove 3.6s linear infinite; }
-    .field-row:nth-child(1) { top: 22%; } .field-row:nth-child(2) { top: 42%; animation-delay: .4s; } .field-row:nth-child(3) { top: 62%; animation-delay: .8s; }
-    @keyframes fieldMove { from { background-position: 0 0; } to { background-position: 56px 0; } }
-    .ledger-strip { position: absolute; left: 10%; right: 10%; bottom: 12%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .ledger-strip span { display: grid; place-items: center; min-height: 46px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; }
-    .pillar { position: absolute; bottom: 20%; width: 70px; height: 190px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--paper), rgba(239,227,198,.65)); animation: cardFloat 3s ease-in-out infinite; }
-    .p1 { left: 22%; } .p2 { left: 43%; animation-delay: .35s; } .p3 { left: 64%; animation-delay: .7s; }
-    .foundation { position: absolute; left: 16%; right: 16%; bottom: 12%; min-height: 48px; display: grid; place-items: center; border-radius: 8px; color: #17120a; background: var(--teal); font-weight: 950; text-transform: uppercase; }
-    @keyframes cardFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .time-line { top: 48%; } .time-dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 24px rgba(239,198,91,.4); animation: spark 2.2s ease-in-out infinite; }
-    .d1 { left: 18%; top: 43%; } .d2 { left: 48%; top: 43%; animation-delay: .35s; } .d3 { right: 18%; top: 43%; animation-delay: .7s; }
-    .time-card { position: absolute; left: 28%; right: 28%; bottom: 14%; display: grid; place-items: center; min-height: 64px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; }
-    .source-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .source-card { display: grid; gap: 10px; min-height: 220px; align-content: start; }
-    .lab-btn { justify-self: start; min-height: 38px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; color: #17120a; background: var(--gold); cursor: pointer; font-weight: 900; }
-    .lab-btn:hover, .lab-btn:focus-visible, .lab-btn.is-selected { background: var(--teal); outline: none; }
-    .preview { color: var(--ink); background: rgba(79,199,183,.1); line-height: 1.5; min-height: 70px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .field-label { display: grid; gap: 7px; color: var(--gold); font-size: 13px; font-weight: 900; }
-    textarea { width: 100%; min-height: 82px; resize: vertical; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 10px; color: var(--ink); background: rgba(0,0,0,.24); outline: none; }
-    textarea:focus { border-color: rgba(79,199,183,.8); box-shadow: 0 0 0 3px rgba(79,199,183,.14); }
-    .vocab-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { display: inline-flex; align-items: center; min-height: 32px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.06); font-size: 12px; font-weight: 850; }
-    .notebook { padding: 18px; }
-    .notebook h2 { margin-bottom: 10px; color: var(--gold); font-size: 22px; line-height: 1.15; }
-    .notebook p { color: var(--muted); line-height: 1.46; }
-    .pulse-card { padding: 13px; margin-top: 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.055); }
-    .pulse-card strong { display: block; margin-bottom: 8px; color: var(--ink); }
-    .mini-stat { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; margin-top: 10px; }
-    .mini-stat b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; color: #17120a; background: var(--teal); font-size: 18px; }
-    .mini-stat span { color: var(--muted); font-size: 13px; line-height: 1.3; }
-    @media (max-width: 1180px) {
-      .topbar { grid-template-columns: minmax(240px, 1fr) minmax(200px, 1fr); align-items: start; }
-      .top-controls { grid-column: 1 / -1; justify-content: flex-start; }
-      .shell { height: calc(100vh - 132px); }
-      .shell { grid-template-columns: 224px minmax(0, 1fr); }
-      .notebook { display: none; }
-      .span-7, .span-5 { grid-column: span 12; }
-      .source-grid, .path-board { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 820px) {
-      .app { overflow: auto; }
-      .topbar { grid-template-columns: 1fr; gap: 10px; }
-      .top-controls { justify-content: flex-start; flex-wrap: wrap; }
-      .shell { height: auto; min-height: 0; grid-template-columns: 1fr; }
-      .rail { overflow-x: auto; overflow-y: hidden; }
-      .lesson-nav { grid-auto-flow: column; grid-auto-columns: 210px; }
-      .stage { overflow: visible; }
-      .slide { min-height: 0; padding: 20px; }
-      .content-grid, .form-grid { grid-template-columns: 1fr; }
-      .content-grid > * { grid-column: span 12; }
-      h1 { font-size: 18px; }
-      .phase { max-width: 100%; }
-      .slide h2, .lab-slide h2, .path-slide h2 { font-size: 32px; }
-      .lede { font-size: 18px; }
-      .hero-board, .visual { min-height: 310px; }
-      .hero-node { position: relative; inset: auto !important; width: auto; margin: 10px; }
-      .hero-path { opacity: .4; }
-      .source-card { min-height: 0; }
-      .paper-sheet { position: relative; left: auto; top: auto; width: auto; min-height: 220px; margin: 14px; transform: none; }
-      .stamp { right: 18px; bottom: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 ShadowDog Digital Studios. All Rights Reserved.">
+<!-- sds:SDS-U5-STUDENT-20261220:30690b4c5b9f05c0 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="ShadowDog Digital Studios">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12z' fill='%23B1442F'/%3E%3C/svg%3E">
+<title>Chapter 3: The Crash and the Great Depression — Promise &amp; Practice</title>
+<link rel="stylesheet" href="assets/sds.css">
+<style>#sds-lock{background-image:url(images/ch3_migrant-mother.jpg)}:root{--lock-credit:'"Migrant Mother": Florence Owens Thompson, a 32-year-old pea picker and mother of seven, in Nipomo, California — photograph by Dorothea Lange, March 1936, No known copyright restrictions (Library of Congress)'}</style>
+
 </head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand"><div class="mark">U5</div><div><span class="eyebrow">Crisis & Conflict</span><h1>Chapter 3: The Crash and the Great Depression</h1></div></div>
-      <div class="meter" aria-live="polite">
-        <div class="meter-row"><span id="sectionCounter">Section 1 of 8</span><span class="phase" id="phaseLabel">Opening</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-      <div class="top-controls">
-        <a class="link-btn" href="index.html">Unit Home</a>
-        <a class="link-btn" href="chapter2.html">Previous</a>
-        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
-        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></button>
-        <a class="link-btn" href="chapter4.html">Next</a>
-      </div>
-    </header>
-    <div class="shell">
-      <aside class="rail">
-        <div class="rail-title"><span>Investigation Path</span><span>Ch. 3</span></div>
-        <nav class="lesson-nav" aria-label="Chapter sections"><button class="nav-item is-active" type="button" data-slide="0"><span class="nav-num">1</span><span class="nav-copy"><strong>Opening</strong><span>Start here</span></span></button>
-<button class="nav-item" type="button" data-slide="1"><span class="nav-num">2</span><span class="nav-copy"><strong>Evidence Path</strong><span>Unit thread</span></span></button>
-<button class="nav-item" type="button" data-slide="2"><span class="nav-num">3</span><span class="nav-copy"><strong>How it happened</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="3"><span class="nav-num">4</span><span class="nav-copy"><strong>The face of the Depression</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="4"><span class="nav-num">5</span><span class="nav-copy"><strong>Illinois: a great city brought...</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="5"><span class="nav-num">6</span><span class="nav-copy"><strong>Historian Lab</strong><span>Analyze</span></span></button>
-<button class="nav-item" type="button" data-slide="6"><span class="nav-num">7</span><span class="nav-copy"><strong>Historian Lab</strong><span>Analyze</span></span></button>
-<button class="nav-item" type="button" data-slide="7"><span class="nav-num">8</span><span class="nav-copy"><strong>Exit Claim</strong><span>Write</span></span></button></nav>
-      </aside>
-      <main class="stage">
-        <section class="slide is-active opening-slide" data-title="Opening">
-          <div class="slide-kicker">The collapse, 1929-1933</div>
-          <h2>The Crash and the Great Depression</h2>
-          <p class="lede">In late October 1929, the men who worked the stock exchange watched the ticker machine fall further and further behind the crash it was trying to report - because prices were collapsing faster than the machine could print them - and within a few years, men who had once worn suits to office jobs were standing on street corners selling...</p>
-          <div class="content-grid">
-            <div class="span-7 hero-board">
-              <div class="hero-path"></div>
-              <div class="hero-node one"><strong>Promise</strong><span>What the nation said it stood for</span></div>
-              <div class="hero-node two"><strong>Practice</strong><span>Who paid the cost as it grew</span></div>
-              <div class="hero-node three"><strong>Question</strong><span>The stock market had been the symbol of the Roaring Twenties - the rising line that seemed to promise endless wealth...</span></div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Chapter Thread</h3><p>Threads: LABOR | BELONGING</p></div>
-              <div class="info-card"><strong>Opening Evidence</strong><p>The stock market had been the symbol of the Roaring Twenties - the rising line that seemed to promise endless wealth, where ordinary people had poured their savings, certain the good times would never end. Then, in a few terrible days at...</p></div>
-              <div class="info-card"><strong>Investigation Move</strong><p>Track who gets a voice, who gets land, who controls labor, and who is counted as belonging.</p></div>
-            </div>
-          </div>
-        </section>
+<body data-page="u5-ch3" data-root="" data-notes class="deck-page">
+<a class="sr" href="#main">Skip to content</a>
 
-        <section class="slide path-slide" data-title="Evidence Path">
-          <div class="slide-kicker">Chapter Map</div>
-          <h2>Follow the evidence before you argue the claim.</h2>
-          <p class="lede">This chapter moves through specific turning points, then asks you to judge the evidence like a historian.</p>
-          <div class="content-grid">
-            <div class="span-7 path-board"><div class="path-step"><b>1</b><span>How it happened</span></div><div class="path-step"><b>2</b><span>The face of the Depression</span></div><div class="path-step"><b>3</b><span>Illinois: a great city brought to its knees</span></div></div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Historian Labs</h3><p>Each activity asks you to test competing interpretations, not just remember a fact.</p></div>
-              <div class="mini-lab"><strong>A PHOTOGRAPH AND ITS CHOICES</strong><span>One of the most famous images of the Depression is Dorothea Lange&#x27;s photograph &quot;Migrant Mother&quot; - a careworn woman...</span></div><div class="mini-lab"><strong>WHY NO REVOLUTION?</strong><span>Here is one of the great puzzles of the Depression. With a quarter of workers jobless, faith in capitalism...</span></div>
-            </div>
-          </div>
-        </section>
 
-        <section class="slide story-slide" data-title="How it happened">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>How it happened</h2>
-          <p class="lede">How could the booming economy of the 1920s collapse so completely? The causes were tangled, and historians still debate their relative weight, but several forces worked together. The prosperity of the Twenties had been built on shaky foundations. Much of the stock market boom was pure speculation - people...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual labor-board" aria-label="How it happened labor visual">
-            <div class="field-row"></div><div class="field-row"></div><div class="field-row"></div>
-            <div class="ledger-strip"><span>work</span><span>wealth</span><span>control</span></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>How could the booming economy of the 1920s collapse so completely? The causes were tangled, and historians still debate their relative weight, but several forces worked together. The prosperity of the Twenties had been built on shaky foundations. Much of the...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>The crash triggered a vicious downward spiral. As stock prices collapsed and panic spread, people rushed to pull their money out of banks - but the banks had lent and invested that money, and when too many depositors demanded their cash at once, the banks...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>The crash triggered a vicious downward spiral. As stock prices collapsed and panic spread, people rushed to pull their money out of banks - but the banks had lent and invested that money, and when too many depositors demanded their cash at once, the...</p></div>
-    </div>
-          </div>
-        </section>
+<header class="mast" hidden><div class="wrap">
+<div class="row"><a class="logo" href="index.html"><b>Promise &amp; Practice</b><span>Unit 5 · 1920–1945</span></a>
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6358" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><label class="sr" for="q">Search Unit 5</label><input id="q" type="search" autocomplete="off" placeholder="Search people, places, terms…"></div></div>
+<nav class="nav" aria-label="Unit 5 sections"><a href="index.html">Home</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="index.html#assignments">Assignments</a><a href="index.html#quizzes">Quizzes</a><a href="index.html#review">Exam Review</a><a href="timeline.html">Timeline</a><a href="images.html">Images</a><a href="flipbook/index.html">Flip-Book</a><a href="terms.html">Key Terms A–Z</a></nav>
+</div></header>
+<main id="main">
+<div class="deck-bar"><div class="wrap"><span class="count" aria-live="polite">01 / 25</span><span class="where"><b>Chapter 3</b> · The Crash and the Great Depression</span>
+<a class="btn" href="flipbook/index.html#ch3" data-reader="3">Read it in the book</a><a class="btn" href="index.html">← Unit 5 hub</a></div></div>
+<div class="deck" data-deck="u5-ch3"><div class="slides">
+<section class="slide cover on" data-title="The Crash and the Great Depression" aria-roledescription="slide"><img src="images/ch3_migrant-mother.jpg" alt="A worried woman looks into the distance with her hand at her chin while two children lean on her shoulders, faces turned away." loading="lazy" style="--fp:50% 0%;--fw:50% 19%;--fh:50% 13%"><div class="sl-in"><span class="cover-kick">Unit 5 · Chapter 3 · Depression and New Deal</span><span class="cover-rule"></span><h1>The Crash and the Great Depression</h1><p class="cover-sub">The collapse, 1929–1933</p><div class="dq"><span>Driving question</span><p>What turned the stock market crash of 1929 into the Great Depression?</p></div><button type="button" class="btn primary" data-go="next-slide">Begin →</button></div><span class="cover-credit">&quot;Migrant Mother&quot;: Florence Owens Thompson, a 32-year-old pea picker and mother of seven, in Nipomo, California — photograph by Dorothea Lange, March 1936, No known copyright restrictions (Library of Congress)</span></section>
 
-        <section class="slide story-slide" data-title="The face of the Depression">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The face of the Depression</h2>
-          <p class="lede">Behind the statistics were human beings, and the suffering was vast and visible. Unemployment in the Depression was not like a brief stretch of bad luck; it was a grinding, hopeless condition with almost no safety net beneath it, because in 1930 there was no unemployment insurance, no Social Security, no...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual labor-board" aria-label="The face of the Depression labor visual">
-            <div class="field-row"></div><div class="field-row"></div><div class="field-row"></div>
-            <div class="ledger-strip"><span>work</span><span>wealth</span><span>control</span></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>Behind the statistics were human beings, and the suffering was vast and visible. Unemployment in the Depression was not like a brief stretch of bad luck; it was a grinding, hopeless condition with almost no safety net beneath it, because in 1930 there was no...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>And on top of the economic collapse came an environmental catastrophe that struck the heart of the country. Years of drought combined with decades of poor farming practices turned the soil of the Great Plains to dust, and enormous black dust storms rolled...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>And on top of the economic collapse came an environmental catastrophe that struck the heart of the country. Years of drought combined with decades of poor farming practices turned the soil of the Great Plains to dust, and enormous black dust storms...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s1"><div class="sl-text"><span class="sl-kick ">Chapter 3 · Opening</span><p class="lede">In late October 1929, clerks at the New York Stock Exchange watched the ticker machine fall hours behind. Prices were dropping faster than the machine could print them. Within three years, men who had worn suits to office jobs were selling apples on street corners for a nickel.</p><p>Through the 1920s, the stock market had risen year after year, and many ordinary people had bought stocks, some with borrowed money. On October 24 and again on October 29, 1929, prices fell sharply. They kept falling. By the summer of 1932, stocks had lost almost nine-tenths of their 1929 value.</p></div><figure class="sl-media"><img src="images/ch3_crash-dies-irae.jpg" alt="A black-and-white drawing shows tall bank and stock exchange buildings tilting and collapsing over a panicked crowd." loading="lazy"><figcaption class="credit">&quot;Oct 29 Dies Irae&quot; (Day of Wrath): an artist&#x27;s picture of Wall Street skyscrapers toppling on the day of the stock market crash — lithograph by James N. Rosenberg, 1929, No known copyright restrictions (Library of Congress)</figcaption></figure></div></section>
 
-        <section class="slide story-slide" data-title="Illinois: a great city brought to its knees">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>Illinois: a great city brought to its knees</h2>
-          <p class="lede">The Depression devastated the whole country, but few places were hit harder than Chicago and industrial Illinois, where the great factories that had made the state an engine of American wealth now stood idle. By the depths of the Depression, around 1932, something close to half of Chicago&#x27;s workers were...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual labor-board" aria-label="Illinois: a great city brought to its knees labor visual">
-            <div class="field-row"></div><div class="field-row"></div><div class="field-row"></div>
-            <div class="ledger-strip"><span>work</span><span>wealth</span><span>control</span></div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The Depression devastated the whole country, but few places were hit harder than Chicago and industrial Illinois, where the great factories that had made the state an engine of American wealth now stood idle. By the depths of the Depression, around 1932...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>The crisis reached even the basic functioning of government. The city of Chicago went effectively broke, unable to collect enough in taxes to pay its own bills - and at one point could not pay its public school teachers, who kept teaching the city&#x27;s children...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>The crisis reached even the basic functioning of government. The city of Chicago went effectively broke, unable to collect enough in taxes to pay its own bills - and at one point could not pay its public school teachers, who kept teaching the city&#x27;s...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s2"><div class="sl-text"><span class="sl-kick ">Chapter 3 · Opening</span><p>The crash was the beginning, not the whole story. Over the next three years the economy shrank further than it ever had. This chapter covers what happened, how people lived through it, and the argument, which continues today, over what caused it.</p></div></div></section>
 
-        <section class="slide lab-slide" data-title="A PHOTOGRAPH AND ITS CHOICES">
-          <div class="slide-kicker">Be the Historian</div>
-          <h2>A PHOTOGRAPH AND ITS CHOICES</h2>
-          <p class="lede">One of the most famous images of the Depression is Dorothea Lange&#x27;s photograph &quot;Migrant Mother&quot; - a careworn woman with her children, the face of the era&#x27;s suffering. It is powerful evidence, and it was also carefully made.</p>
-          <div class="content-grid">
-            <div class="span-12 source-grid"><div class="source-card"><strong>What the photograph captures</strong><p>What the photograph captures. The image conveys the dignity and desperation of the Depression&#x27;s victims more powerfully than any statistic. It helped Americans, and their government, grasp the human reality of the crisis and built support for relief. Lange...</p><button class="lab-btn" type="button" data-response="lab1_0">Use this evidence</button></div><div class="source-card"><strong>The choices behind it</strong><p>The choices behind it. Lange took several shots, moving closer, arranging the scene, choosing the final frame for its emotional power. She later recorded little about the woman herself - even her name was unknown for decades - and the woman reportedly felt...</p><button class="lab-btn" type="button" data-response="lab1_1">Use this evidence</button></div></div>
-            <div class="span-12 prompt-box"><strong>Your Turn</strong><p>Your turn. Does knowing that &quot;Migrant Mother&quot; was carefully composed make it less honest, or simply require us to read it thoughtfully? What is gained, and what is lost, when one woman&#x27;s face becomes the symbol of millions? When a documentary image is made to move us toward a cause, how should a historian weigh its emotional power against its constructed nature?</p></div>
-            <div class="span-12 preview" id="activityPreview1">Choose evidence. Then explain what it proves and what it leaves unresolved.</div>
-          </div>
-        </section>
+<section class="slide " data-title="How it happened" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s3"><div class="sl-text"><span class="sl-kick ">Chapter 3</span><h2>How it happened</h2><p class="lede">Economists and historians still disagree about why a stock market fall turned into the worst depression in the nation's history. These are the main explanations. Most scholars think several worked together.</p><p><i>Speculation and debt.</i> Many investors had bought stock "on margin," putting down a small part of the price and borrowing the rest. When prices fell, lenders demanded their money, investors had to sell, and prices fell further. Families had also borrowed heavily to buy cars and appliances.</p></div></div></section>
 
-        <section class="slide lab-slide" data-title="WHY NO REVOLUTION?">
-          <div class="slide-kicker">Be the Historian</div>
-          <h2>WHY NO REVOLUTION?</h2>
-          <p class="lede">Here is one of the great puzzles of the Depression. With a quarter of workers jobless, faith in capitalism shattered, and millions destitute, why did the United States not have a revolution - when economic collapse was driving other nations toward communism and fascism?</p>
-          <div class="content-grid">
-            <div class="span-12 source-grid"><div class="source-card"><strong>might have</strong><p>The case that it might have. The suffering was immense and the anger was real. Radical movements - communist, socialist, and various populist and demagogic figures - gained followers. Across the ocean, similar desperation was lifting Hitler to power in...</p><button class="lab-btn" type="button" data-response="lab2_0">Use this evidence</button></div><div class="source-card"><strong>Why it didn&#x27;t happen</strong><p>Why it didn&#x27;t happen. Several factors held the system together: America&#x27;s deep traditions of democracy and constitutional government; the absence of a defeated, humiliated national history like Germany&#x27;s; and - most importantly, many historians argue - the...</p><button class="lab-btn" type="button" data-response="lab2_1">Use this evidence</button></div></div>
-            <div class="span-12 prompt-box"><strong>Your Turn</strong><p>Your turn. Why do some nations respond to catastrophe with revolution and others with reform? What does it suggest that the United States chose to fix its system rather than overthrow it? Consider this carefully: was the New Deal, then, a betrayal of more radical change - or the very thing that preserved American democracy when it might have fallen? How would you weigh that question?</p></div>
-            <div class="span-12 preview" id="activityPreview2">Choose evidence. Then explain what it proves and what it leaves unresolved.</div>
-          </div>
-        </section>
+<section class="slide " data-title="How it happened (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s4"><div class="sl-text"><span class="sl-kick ">Chapter 3 · How it happened, continued</span><p><i>The banks and the money supply.</i> There was no insurance on bank deposits. When frightened customers lined up to withdraw their savings, banks that had lent the money out could not pay and closed. About 9,000 banks failed between 1930 and 1933, and their depositors lost their savings. As banks failed, the amount of money in circulation fell by about a third. Many economists argue that the Federal Reserve, the nation's central bank, could have stopped this by lending to sound banks and did not, and that this failure did more than anything else to turn a recession into a depression.</p></div></div></section>
 
-        <section class="slide exit-slide" data-title="Exit Claim">
-          <div class="slide-kicker">Synthesis</div>
-          <h2>What does Chapter 3 prove?</h2>
-          <p class="lede">Author&#x27;s note. The detail in this chapter I&#x27;d ask you to hold onto is the Chicago teachers who kept teaching for months without pay, some of them going hungry, while the city threw a fair about the glorious future. I include it because the Depression is too often reduced to statistics and grainy photographs of breadlines, and...</p>
-          <div class="content-grid">
-            <div class="span-7 activity-box">
-              <h3>Build a Deeper Claim</h3>
-              <div class="form-grid">
-                <label class="field-label">Promise<textarea id="promiseField" placeholder="What promise or ideal appears in this chapter?"></textarea></label>
-                <label class="field-label">Practice<textarea id="practiceField" placeholder="What reality complicates or contradicts it?"></textarea></label>
-                <label class="field-label">Evidence<textarea id="evidenceField" placeholder="Which event, law, document, person, or choice proves it?"></textarea></label>
-                <label class="field-label">Interpretation<textarea id="meaningField" placeholder="What should a historian conclude from this evidence?"></textarea></label>
-              </div>
-              <div class="preview" id="reflectionPreview">Your final claim will appear here as you type.</div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>3D Activity: The Dust Bowl</h3><p><a href="dust-bowl/index.html" style="color:inherit;font-weight:700">Why did the soil blow away?</a> See one farm at four times and find the causes.</p></div><div class="callout"><h3>Carry Forward</h3><p>Coming next - Chapter 4: the New Deal - Franklin Roosevelt&#x27;s sweeping response to the Depression, the alphabet agencies, Social Security, the rise of the industrial unions, and the protections that too often stopped at the color line.</p></div>
-              <div class="info-card"><strong>Vocabulary</strong><div class="vocab-row"><span class="tag">Great Depression</span><span class="tag">stock market crash</span><span class="tag">Hooverville</span><span class="tag">Dust Bowl</span><span class="tag">unemployment</span><span class="tag">speculation</span><span class="tag">causation</span><span class="tag">significance</span></div></div>
-            </div>
-          </div>
-        </section></main>
-      <aside class="notebook" aria-live="polite">
-        <h2 id="notebookTitle">Opening</h2>
-        <p id="notebookText">Track the chapter's evidence before writing your claim.</p>
-        <div class="pulse-card"><strong>Current Task</strong><p id="taskText">Explain the opening conflict in one precise sentence.</p></div>
-        <div class="pulse-card"><strong>Evidence Checklist</strong>
-          <div class="mini-stat"><b>1</b><span>Name the promise being made.</span></div>
-          <div class="mini-stat"><b>2</b><span>Identify who benefits and who pays the cost.</span></div>
-          <div class="mini-stat"><b>3</b><span>Use one concrete event, document, law, or person.</span></div>
-        </div>
-      </aside>
-    </div>
-  </div>
-  <script>
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const navItems = Array.from(document.querySelectorAll(".nav-item"));
-    const progressFill = document.getElementById("progressFill");
-    const sectionCounter = document.getElementById("sectionCounter");
-    const phaseLabel = document.getElementById("phaseLabel");
-    const notebookTitle = document.getElementById("notebookTitle");
-    const notebookText = document.getElementById("notebookText");
-    const taskText = document.getElementById("taskText");
-    const responses = {"lab1_0": "What the photograph captures: What the photograph captures. The image conveys the dignity and desperation of the Depression's victims more powerfully than any statistic. It helped Americans, and their government, grasp the human reality of the crisis and built support for relief. Lange was a documentary photographer working for a federal agency...", "lab1_1": "The choices behind it: The choices behind it. Lange took several shots, moving closer, arranging the scene, choosing the final frame for its emotional power. She later recorded little about the woman herself - even her name was unknown for decades - and the woman reportedly felt the famous image had been taken and used without her say. The...", "lab2_0": "might have: The case that it might have. The suffering was immense and the anger was real. Radical movements - communist, socialist, and various populist and demagogic figures - gained followers. Across the ocean, similar desperation was lifting Hitler to power in Germany and strengthening extremists elsewhere. The conditions for...", "lab2_1": "Why it didn't happen: Why it didn't happen. Several factors held the system together: America's deep traditions of democracy and constitutional government; the absence of a defeated, humiliated national history like Germany's; and - most importantly, many historians argue - the New Deal, which you will read about next, which reformed the..."};
-    const tasks = [
-      "Explain the opening conflict in one precise sentence.",
-      "Map the evidence path before choosing an interpretation.",
-      "Name the claim, evidence, and tension in this section.",
-      "Explain who benefits, who loses, and what changes.",
-      "Choose one historian lens and test what it proves.",
-      "Write a claim that uses evidence and admits complexity.",
-      "Connect this chapter to the unit's promise-versus-practice argument."
-    ];
-    let current = 0;
-    function activeInsight(slide) {
-      const lede = slide.querySelector(".lede");
-      return lede ? lede.textContent.trim() : "Track the chapter evidence before writing your claim.";
-    }
-    function updateSlide(index) {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
-      navItems.forEach((item, i) => {
-        item.classList.toggle("is-active", i === current);
-        item.setAttribute("aria-current", i === current ? "step" : "false");
-      });
-      const active = slides[current];
-      const title = active.dataset.title || `Section ${current + 1}`;
-      sectionCounter.textContent = `Section ${current + 1} of ${slides.length}`;
-      phaseLabel.textContent = title;
-      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-      notebookTitle.textContent = title;
-      notebookText.textContent = activeInsight(active);
-      taskText.textContent = tasks[Math.min(current, tasks.length - 1)];
-    }
-    navItems.forEach((item) => item.addEventListener("click", () => updateSlide(Number(item.dataset.slide))));
-    document.getElementById("prevBtn").addEventListener("click", () => updateSlide(current - 1));
-    document.getElementById("nextBtn").addEventListener("click", () => updateSlide(current + 1));
-    document.querySelectorAll(".lab-btn").forEach((button) => {
-      button.addEventListener("click", () => {
-        const slide = button.closest(".slide");
-        slide.querySelectorAll(".lab-btn").forEach((btn) => btn.classList.remove("is-selected"));
-        button.classList.add("is-selected");
-        const preview = slide.querySelector(".preview");
-        preview.textContent = responses[button.dataset.response] || "Use this evidence in your response.";
-      });
-    });
-    const fields = ["promiseField", "practiceField", "evidenceField", "meaningField"].map((id) => document.getElementById(id)).filter(Boolean);
-    const reflectionPreview = document.getElementById("reflectionPreview");
-    function updateReflection() {
-      if (!reflectionPreview) return;
-      const values = fields.map((field) => field.value.trim());
-      if (values.every((value) => !value)) {
-        reflectionPreview.textContent = "Your final claim will appear here as you type.";
-        return;
-      }
-      const [promise, practice, evidence, meaning] = values;
-      reflectionPreview.textContent = `Final claim: The promise was ${promise || "a national ideal"}. In practice, ${practice || "the chapter shows a conflict over power"}. The clearest evidence is ${evidence || "one event or document from the chapter"}. A historian should conclude ${meaning || "that crisis, depression, and war changed the meaning of American power"}.`;
-    }
-    fields.forEach((field) => field.addEventListener("input", updateReflection));
-    updateSlide(0);
-  </script>
+<section class="slide " data-title="How it happened (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s5"><div class="sl-text"><span class="sl-kick ">Chapter 3 · How it happened, continued</span><p class="lede"><i>Trade.</i> In 1930 Congress passed the Smoot-Hawley Tariff, raising taxes on imported goods to protect American farms and factories. Other countries answered with tariffs of their own, and world trade fell by more than half. Economists disagree about how much damage this did, but few defend it.</p><p><i>The world economy.</i> The collapse was not only American. Most countries tied the value of their money to gold, which limited what their governments could do when banks began to fail. In 1931 the largest bank in Austria collapsed, and panic spread to Germany and Britain. Britain abandoned the gold standard that September. Countries that left gold early generally recovered sooner. The United States stayed on it until 1933.</p></div></div></section>
+
+<section class="slide " data-title="How it happened (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s6"><div class="sl-text"><span class="sl-kick ">Chapter 3 · How it happened, continued</span><p class="lede"><i>Weak spots from the 1920s.</i> Farmers had been in trouble all decade. So had coal and textiles. Some economists also argue that too much of the decade's income had gone to too few people, so that ordinary families could not keep buying what factories made without borrowing.</p><p>Whatever the mix of causes, the effect fed on itself. People who lost savings or jobs stopped spending. Businesses that could not sell goods laid off workers. Those workers stopped spending too. By 1933 about one worker in four had no job, and factories were producing about half of what they had made in 1929.</p></div></div></section>
+
+<section class="slide " data-title="How it happened (5)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s7"><div class="sl-text"><span class="sl-kick ">Chapter 3 · How it happened, continued</span><p>A few figures show how far things fell. Automakers built about 5.3 million vehicles in 1929 and about 1.3 million in 1932. United States Steel had 225,000 full-time workers in 1929 and, by the spring of 1933, none; everyone still on its payroll was working part time. Prices fell by about a quarter, which sounds like good news but was not. A farmer or homeowner who had borrowed money in 1928 still owed the same number of dollars, and each dollar was now much harder to earn. Wheat that sold for more than a dollar a bushel in 1929 brought less than forty cents in 1932.</p></div></div></section>
+
+<section class="slide " data-title="President Hoover&#x27;s response" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s8"><div class="sl-text"><span class="sl-kick ">Chapter 3</span><h2>President Hoover&#x27;s response</h2><p class="lede">Herbert Hoover had been president for seven months when the market fell. He was an engineer who had become famous for organizing food relief in Europe during and after the World War.</p><p>Hoover believed the economy would recover fastest if business and local communities led the way. He called business leaders to the White House and asked them not to cut wages. He increased federal spending on public works, including the great dam on the Colorado River that now carries his name. In 1932 he created an agency to lend federal money to banks, railroads and states. He also signed the tariff, and in 1932, to balance the budget, he signed a large tax increase.</p></div></div></section>
+
+<section class="slide " data-title="President Hoover&#x27;s response (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s9"><div class="sl-text"><span class="sl-kick ">Chapter 3 · President Hoover&#x27;s response, continued</span><p>What Hoover would not do was pay federal relief directly to individuals. He believed that was the job of charities, churches and local governments, and that federal payments would weaken people's independence and the Constitution's limits on Washington. Charities, churches and city governments did feed and house millions, but by 1932 many had run out of money.</p></div></div></section>
+
+<section class="slide " data-title="President Hoover&#x27;s response (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s10"><div class="sl-text"><span class="sl-kick ">Chapter 3 · President Hoover&#x27;s response, continued</span><p>In the summer of 1932 about 20,000 veterans of the World War came to Washington with their families. Congress had promised them a bonus payable in 1945, and they asked for it early. They camped in shacks along the Anacostia River and were called the Bonus Army. The House voted to pay. The Senate voted no, on the ground that the cost would unbalance the budget. Most of the veterans stayed. In July, after a clash with police in which two veterans were killed, Hoover ordered the Army to clear the camps. Troops under General Douglas MacArthur used cavalry, tanks and tear gas and burned the shacks. Hoover said the remaining marchers included criminals and Communists. Most Americans saw former soldiers driven out of the capital by their own army, and it hurt him badly in the election that fall.</p></div></div></section>
+
+<section class="slide " data-title="President Hoover&#x27;s response (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s11"><div class="sl-text"><span class="sl-kick ">Chapter 3 · President Hoover&#x27;s response, continued</span><p>Hoover was criticized from two directions. Some said he did far too little. Others, then and since, have said his tariff, his tax increase and his pressure to keep wages high made things worse. In 1932, voters turned him out by a wide margin.</p></div></div></section>
+
+<section class="slide " data-title="Living through it" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s12"><div class="sl-text"><span class="sl-kick ">Chapter 3</span><h2>Living through it</h2><p>In 1930 there was no unemployment insurance and no Social Security. A family whose wage earner lost a job lived on savings, then on relatives, then on charity. Families who could not pay rent or a mortgage lost their homes. On the edges of cities, people built shacks out of scrap wood and tar paper. The settlements were called "Hoovervilles." Lines for free bread and soup stretched around city blocks. Marriages and births both fell, because young people could not afford to start families.</p></div></div></section>
+
+<section class="slide " data-title="Living through it (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s13"><div class="sl-text"><span class="sl-kick ">Chapter 3 · Living through it, continued</span><p>On the Great Plains, a second disaster arrived. Farmers had plowed up millions of acres of grassland during the wheat boom of the war years. When a long drought began in the early 1930s, the bare soil dried and blew away in huge dust storms that buried fences and killed livestock. The region became known as the Dust Bowl. Over the decade, about two and a half million people left the Plains states. Several hundred thousand went to California looking for farm work. Californians called them "Okies," whether or not they came from Oklahoma, and many did not want them.</p></div><figure class="sl-media"><img src="images/ch3_dust-storm.jpg" alt="A man and two small boys lean into blowing dust beside a half-buried wooden shed on bare, sandy ground." loading="lazy" style="--fp:50% 65%;--fw:50% 88%;--fh:50% 58%"><figcaption class="credit">A farmer and his two sons walk into a dust storm in Cimarron County, Oklahoma, in the Dust Bowl — photograph by Arthur Rothstein, April 1936, No known copyright restrictions (Library of Congress)</figcaption></figure></div></section>
+
+<section class="slide " data-title="Living through it (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s14"><div class="sl-text"><span class="sl-kick ">Chapter 3 · Living through it, continued</span><p>Farmers who stayed tried to protect themselves. In Iowa and neighboring states they blocked roads to keep milk and grain off the market until prices rose. When a bank foreclosed on a farm, neighbors sometimes crowded the auction, bid a few cents for each item, and handed everything back to the owner. Several states passed laws delaying foreclosures.</p></div></div></section>
+
+<section class="slide " data-title="Living through it (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s15"><div class="sl-text"><span class="sl-kick ">Chapter 3 · Living through it, continued</span><p>Hard times also changed who was welcome. During the 1930s several hundred thousand people of Mexican descent left the United States for Mexico. Some left by choice as jobs disappeared. Many others were pressured or deported by local and federal officials who said the jobs and the relief money should go to citizens. A large share of those sent away were children who had been born in the United States.</p></div></div></section>
+
+<section class="slide bth-slide" id="bth-reading-a-photograph" data-title="Be the Historian: Reading a Photograph" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s16"><div class="sl-text"><span class="sl-kick ">Be the Historian</span><h2>Reading a Photograph</h2><p>The best-known picture of the Depression is Dorothea Lange's "Migrant Mother," taken in a California pea-pickers' camp in 1936.</p><p><strong>Who made it and why.</strong> Lange worked for a federal agency that sent photographers to record conditions among farm families, in part to build public support for the agency's aid programs.</p><p><strong>How it was made.</strong> Lange took several pictures in about ten minutes, moving closer each time. The famous one is the last. She did not write down the woman's name. In 1978 a reporter identified her as Florence Owens Thompson, who said she had not been paid and had mixed feelings about the picture.</p><p><strong>What it shows and does not show.</strong> It shows one family on one day. It does not show how many families lived this way, how long this family stayed in the camp, or what happened to them next.</p><p><strong>Your turn.</strong> What can this photograph tell you about the Depression that a table of numbers cannot? What can the numbers tell you that the photograph cannot? What else would you want to know before using this picture as evidence?</p><p class="no-print" style="font:600 15px var(--sans)">Ready to practice? <a href="assignments/ch3.html">Open the Chapter 3 assignment →</a></p></div></div></section>
+
+<section class="slide ill-slide" id="illinois-a-great-city-out-of-money" data-title="Illinois: a great city out of money" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s17"><div class="sl-text"><span class="sl-kick green">Illinois Lens</span><h2>Illinois: a great city out of money</h2><p>Chicago and the factory towns of Illinois were hit as hard as any place in the country. The steel mills, stockyards and factories cut production and laid off tens of thousands. By 1932, by some estimates, close to half of Chicago's workers had no job. Downstate, farm prices fell so low that some farmers burned corn for heat because it was cheaper than coal.</p></div></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: a great city out of money (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s18"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p>The city government ran out of money. Property owners could not or would not pay their taxes, and the city could not borrow. For much of 1931 to 1933, Chicago's public school teachers were paid late, paid in paper promises that stores would accept only at a discount, or not paid at all. Most kept teaching. In the spring of 1933, thousands of them marched on the city's banks to demand their back pay.</p></div></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: a great city out of money (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s19"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p class="lede">In the same year, Chicago opened a world's fair. The Century of Progress marked the city's hundredth birthday with exhibits on science and industry. It was paid for by private investors, not by taxes. Tens of millions of visits were recorded over two summers, and the fair paid back its debts.</p><p>Two more Chicago events from these years belong here. Samuel Insull's network of electric companies, described in Chapter 1, collapsed in 1932. Several hundred thousand small investors, many of them in Illinois, lost what they had put in. Insull was tried for fraud and acquitted, and Congress later wrote new laws for utility companies with his case in mind. And in February 1933, Chicago's mayor, Anton Cermak, was in Miami to meet President-elect Roosevelt when a gunman fired at Roosevelt's car. The shots missed Roosevelt and hit Cermak, who died three weeks later.</p></div><figure class="sl-media"><img src="images/ch3_century-of-progress.jpg" alt="A bright pink and orange poster shows the tall white towers of a fair building and the words Chicago World&#x27;s Fair, 1833 A Century of Progress 1933." loading="lazy"><figcaption class="credit">Poster for Chicago&#x27;s 1933 World&#x27;s Fair, &quot;A Century of Progress,&quot; held at the bottom of the Depression — poster by Weimer Pursell, 1933, No known copyright restrictions (Library of Congress)</figcaption></figure></div></section>
+
+<section class="slide bth-slide" id="bth-why-no-revolution" data-title="Be the Historian: Why No Revolution?" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s20"><div class="sl-text"><span class="sl-kick ">Be the Historian</span><h2>Why No Revolution?</h2><p>In the same years, economic collapse helped bring Adolf Hitler to power in Germany, and the Communist government of the Soviet Union claimed that capitalism was finished. In the United States, one worker in four was unemployed. Yet there was no revolution here and no serious attempt at one.</p><p><strong>Some facts.</strong> In the 1932 election, the Socialist candidate won about 2 percent of the vote and the Communist candidate less than 1 percent. Franklin Roosevelt, a Democrat, defeated Hoover, a Republican, and power changed hands peacefully. There were marches, farm protests and strikes, some of them violent.</p><p><strong>Explanations historians offer.</strong> Americans had a long habit of settling disputes by elections. Many still owned farms, homes or small businesses. Families, churches and local charities carried people through. The country had not just lost a war, as Germany had. And beginning in 1933, the federal government acted on a large scale.</p><p><strong>Your turn.</strong> Which of these explanations can you test with evidence, and what evidence would you need? Why might the same economic disaster lead to different results in different countries?</p><p class="no-print" style="font:600 15px var(--sans)">Ready to practice? <a href="assignments/ch3.html">Open the Chapter 3 assignment →</a></p></div></div></section>
+
+<section class="slide " data-title="Summing up" aria-roledescription="slide"><div class="sl-in" data-hl="ch3s21"><div class="sl-text"><span class="sl-kick ">Chapter 3 · Summing up</span><p class="lede">By early 1933, a quarter of the workforce was unemployed, thousands of banks had closed, and many state and city governments were out of money. Americans disagreed about who or what was to blame, and they still do.</p><p>In March 1933 a new president took office. In his first speech he told the country that "the only thing we have to fear is fear itself." His name was Franklin Roosevelt, and his program was called the New Deal.</p></div></div></section>
+
+<section class="slide wb-slide" id="word-builder" data-title="Word Builder" aria-roledescription="slide"><div class="sl-in" data-hl="ch3wb"><div class="go-head"><span class="sl-kick">Chapter 3 · Word Builder</span><h2>Break the big words apart</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Long words are built from smaller parts. Learn the parts and you can figure out words you have never seen.</p></div><div class="wb"><div class="wb-row"><h3>unemployment</h3><div class="wb-parts"><span class="wb-part"><b>un-</b><i>not</i></span><span class="wb-part"><b>employ</b><i>to give work to</i></span><span class="wb-part"><b>-ment</b><i>the state of</i></span></div><p class="wb-mean"><strong>So it means:</strong> The state of not having a paid job.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">desempleo</span></span><span><b>Same family:</b> employ · employer · employee · unemployed</span></p></div><div class="wb-row"><h3>speculation</h3><div class="wb-parts"><span class="wb-part"><b>speculate</b><i>to buy something hoping its price will rise</i></span><span class="wb-part"><b>-ion</b><i>the act of</i></span></div><p class="wb-mean"><strong>So it means:</strong> Buying something, such as stock, in the hope of selling it later for more.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">especulación</span></span><span><b>Same family:</b> speculate · speculator</span></p></div><div class="wb-row"><h3>depression</h3><div class="wb-parts"><span class="wb-part"><b>de-</b><i>down</i></span><span class="wb-part"><b>press</b><i>to push</i></span><span class="wb-part"><b>-ion</b><i>the state of</i></span></div><p class="wb-mean"><strong>So it means:</strong> Being pushed down. In history, a long time when business is very slow and many people have no work.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">depresión</span></span><span><b>Same family:</b> depress · pressure · press</span></p></div></div></div></section>
+
+<section class="slide " id="vocabulary" data-title="Vocabulary" aria-roledescription="slide"><div class="sl-in" data-hl="ch3voc"><div class="go-head"><span class="sl-kick">Chapter 3 · Words to know</span><h2>Vocabulary</h2></div><div class="terms-list"><div><b><a href="terms.html#t-great-depression">Great Depression</a></b><span>The worst economic collapse in the nation&#x27;s history. It began after the stock market fell in 1929, and by 1933 about one worker in four had no job.</span></div><div><b><a href="terms.html#t-stock-market-crash">stock market crash</a></b><span>The sharp fall in stock prices in October 1929. By the summer of 1932, stocks had lost almost nine-tenths of their 1929 value.</span></div><div><b><a href="terms.html#t-hooverville">Hooverville</a></b><span>A settlement of shacks built from scrap wood and tar paper on the edge of a city during the Depression. The name comes from President Hoover.</span></div><div><b><a href="terms.html#t-dust-bowl">Dust Bowl</a></b><span>The part of the Great Plains where a long drought in the 1930s dried the plowed soil. Huge dust storms blew it away.</span></div><div><b><a href="terms.html#t-unemployment">unemployment</a></b><span>Being without a paid job. The word also means the share of all workers who have no job.</span></div><div><b><a href="terms.html#t-speculation">speculation</a></b><span>Buying something, such as stock, in the hope that its price will rise. In the 1920s many investors did this with borrowed money.</span></div><div><b><a href="terms.html#t-causation">causation</a></b><span>The study of why things happen. Most events have more than one cause, and historians weigh which causes mattered most.</span></div><div><b><a href="terms.html#t-significance">significance</a></b><span>How important something is. Historians ask what it changed, how many people it affected, and how long its effects lasted.</span></div></div><p class="note-small"><strong>Author's note.</strong> This chapter uses two kinds of evidence. One is numbers: how many banks closed, how many people lost work. The other is individual accounts: a photograph, a teacher who was not paid. Numbers tell you how large something was. Accounts tell you what it was like. Either one alone can mislead you. When you study any hard time, look for both.</p></div></section>
+
+<section class="slide " id="go-deeper" data-title="Go deeper" aria-roledescription="slide"><div class="sl-in"><div class="go-head"><span class="sl-kick">Chapter 3 · Go deeper</span><h2>Investigations and practice</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Do the assignment, then open a deep dive.</p></div><div class="go-grid"><a class="card" href="assignments/ch3.html"><img src="images/ch3_migrant-mother.jpg" alt="A worried woman looks into the distance with her hand at her chin while two children lean on her shoulders, faces turned away." loading="lazy" style="--fp:50% 0%;--fw:50% 19%;--fh:50% 13%"><div class="body"><span class="lbl green">Assignment · Ch 3</span><span class="t">One Photograph, Many Numbers</span><span class="d">Read a photograph + picture-or-numbers sort + write · opens on its own page</span></div></a>
+<a class="card" href="quizzes/depression.html"><img src="images/ch3_dust-storm.jpg" alt="A man and two small boys lean into blowing dust beside a half-buried wooden shed on bare, sandy ground." loading="lazy" style="--fp:50% 65%;--fw:50% 88%;--fh:50% 58%"><div class="body"><span class="lbl gold">Quiz</span><span class="t">Depression and New Deal Quiz</span><span class="d">10 questions</span></div></a>
+<a class="card" href="chapter4.html"><img src="images/ch4_fdr-fireside-chat.jpg" alt="Franklin Roosevelt sits at a desk crowded with radio microphones, wearing a bow tie and looking at the camera." loading="lazy" style="--fp:50% 9%;--fw:50% 67%;--fh:50% 36%"><div class="body"><span class="lbl gray">Next · Chapter 4</span><span class="t">The New Deal</span><span class="d">Chapter 4: the New Deal — Franklin Roosevelt&#x27;s response to the Depression, the new federal agencies, Social Security, the growth of labor unions, and …</span></div></a>
+</div><p style="margin:0"><a class="btn" href="index.html#chapters">← Back to the Unit 5 hub</a></p></div></section>
+
+</div>
+<div class="deck-nav no-print"><button type="button" class="arrow" data-go="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-label="Slides"></div><button type="button" class="arrow" data-go="next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="kbd-hint no-print">Use the arrows, the dots, or the ← → keys on your keyboard. On a tablet, swipe.</p></div>
+
+</main>
+<footer class="rights"><div class="wrap">© 2026 ShadowDog Digital Studios. All Rights Reserved.</div></footer>
+<script src="assets/search.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/sds.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/watermark.js"></script>
+<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})})();</script>
 </body>
 </html>

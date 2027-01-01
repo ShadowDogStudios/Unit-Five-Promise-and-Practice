@@ -1,496 +1,107 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unit 5 Chapter 4: The New Deal</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0d0c0b;
-      --ink: #f7f0e4;
-      --muted: #cfc4b6;
-      --quiet: #948779;
-      --line: rgba(255,255,255,.15);
-      --gold: #efb84f;
-      --amber: #efb84f;
-      --teal: #78c9a0;
-      --mint: #78c9a0;
-      --coral: #d95f4f;
-      --red: #d95f4f;
-      --green: #9fbd65;
-      --blue: #6bb1df;
-      --panel: rgba(18,15,13,.84);
-      --panel-strong: rgba(27,21,18,.94);
-      --paper: #eadfc4;
-      --ink-dark: #241b12;
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; width: 100%; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-    }
-    button, textarea { font: inherit; color: inherit; }
-    h1, h2, h3, p { margin-top: 0; }
-    .app {
-      min-height: 100vh;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(239,198,91,.16), transparent 30%),
-        linear-gradient(225deg, rgba(79,199,183,.13), transparent 34%),
-        linear-gradient(180deg, #0d0c0b, #1d1713 58%, #080807);
-    }
-    .app::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 70px 70px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 82%);
-    }
-    .topbar {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(300px, 1.2fr) minmax(220px, .8fr) auto;
-      gap: 16px;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(13,12,11,.86);
-      backdrop-filter: blur(18px);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 54px;
-      height: 54px;
-      flex: 0 0 auto;
-      border: 2px solid rgba(255,255,255,.62);
-      border-radius: 8px;
-      color: #17120a;
-      background: linear-gradient(135deg, var(--amber), var(--mint));
-      font-weight: 950;
-    }
-    .eyebrow { display: block; color: var(--gold); font-size: 12px; font-weight: 950; text-transform: uppercase; }
-    h1 { margin-bottom: 0; font-size: 21px; line-height: 1.12; letter-spacing: 0; }
-    .meter-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 850; }
-    .phase { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
-    .progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.12); }
-    .progress-fill { width: 10%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--amber), var(--mint), var(--blue)); transition: width .35s ease; }
-    .top-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; }
-    .icon-btn, .link-btn {
-      display: inline-grid;
-      place-items: center;
-      min-width: 42px;
-      min-height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255,255,255,.08);
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform .16s ease, background .16s ease, border-color .16s ease;
-    }
-    .link-btn { padding: 0 12px; color: var(--ink); font-weight: 900; font-size: 13px; }
-    .icon-btn:hover, .icon-btn:focus-visible, .link-btn:hover, .link-btn:focus-visible { transform: translateY(-1px); border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.14); outline: none; }
-    .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .shell {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 264px minmax(0, 1fr) 318px;
-      gap: 14px;
-      height: calc(100vh - 83px);
-      padding: 14px;
-      min-height: 0;
-    }
-    .rail, .notebook, .stage {
-      min-height: 0;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 60px rgba(0,0,0,.24);
-    }
-    .rail { padding: 12px; }
-    .rail-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; }
-    .lesson-nav { display: grid; gap: 10px; }
-    .nav-item { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; width: 100%; min-height: 58px; padding: 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: var(--ink); background: rgba(255,255,255,.055); cursor: pointer; text-align: left; }
-    .nav-item:hover, .nav-item:focus-visible, .nav-item.is-active { border-color: rgba(239,198,91,.78); background: rgba(239,198,91,.12); outline: none; }
-    .nav-num { display: grid; place-items: center; width: 40px; height: 34px; border-radius: 8px; color: #17120a; background: linear-gradient(135deg, var(--gold), #f5d97c); font-weight: 950; }
-    .nav-copy { display: grid; gap: 2px; min-width: 0; }
-    .nav-copy strong { overflow-wrap: anywhere; font-size: 13px; line-height: 1.1; }
-    .nav-copy span { color: var(--muted); font-size: 12px; line-height: 1.15; }
-    .stage { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025)), rgba(10,11,10,.78); }
-    .slide { display: none; min-height: 100%; padding: 48px; animation: slideIn .28s ease both; }
-    .slide.is-active { display: block; }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .slide-kicker { margin-bottom: 16px; color: var(--gold); font-size: 13px; font-weight: 950; text-transform: uppercase; }
-    .slide h2 { max-width: 940px; margin-bottom: 16px; font-size: clamp(36px, 5.7vw, 64px); line-height: 1; letter-spacing: 0; }
-    .lab-slide h2, .path-slide h2 { max-width: 980px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; }
-    .lede { max-width: 880px; color: var(--muted); font-size: clamp(18px, 2vw, 23px); line-height: 1.45; }
-    .content-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
-    .span-12 { grid-column: span 12; } .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; }
-    .stack { display: grid; gap: 12px; align-content: start; }
-    .callout, .info-card, .source-card, .activity-box, .preview, .prompt-box, .mini-lab, .path-step {
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 8px;
-      background: rgba(255,255,255,.055);
-      box-shadow: 0 18px 42px rgba(0,0,0,.18);
-      padding: 16px;
-    }
-    .callout, .prompt-box { border-color: rgba(239,198,91,.32); background: linear-gradient(135deg, rgba(239,198,91,.14), rgba(255,255,255,.045)); }
-    .callout h3, .info-card strong, .source-card strong, .activity-box h3, .prompt-box strong, .mini-lab strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 15px; line-height: 1.2; }
-    .callout p, .info-card p, .source-card p, .prompt-box p, .mini-lab span { margin-bottom: 0; color: var(--muted); line-height: 1.45; }
-    .hero-board, .visual { position: relative; min-height: 360px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: linear-gradient(135deg, rgba(219,115,95,.13), rgba(79,199,183,.1)), rgba(255,255,255,.045); }
-    .hero-path, .route-line, .time-line { position: absolute; left: 10%; right: 10%; top: 50%; height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.8s ease-in-out infinite; }
-    @keyframes pulseLine { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-    .hero-node { position: absolute; width: 215px; padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(8,10,10,.82); box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .hero-node strong { display: block; color: var(--gold); margin-bottom: 6px; }
-    .hero-node span { color: var(--muted); font-size: 13px; line-height: 1.35; }
-    .hero-node.one { left: 8%; top: 14%; } .hero-node.two { right: 8%; top: 34%; } .hero-node.three { left: 22%; bottom: 10%; }
-    .path-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .path-step { display: grid; grid-template-columns: 42px 1fr; gap: 10px; align-items: center; min-height: 70px; }
-    .path-step b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: #17120a; background: var(--teal); }
-    .path-step span { color: var(--muted); line-height: 1.25; }
-    .map-land { position: absolute; width: 110px; height: 90px; border-radius: 8px; background: rgba(239,198,91,.7); box-shadow: 0 16px 34px rgba(0,0,0,.24); }
-    .map-land.one { left: 10%; top: 18%; } .map-land.two { right: 12%; top: 30%; background: rgba(79,199,183,.72); } .map-land.three { left: 36%; bottom: 16%; background: rgba(219,115,95,.72); }
-    .route-line { transform: rotate(-8deg); } .route-arrow { position: absolute; left: 48%; top: 42%; width: 18px; height: 18px; border-top: 4px solid var(--ink); border-right: 4px solid var(--ink); transform: rotate(45deg); animation: arrowMove 2.6s ease-in-out infinite; }
-    @keyframes arrowMove { 0%,100% { translate: -18px 8px; opacity: .45; } 50% { translate: 26px 0; opacity: 1; } }
-    .map-label { position: absolute; padding: 8px 10px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; font-size: 12px; }
-    .map-label.left { left: 8%; bottom: 12%; } .map-label.right { right: 8%; top: 12%; background: var(--coral); }
-    .pressure-bar { position: absolute; bottom: 0; width: 16%; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--coral), rgba(219,115,95,.22)); animation: barRise 2.2s ease-in-out infinite; }
-    .b1 { left: 12%; height: 30%; } .b2 { left: 32%; height: 62%; animation-delay: .2s; } .b3 { left: 52%; height: 45%; background: linear-gradient(180deg, var(--gold), rgba(239,198,91,.2)); animation-delay: .4s; } .b4 { left: 72%; height: 78%; background: linear-gradient(180deg, var(--teal), rgba(79,199,183,.2)); animation-delay: .6s; }
-    @keyframes barRise { 0%,100% { transform: scaleY(.9); opacity: .65; } 50% { transform: scaleY(1); opacity: 1; } }
-    .spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 30px var(--gold); animation: spark 1.8s ease-in-out infinite; }
-    .s1 { left: 18%; top: 22%; } .s2 { left: 58%; top: 18%; animation-delay: .35s; } .s3 { right: 20%; top: 44%; animation-delay: .7s; }
-    @keyframes spark { 0%,100% { scale: .7; opacity: .45; } 50% { scale: 1.2; opacity: 1; } }
-    .paper-sheet { position: absolute; left: 12%; top: 12%; width: 50%; min-height: 72%; padding: 18px; border-radius: 8px; color: var(--ink-dark); background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(39,32,22,.13) 31px 32px), var(--paper); box-shadow: 0 18px 44px rgba(0,0,0,.32); transform: rotate(-2deg); }
-    .paper-sheet strong { display: block; margin-bottom: 12px; font-size: 20px; }
-    .paper-sheet span { display: block; margin-top: 10px; font-weight: 800; }
-    .stamp { position: absolute; right: 12%; bottom: 16%; padding: 18px; border: 3px solid var(--coral); border-radius: 8px; color: var(--coral); font-weight: 950; text-transform: uppercase; transform: rotate(8deg); }
-    .speech { position: absolute; max-width: 190px; padding: 14px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; box-shadow: 0 16px 32px rgba(0,0,0,.24); }
-    .speech.one { left: 10%; top: 18%; } .speech.two { right: 12%; top: 38%; background: var(--teal); } .speech.three { left: 30%; bottom: 12%; background: var(--coral); }
-    .sound-line { position: absolute; left: 12%; right: 12%; top: 52%; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--mint), var(--red)); animation: pulseLine 2.4s ease-in-out infinite; }
-    .field-row { position: absolute; left: 8%; right: 8%; height: 36px; border-radius: 999px; background: repeating-linear-gradient(90deg, rgba(139,194,109,.85) 0 18px, rgba(239,198,91,.55) 18px 28px); animation: fieldMove 3.6s linear infinite; }
-    .field-row:nth-child(1) { top: 22%; } .field-row:nth-child(2) { top: 42%; animation-delay: .4s; } .field-row:nth-child(3) { top: 62%; animation-delay: .8s; }
-    @keyframes fieldMove { from { background-position: 0 0; } to { background-position: 56px 0; } }
-    .ledger-strip { position: absolute; left: 10%; right: 10%; bottom: 12%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .ledger-strip span { display: grid; place-items: center; min-height: 46px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; }
-    .pillar { position: absolute; bottom: 20%; width: 70px; height: 190px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--paper), rgba(239,227,198,.65)); animation: cardFloat 3s ease-in-out infinite; }
-    .p1 { left: 22%; } .p2 { left: 43%; animation-delay: .35s; } .p3 { left: 64%; animation-delay: .7s; }
-    .foundation { position: absolute; left: 16%; right: 16%; bottom: 12%; min-height: 48px; display: grid; place-items: center; border-radius: 8px; color: #17120a; background: var(--teal); font-weight: 950; text-transform: uppercase; }
-    @keyframes cardFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .time-line { top: 48%; } .time-dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 24px rgba(239,198,91,.4); animation: spark 2.2s ease-in-out infinite; }
-    .d1 { left: 18%; top: 43%; } .d2 { left: 48%; top: 43%; animation-delay: .35s; } .d3 { right: 18%; top: 43%; animation-delay: .7s; }
-    .time-card { position: absolute; left: 28%; right: 28%; bottom: 14%; display: grid; place-items: center; min-height: 64px; border-radius: 8px; color: #17120a; background: var(--gold); font-weight: 950; text-transform: uppercase; }
-    .source-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .source-card { display: grid; gap: 10px; min-height: 220px; align-content: start; }
-    .lab-btn { justify-self: start; min-height: 38px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; color: #17120a; background: var(--gold); cursor: pointer; font-weight: 900; }
-    .lab-btn:hover, .lab-btn:focus-visible, .lab-btn.is-selected { background: var(--teal); outline: none; }
-    .preview { color: var(--ink); background: rgba(79,199,183,.1); line-height: 1.5; min-height: 70px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .field-label { display: grid; gap: 7px; color: var(--gold); font-size: 13px; font-weight: 900; }
-    textarea { width: 100%; min-height: 82px; resize: vertical; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 10px; color: var(--ink); background: rgba(0,0,0,.24); outline: none; }
-    textarea:focus { border-color: rgba(79,199,183,.8); box-shadow: 0 0 0 3px rgba(79,199,183,.14); }
-    .vocab-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { display: inline-flex; align-items: center; min-height: 32px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.06); font-size: 12px; font-weight: 850; }
-    .notebook { padding: 18px; }
-    .notebook h2 { margin-bottom: 10px; color: var(--gold); font-size: 22px; line-height: 1.15; }
-    .notebook p { color: var(--muted); line-height: 1.46; }
-    .pulse-card { padding: 13px; margin-top: 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.055); }
-    .pulse-card strong { display: block; margin-bottom: 8px; color: var(--ink); }
-    .mini-stat { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; margin-top: 10px; }
-    .mini-stat b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; color: #17120a; background: var(--teal); font-size: 18px; }
-    .mini-stat span { color: var(--muted); font-size: 13px; line-height: 1.3; }
-    @media (max-width: 1180px) {
-      .topbar { grid-template-columns: minmax(240px, 1fr) minmax(200px, 1fr); align-items: start; }
-      .top-controls { grid-column: 1 / -1; justify-content: flex-start; }
-      .shell { height: calc(100vh - 132px); }
-      .shell { grid-template-columns: 224px minmax(0, 1fr); }
-      .notebook { display: none; }
-      .span-7, .span-5 { grid-column: span 12; }
-      .source-grid, .path-board { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 820px) {
-      .app { overflow: auto; }
-      .topbar { grid-template-columns: 1fr; gap: 10px; }
-      .top-controls { justify-content: flex-start; flex-wrap: wrap; }
-      .shell { height: auto; min-height: 0; grid-template-columns: 1fr; }
-      .rail { overflow-x: auto; overflow-y: hidden; }
-      .lesson-nav { grid-auto-flow: column; grid-auto-columns: 210px; }
-      .stage { overflow: visible; }
-      .slide { min-height: 0; padding: 20px; }
-      .content-grid, .form-grid { grid-template-columns: 1fr; }
-      .content-grid > * { grid-column: span 12; }
-      h1 { font-size: 18px; }
-      .phase { max-width: 100%; }
-      .slide h2, .lab-slide h2, .path-slide h2 { font-size: 32px; }
-      .lede { font-size: 18px; }
-      .hero-board, .visual { min-height: 310px; }
-      .hero-node { position: relative; inset: auto !important; width: auto; margin: 10px; }
-      .hero-path { opacity: .4; }
-      .source-card { min-height: 0; }
-      .paper-sheet { position: relative; left: auto; top: auto; width: auto; min-height: 220px; margin: 14px; transform: none; }
-      .stamp { right: 18px; bottom: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 ShadowDog Digital Studios. All Rights Reserved.">
+<!-- sds:SDS-U5-STUDENT-20261220:2ba5297393fc9a8d -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="ShadowDog Digital Studios">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12z' fill='%23B1442F'/%3E%3C/svg%3E">
+<title>Chapter 4: The New Deal — Promise &amp; Practice</title>
+<link rel="stylesheet" href="assets/sds.css">
+<style>#sds-lock{background-image:url(images/ch3_migrant-mother.jpg)}:root{--lock-credit:'"Migrant Mother": Florence Owens Thompson, a 32-year-old pea picker and mother of seven, in Nipomo, California — photograph by Dorothea Lange, March 1936, No known copyright restrictions (Library of Congress)'}</style>
+
 </head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand"><div class="mark">U5</div><div><span class="eyebrow">Crisis & Conflict</span><h1>Chapter 4: The New Deal</h1></div></div>
-      <div class="meter" aria-live="polite">
-        <div class="meter-row"><span id="sectionCounter">Section 1 of 8</span><span class="phase" id="phaseLabel">Opening</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-      <div class="top-controls">
-        <a class="link-btn" href="index.html">Unit Home</a>
-        <a class="link-btn" href="chapter3.html">Previous</a>
-        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
-        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></button>
-        <a class="link-btn" href="chapter5.html">Next</a>
-      </div>
-    </header>
-    <div class="shell">
-      <aside class="rail">
-        <div class="rail-title"><span>Investigation Path</span><span>Ch. 4</span></div>
-        <nav class="lesson-nav" aria-label="Chapter sections"><button class="nav-item is-active" type="button" data-slide="0"><span class="nav-num">1</span><span class="nav-copy"><strong>Opening</strong><span>Start here</span></span></button>
-<button class="nav-item" type="button" data-slide="1"><span class="nav-num">2</span><span class="nav-copy"><strong>Evidence Path</strong><span>Unit thread</span></span></button>
-<button class="nav-item" type="button" data-slide="2"><span class="nav-num">3</span><span class="nav-copy"><strong>Relief, recovery, reform</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="3"><span class="nav-num">4</span><span class="nav-copy"><strong>A floor beneath every citizen</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="4"><span class="nav-num">5</span><span class="nav-copy"><strong>The fine print: who was left out</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="5"><span class="nav-num">6</span><span class="nav-copy"><strong>Illinois: built by the New...</strong><span>Evidence</span></span></button>
-<button class="nav-item" type="button" data-slide="6"><span class="nav-num">7</span><span class="nav-copy"><strong>Historian Lab</strong><span>Analyze</span></span></button>
-<button class="nav-item" type="button" data-slide="7"><span class="nav-num">8</span><span class="nav-copy"><strong>Exit Claim</strong><span>Write</span></span></button></nav>
-      </aside>
-      <main class="stage">
-        <section class="slide is-active opening-slide" data-title="Opening">
-          <div class="slide-kicker">Roosevelt and the remaking of government, 1933-1939</div>
-          <h2>The New Deal</h2>
-          <p class="lede">In a sharecropper&#x27;s cabin somewhere in the rural South, a family gathered around a neighbor&#x27;s radio in the evening to hear a voice they had never heard before - the voice of the President of the United States, speaking not in lofty oratory but in warm, plain words, as if he were sitting in their own front room, talking directly to them.</p>
-          <div class="content-grid">
-            <div class="span-7 hero-board">
-              <div class="hero-path"></div>
-              <div class="hero-node one"><strong>Promise</strong><span>What the nation said it stood for</span></div>
-              <div class="hero-node two"><strong>Practice</strong><span>Who paid the cost as it grew</span></div>
-              <div class="hero-node three"><strong>Question</strong><span>The president was Franklin Delano Roosevelt, and these radio addresses were his &quot;fireside chats,&quot; and they were...</span></div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Chapter Thread</h3><p>Threads: LABOR | VOICE</p></div>
-              <div class="info-card"><strong>Opening Evidence</strong><p>The president was Franklin Delano Roosevelt, and these radio addresses were his &quot;fireside chats,&quot; and they were something genuinely new in American life. Roosevelt used the radio to speak to ordinary Americans personally, calmly explaining...</p></div>
-              <div class="info-card"><strong>Investigation Move</strong><p>Track who gets a voice, who gets land, who controls labor, and who is counted as belonging.</p></div>
-            </div>
-          </div>
-        </section>
+<body data-page="u5-ch4" data-root="" data-notes class="deck-page">
+<a class="sr" href="#main">Skip to content</a>
 
-        <section class="slide path-slide" data-title="Evidence Path">
-          <div class="slide-kicker">Chapter Map</div>
-          <h2>Follow the evidence before you argue the claim.</h2>
-          <p class="lede">This chapter moves through specific turning points, then asks you to judge the evidence like a historian.</p>
-          <div class="content-grid">
-            <div class="span-7 path-board"><div class="path-step"><b>1</b><span>Relief, recovery, reform</span></div><div class="path-step"><b>2</b><span>A floor beneath every citizen</span></div><div class="path-step"><b>3</b><span>The fine print: who was left out</span></div><div class="path-step"><b>4</b><span>Illinois: built by the New Deal, and bloodied at Republic Steel</span></div></div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Historian Labs</h3><p>Each activity asks you to test competing interpretations, not just remember a fact.</p></div>
-              <div class="mini-lab"><strong>DID THE NEW DEAL SAVE CAPITALISM OR THREATEN FREEDOM?</strong><span>The New Deal was, and remains, fiercely debated. Critics attacked it from opposite directions, and the arguments...</span></div>
-            </div>
-          </div>
-        </section>
 
-        <section class="slide story-slide" data-title="Relief, recovery, reform">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>Relief, recovery, reform</h2>
-          <p class="lede">When Roosevelt took office in 1933, he and his advisors threw a dizzying array of programs at the crisis, organized around three goals that historians remember as the &quot;three R&#x27;s&quot;: relief for the suffering, recovery for the economy, and reform to prevent such a catastrophe from happening again. In a frantic...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual document-board" aria-label="Relief, recovery, reform document visual">
-            <div class="paper-sheet"><strong>Words</strong><span>promise</span><span>limit</span><span>loophole</span></div>
-            <div class="stamp">evidence</div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>When Roosevelt took office in 1933, he and his advisors threw a dizzying array of programs at the crisis, organized around three goals that historians remember as the &quot;three R&#x27;s&quot;: relief for the suffering, recovery for the economy, and reform to prevent such...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>Some of these programs put people directly to work, which was both practical relief and a restoration of dignity. The Civilian Conservation Corps (the CCC) put young men to work in the nation&#x27;s forests and parks, planting trees, fighting erosion, and building...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>Some of these programs put people directly to work, which was both practical relief and a restoration of dignity. The Civilian Conservation Corps (the CCC) put young men to work in the nation&#x27;s forests and parks, planting trees, fighting erosion...</p></div>
-    </div>
-          </div>
-        </section>
+<header class="mast" hidden><div class="wrap">
+<div class="row"><a class="logo" href="index.html"><b>Promise &amp; Practice</b><span>Unit 5 · 1920–1945</span></a>
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6358" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><label class="sr" for="q">Search Unit 5</label><input id="q" type="search" autocomplete="off" placeholder="Search people, places, terms…"></div></div>
+<nav class="nav" aria-label="Unit 5 sections"><a href="index.html">Home</a><a href="index.html#chapters" aria-current="page">Chapters</a><a href="index.html#assignments">Assignments</a><a href="index.html#quizzes">Quizzes</a><a href="index.html#review">Exam Review</a><a href="timeline.html">Timeline</a><a href="images.html">Images</a><a href="flipbook/index.html">Flip-Book</a><a href="terms.html">Key Terms A–Z</a></nav>
+</div></header>
+<main id="main">
+<div class="deck-bar"><div class="wrap"><span class="count" aria-live="polite">01 / 31</span><span class="where"><b>Chapter 4</b> · The New Deal</span>
+<a class="btn" href="flipbook/index.html#ch4" data-reader="4">Read it in the book</a><a class="btn" href="index.html">← Unit 5 hub</a></div></div>
+<div class="deck" data-deck="u5-ch4"><div class="slides">
+<section class="slide cover on" data-title="The New Deal" aria-roledescription="slide"><img src="images/ch4_fdr-fireside-chat.jpg" alt="Franklin Roosevelt sits at a desk crowded with radio microphones, wearing a bow tie and looking at the camera." loading="lazy" style="--fp:50% 9%;--fw:50% 67%;--fh:50% 36%"><div class="sl-in"><span class="cover-kick">Unit 5 · Chapter 4 · Depression and New Deal</span><span class="cover-rule"></span><h1>The New Deal</h1><p class="cover-sub">Roosevelt and the growth of the federal government, 1933–1939</p><div class="dq"><span>Driving question</span><p>How well did the New Deal work, and how would you measure it?</p></div><button type="button" class="btn primary" data-go="next-slide">Begin →</button></div><span class="cover-credit">President Franklin D. Roosevelt at the radio microphones for a fireside chat — photograph by Harris &amp; Ewing, September 6, 1936, No known copyright restrictions (Library of Congress)</span></section>
 
-        <section class="slide story-slide" data-title="A floor beneath every citizen">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>A floor beneath every citizen</h2>
-          <p class="lede">The New Deal&#x27;s most lasting achievement was not any single road or dam but a permanent change in the relationship between Americans and their government - above all, the creation of Social Security in 1935. For the first time, the United States established a system to provide a basic income to the elderly...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual document-board" aria-label="A floor beneath every citizen document visual">
-            <div class="paper-sheet"><strong>Words</strong><span>promise</span><span>limit</span><span>loophole</span></div>
-            <div class="stamp">evidence</div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The New Deal&#x27;s most lasting achievement was not any single road or dam but a permanent change in the relationship between Americans and their government - above all, the creation of Social Security in 1935. For the first time, the United States established a...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>The New Deal also transformed the lives of workers. The Wagner Act of 1935 guaranteed, for the first time, the legal right of workers to form unions and bargain collectively with their employers - the very right that workers had bled for at Haymarket and...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>The New Deal also transformed the lives of workers. The Wagner Act of 1935 guaranteed, for the first time, the legal right of workers to form unions and bargain collectively with their employers - the very right that workers had bled for at...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s1"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Opening</span><p class="lede">On a Sunday evening in March 1933, families across the country gathered around their radios to hear the new president explain, in plain words, why the banks had closed and when they would reopen.</p><p>The president was Franklin Delano Roosevelt. He had taken office eight days earlier. Thousands of banks had failed, and people were pulling their savings out of the rest. Roosevelt ordered every bank closed for several days while federal examiners checked their books. Then he went on the radio. He explained how banks work and said the ones that reopened would be sound. When they reopened, more people put money in than took it out.</p></div></div></section>
 
-        <section class="slide story-slide" data-title="The fine print: who was left out">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>The fine print: who was left out</h2>
-          <p class="lede">Now the hard part, the part an honest history cannot skip. The New Deal&#x27;s promise was a floor beneath every citizen - but in practice, that floor was built with a gap in it, and the gap was shaped like the color line. To pass his sweeping programs through Congress, Roosevelt needed the votes of powerful...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual document-board" aria-label="The fine print: who was left out document visual">
-            <div class="paper-sheet"><strong>Words</strong><span>promise</span><span>limit</span><span>loophole</span></div>
-            <div class="stamp">evidence</div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>Now the hard part, the part an honest history cannot skip. The New Deal&#x27;s promise was a floor beneath every citizen - but in practice, that floor was built with a gap in it, and the gap was shaped like the color line. To pass his sweeping programs through...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>The crucial New Deal protections - Social Security and the labor laws among them - specifically excluded two categories of workers: agricultural workers and domestic servants. On its face, that sounds like a technical detail. In reality, it was a racial...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>The crucial New Deal protections - Social Security and the labor laws among them - specifically excluded two categories of workers: agricultural workers and domestic servants. On its face, that sounds like a technical detail. In reality, it was a...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Opening (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s2"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Opening</span><p class="lede">Roosevelt gave about thirty of these radio talks, which a reporter named "fireside chats." Many listeners said they felt he was speaking to them personally. Others distrusted a president who could reach into every living room.</p><p>This chapter covers what Roosevelt's government did between 1933 and 1939, a set of programs he called the New Deal, and the arguments about it. Americans disagreed about the New Deal then, and historians and economists disagree about it now.</p></div></div></section>
 
-        <section class="slide story-slide" data-title="Illinois: built by the New Deal, and bloodied at Republic Steel">
-          <div class="slide-kicker">Evidence Trail</div>
-          <h2>Illinois: built by the New Deal, and bloodied at Republic Steel</h2>
-          <p class="lede">The New Deal reshaped Illinois in concrete and in conflict, and both stories belong here. On the building side, the alphabet agencies left their mark across the state: WPA and CCC crews built and improved Illinois&#x27;s roads, parks, schools, and post offices, including stretches of Chicago&#x27;s lakefront and its...</p>
-          <div class="content-grid">
-            <div class="span-7">
-          <div class="visual document-board" aria-label="Illinois: built by the New Deal, and bloodied at Republic Steel document visual">
-            <div class="paper-sheet"><strong>Words</strong><span>promise</span><span>limit</span><span>loophole</span></div>
-            <div class="stamp">evidence</div>
-          </div></div>
-            <div class="span-5 stack">
-      <div class="info-card"><strong>Core Idea</strong><p>The New Deal reshaped Illinois in concrete and in conflict, and both stories belong here. On the building side, the alphabet agencies left their mark across the state: WPA and CCC crews built and improved Illinois&#x27;s roads, parks, schools, and post offices...</p></div>
-      <div class="info-card"><strong>Text Evidence</strong><p>But the New Deal&#x27;s promise of workers&#x27; rights also collided, violently, with the reality of corporate power on Illinois soil. After the Wagner Act guaranteed the right to organize, the new industrial unions moved to unionize the great steel mills - and some...</p></div>
-      <div class="info-card"><strong>Why It Matters</strong><p>But the New Deal&#x27;s promise of workers&#x27; rights also collided, violently, with the reality of corporate power on Illinois soil. After the Wagner Act guaranteed the right to organize, the new industrial unions moved to unionize the great steel mills -...</p></div>
-    </div>
-          </div>
-        </section>
+<section class="slide " data-title="Relief, recovery, reform" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s3"><div class="sl-text"><span class="sl-kick ">Chapter 4</span><h2>Relief, recovery, reform</h2><p>Roosevelt and his advisers did not have one plan. They tried many things and kept what seemed to work. Historians sort the programs into three aims: relief for people in need, recovery for the economy, and reform to prevent another collapse. In the first three months, called the Hundred Days, Congress passed fifteen major laws. The new agencies were known by their initials.</p></div></div></section>
 
-        <section class="slide lab-slide" data-title="DID THE NEW DEAL SAVE CAPITALISM OR THREATEN FREEDOM?">
-          <div class="slide-kicker">Be the Historian</div>
-          <h2>DID THE NEW DEAL SAVE CAPITALISM OR THREATEN FREEDOM?</h2>
-          <p class="lede">The New Deal was, and remains, fiercely debated. Critics attacked it from opposite directions, and the arguments are still alive today.</p>
-          <div class="content-grid">
-            <div class="span-12 source-grid"><div class="source-card"><strong>From the right: a threat to freedom</strong><p>From the right: a threat to freedom. Conservative critics charged that the New Deal vastly expanded federal power, ran up debt, regulated business heavily, and made citizens dependent on government - moving America dangerously toward socialism and away from...</p><button class="lab-btn" type="button" data-response="lab1_0">Use this evidence</button></div><div class="source-card"><strong>From the left: too timid</strong><p>From the left: too timid. Critics on the left argued the opposite - that the New Deal did not go nearly far enough, that it propped up a broken capitalist system instead of replacing it, and that it left great wealth and power untouched while millions still...</p><button class="lab-btn" type="button" data-response="lab1_1">Use this evidence</button></div><div class="source-card"><strong>The &quot;saved capitalism&quot; interpretation</strong><p>The &quot;saved capitalism&quot; interpretation. Many historians argue that the New Deal&#x27;s true achievement was to save American capitalism and democracy - by reforming the system enough to relieve suffering and restore faith, it removed the desperation that was...</p><button class="lab-btn" type="button" data-response="lab1_2">Use this evidence</button></div></div>
-            <div class="span-12 prompt-box"><strong>Your Turn</strong><p>Your turn. Was the New Deal a threat to American freedom, a betrayal of more radical change, or the reform that saved both capitalism and democracy? Notice that it was attacked as both too radical and too timid at once - what might that tell you? How do you weigh the value of stability and gradual reform against the case for more sweeping change?</p></div>
-            <div class="span-12 preview" id="activityPreview1">Choose evidence. Then explain what it proves and what it leaves unresolved.</div>
-          </div>
-        </section>
+<section class="slide " data-title="Relief, recovery, reform (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s4"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Relief, recovery, reform, continued</span><p><i>Relief.</i> The Civilian Conservation Corps (CCC) hired young men to plant trees, fight soil erosion and build trails in parks and forests. Most of their pay was sent home to their families. About three million served over nine years. The Works Progress Administration (WPA), begun in 1935, paid the unemployed to build roads, bridges, schools and post offices. It also hired writers, artists and musicians. Over eight years it employed more than eight million people.</p></div><figure class="sl-media"><img src="images/ch4_ccc-poster-illinois.jpg" alt="A poster shows a smiling young man in blue work clothes holding a pickaxe under the letters CCC, with text saying applications are taken by the Illinois Emergency Relief Commission." loading="lazy"><figcaption class="credit">Recruiting poster for the Civilian Conservation Corps, made in Chicago for Illinois sign-ups: &quot;A young man&#x27;s opportunity for work, play, study &amp; health&quot; — poster by Albert M. Bender, Illinois WPA Art Project, 1941, No known copyright restrictions (Library of Congress)</figcaption></figure></div></section>
 
-        <section class="slide exit-slide" data-title="Exit Claim">
-          <div class="slide-kicker">Synthesis</div>
-          <h2>What does Chapter 4 prove?</h2>
-          <p class="lede">Author&#x27;s note. The New Deal is a chapter where I most want you to resist easy answers, because it is claimed by everyone and understood by few. People on one side treat it as the moment America became decent; people on the other treat it as the moment America lost its way; and both miss how much it was a complicated...</p>
-          <div class="content-grid">
-            <div class="span-7 activity-box">
-              <h3>Build a Deeper Claim</h3>
-              <div class="form-grid">
-                <label class="field-label">Promise<textarea id="promiseField" placeholder="What promise or ideal appears in this chapter?"></textarea></label>
-                <label class="field-label">Practice<textarea id="practiceField" placeholder="What reality complicates or contradicts it?"></textarea></label>
-                <label class="field-label">Evidence<textarea id="evidenceField" placeholder="Which event, law, document, person, or choice proves it?"></textarea></label>
-                <label class="field-label">Interpretation<textarea id="meaningField" placeholder="What should a historian conclude from this evidence?"></textarea></label>
-              </div>
-              <div class="preview" id="reflectionPreview">Your final claim will appear here as you type.</div>
-            </div>
-            <div class="span-5 stack">
-              <div class="callout"><h3>Carry Forward</h3><p>Coming next - Chapter 5: the road from isolation to Pearl Harbor - the rise of fascism abroad, America&#x27;s determination to stay out of another war, the shameful turning-away of refugees, and the Sunday morning that ended it all.</p></div>
-              <div class="info-card"><strong>Vocabulary</strong><div class="vocab-row"><span class="tag">New Deal</span><span class="tag">Social Security</span><span class="tag">Wagner Act</span><span class="tag">WPA</span><span class="tag">CCC</span><span class="tag">industrial union</span><span class="tag">interpretation</span><span class="tag">significance</span></div></div>
-            </div>
-          </div>
-        </section></main>
-      <aside class="notebook" aria-live="polite">
-        <h2 id="notebookTitle">Opening</h2>
-        <p id="notebookText">Track the chapter's evidence before writing your claim.</p>
-        <div class="pulse-card"><strong>Current Task</strong><p id="taskText">Explain the opening conflict in one precise sentence.</p></div>
-        <div class="pulse-card"><strong>Evidence Checklist</strong>
-          <div class="mini-stat"><b>1</b><span>Name the promise being made.</span></div>
-          <div class="mini-stat"><b>2</b><span>Identify who benefits and who pays the cost.</span></div>
-          <div class="mini-stat"><b>3</b><span>Use one concrete event, document, law, or person.</span></div>
-        </div>
-      </aside>
-    </div>
-  </div>
-  <script>
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const navItems = Array.from(document.querySelectorAll(".nav-item"));
-    const progressFill = document.getElementById("progressFill");
-    const sectionCounter = document.getElementById("sectionCounter");
-    const phaseLabel = document.getElementById("phaseLabel");
-    const notebookTitle = document.getElementById("notebookTitle");
-    const notebookText = document.getElementById("notebookText");
-    const taskText = document.getElementById("taskText");
-    const responses = {"lab1_0": "From the right: a threat to freedom: From the right: a threat to freedom. Conservative critics charged that the New Deal vastly expanded federal power, ran up debt, regulated business heavily, and made citizens dependent on government - moving America dangerously toward socialism and away from the free-market liberty and self-reliance they saw as the...", "lab1_1": "From the left: too timid: From the left: too timid. Critics on the left argued the opposite - that the New Deal did not go nearly far enough, that it propped up a broken capitalist system instead of replacing it, and that it left great wealth and power untouched while millions still suffered. Figures like Huey Long demanded far more radical...", "lab1_2": "The \"saved capitalism\" interpretation: The \"saved capitalism\" interpretation. Many historians argue that the New Deal's true achievement was to save American capitalism and democracy - by reforming the system enough to relieve suffering and restore faith, it removed the desperation that was pushing other nations toward revolution and dictatorship."};
-    const tasks = [
-      "Explain the opening conflict in one precise sentence.",
-      "Map the evidence path before choosing an interpretation.",
-      "Name the claim, evidence, and tension in this section.",
-      "Explain who benefits, who loses, and what changes.",
-      "Choose one historian lens and test what it proves.",
-      "Write a claim that uses evidence and admits complexity.",
-      "Connect this chapter to the unit's promise-versus-practice argument."
-    ];
-    let current = 0;
-    function activeInsight(slide) {
-      const lede = slide.querySelector(".lede");
-      return lede ? lede.textContent.trim() : "Track the chapter evidence before writing your claim.";
-    }
-    function updateSlide(index) {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
-      navItems.forEach((item, i) => {
-        item.classList.toggle("is-active", i === current);
-        item.setAttribute("aria-current", i === current ? "step" : "false");
-      });
-      const active = slides[current];
-      const title = active.dataset.title || `Section ${current + 1}`;
-      sectionCounter.textContent = `Section ${current + 1} of ${slides.length}`;
-      phaseLabel.textContent = title;
-      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-      notebookTitle.textContent = title;
-      notebookText.textContent = activeInsight(active);
-      taskText.textContent = tasks[Math.min(current, tasks.length - 1)];
-    }
-    navItems.forEach((item) => item.addEventListener("click", () => updateSlide(Number(item.dataset.slide))));
-    document.getElementById("prevBtn").addEventListener("click", () => updateSlide(current - 1));
-    document.getElementById("nextBtn").addEventListener("click", () => updateSlide(current + 1));
-    document.querySelectorAll(".lab-btn").forEach((button) => {
-      button.addEventListener("click", () => {
-        const slide = button.closest(".slide");
-        slide.querySelectorAll(".lab-btn").forEach((btn) => btn.classList.remove("is-selected"));
-        button.classList.add("is-selected");
-        const preview = slide.querySelector(".preview");
-        preview.textContent = responses[button.dataset.response] || "Use this evidence in your response.";
-      });
-    });
-    const fields = ["promiseField", "practiceField", "evidenceField", "meaningField"].map((id) => document.getElementById(id)).filter(Boolean);
-    const reflectionPreview = document.getElementById("reflectionPreview");
-    function updateReflection() {
-      if (!reflectionPreview) return;
-      const values = fields.map((field) => field.value.trim());
-      if (values.every((value) => !value)) {
-        reflectionPreview.textContent = "Your final claim will appear here as you type.";
-        return;
-      }
-      const [promise, practice, evidence, meaning] = values;
-      reflectionPreview.textContent = `Final claim: The promise was ${promise || "a national ideal"}. In practice, ${practice || "the chapter shows a conflict over power"}. The clearest evidence is ${evidence || "one event or document from the chapter"}. A historian should conclude ${meaning || "that crisis, depression, and war changed the meaning of American power"}.`;
-    }
-    fields.forEach((field) => field.addEventListener("input", updateReflection));
-    updateSlide(0);
-  </script>
+<section class="slide " data-title="Relief, recovery, reform (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s5"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Relief, recovery, reform, continued</span><p class="lede"><i>Recovery.</i> One law paid farmers to plant less, in order to raise crop prices. Another let businesses in each industry agree on prices and wages under federal supervision. The Tennessee Valley Authority (TVA) built dams that brought electricity and flood control to a poor region of the South.</p><p><i>Reform.</i> A new agency insured bank deposits, so that a bank failure would no longer wipe out its customers. Another began to regulate the stock market.</p></div></div></section>
+
+<section class="slide " data-title="Relief, recovery, reform (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s6"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Relief, recovery, reform, continued</span><p>Some of these programs drew criticism at once. To raise farm prices in 1933, the government paid farmers to plow under a quarter of the cotton crop and to slaughter six million young pigs. Supporters said prices had to rise or farmers would lose their land, and farm income did go up. Critics asked how the government could destroy food and cotton while people were hungry and poorly clothed. Because the payments went to landowners, many of them stopped renting to tenant farmers and sharecroppers, who were put off the land.</p></div></div></section>
+
+<section class="slide " data-title="Relief, recovery, reform (5)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s7"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Relief, recovery, reform, continued</span><p>The industry program asked businesses to display a poster of a blue eagle to show they followed the wage and price codes. Two million employers signed. Large companies generally wrote the codes, and small businesses complained that the rules favored their bigger rivals. The Supreme Court case that ended the program was brought by a small Brooklyn poultry company that had been fined for breaking them.</p></div></div></section>
+
+<section class="slide " data-title="Relief, recovery, reform (6)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s8"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Relief, recovery, reform, continued</span><p>One program changed daily life more than most. In 1935 only about one American farm in ten had electricity, because power companies found it too costly to string lines to scattered customers. A new federal agency lent money to farmers' cooperatives to build their own lines. By the early 1950s about nine farms in ten had power.</p></div></div></section>
+
+<section class="slide " data-title="Relief, recovery, reform (7)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s9"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Relief, recovery, reform, continued</span><p>Roosevelt's Secretary of Labor, Frances Perkins, was the first woman to serve in a president's cabinet, and she led the drafting of the Social Security Act. His wife, Eleanor Roosevelt, traveled the country for him, wrote a daily newspaper column, and pressed him on behalf of miners, tenant farmers and Black Americans.</p></div></div></section>
+
+<section class="slide " data-title="Social Security and the unions" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s10"><div class="sl-text"><span class="sl-kick ">Chapter 4</span><h2>Social Security and the unions</h2><p class="lede">Two laws passed in 1935 had the longest effects.</p><p>The Social Security Act set up monthly payments to retired workers, paid for by a tax on wages shared by workers and employers. It also set up unemployment insurance and aid for children without a supporting parent. Before it, most old people who could not work depended on their children, their savings or charity.</p></div><figure class="sl-media"><img src="images/ch4_social-security-poster.jpg" alt="A poster shows a hand holding out a Social Security check in front of the U.S. Capitol, with the words A monthly check to you for the rest of your life beginning when you are 65." loading="lazy"><figcaption class="credit">&quot;A monthly check to you&quot;: a government poster telling workers how to sign up for the new Social Security program — poster by the Social Security Board, about 1935, No known copyright restrictions (Library of Congress)</figcaption></figure></div></section>
+
+<section class="slide " data-title="Social Security and the unions (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s11"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Social Security and the unions, continued</span><p>The Wagner Act gave workers a legal right to form unions and required employers to bargain with a union if most of their workers voted for one. Union membership roughly tripled in the next few years. A new group, the Congress of Industrial Organizations (CIO), organized whole industries such as steel and automobiles, signing up skilled and unskilled workers together, and in many plants Black and white workers together. Some of the organizing was done through strikes in which workers occupied factories.</p></div></div></section>
+
+<section class="slide " data-title="Social Security and the unions (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s12"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Social Security and the unions, continued</span><p>The best known took place in Flint, Michigan. In the last days of 1936, autoworkers sat down inside General Motors plants and refused to leave for six weeks. The company called it an illegal seizure of its property, and a court agreed and ordered the strikers out. The union said it was the only way to make the company obey the new labor law. Michigan's governor refused to use the National Guard to remove them. General Motors recognized the union in February 1937. Two years later the Supreme Court ruled that sit-down strikes were unlawful, in a case that began at a metal plant in North Chicago, Illinois.</p></div></div></section>
+
+<section class="slide " data-title="Social Security and the unions (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s13"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Social Security and the unions, continued</span><p>In 1938 Congress passed one more major law. The Fair Labor Standards Act set a national minimum wage of 25 cents an hour, required extra pay for work beyond a set number of hours a week, and barred most factory work by children under sixteen.</p></div></div></section>
+
+<section class="slide " data-title="Did it work? The argument at the time" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s14"><div class="sl-text"><span class="sl-kick ">Chapter 4</span><h2>Did it work? The argument at the time</h2><p class="lede">The record is mixed, and both sides can point to facts.</p><p>When Roosevelt took office, about 25 percent of workers were unemployed. By 1937 the figure was about 14 percent, and the economy had grown fast for four years. Banks had stopped failing. Then, in 1937 and 1938, the economy fell back into recession and unemployment rose to about 19 percent. In 1939 it was still about 17 percent. Full employment came only after 1940, when the government began buying weapons for the Second World War.</p></div></div></section>
+
+<section class="slide " data-title="Did it work? The argument at the time (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s15"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Did it work? The argument at the time, continued</span><p><i>Critics who said it went too far.</i> Many business owners, Republicans and conservative Democrats said the New Deal gave Washington powers the Constitution did not allow. The Supreme Court agreed in part. In 1935 and 1936 it struck down the industry program and the first farm program. In 1937 Roosevelt asked Congress to let him add up to six justices to the Court. Congress, including many in his own party, refused. Critics also said that higher taxes, new rules and constant changes made businesses afraid to invest and hire, and that this is why recovery was slow. They objected to the federal debt, which roughly doubled, and warned that relief programs would make citizens dependent on government and give the party in power a way to win votes.</p></div></div></section>
+
+<section class="slide " data-title="Did it work? The argument at the time (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s16"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Did it work? The argument at the time, continued</span><p class="lede"><i>Critics who said it did not go far enough.</i> Senator Huey Long of Louisiana proposed taking large fortunes and giving every family a guaranteed income. Others wanted much larger pensions for the old. The small Socialist and Communist parties said the New Deal propped up a failed system.</p><p><i>Supporters.</i> They pointed to the jobs, the stabilized banks, the electricity, the roads and schools, and the end of panic. They argued that the 1937 recession came because Roosevelt cut spending too soon. In 1936, voters re-elected him with the electoral votes of 46 of the 48 states.</p></div></div></section>
+
+<section class="slide " data-title="Did it work? The argument at the time (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s17"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Did it work? The argument at the time, continued</span><p>His second term went less well. The court plan and the 1937 recession cost him support, and in the 1938 elections Republicans gained 81 seats in the House. From then on, Republicans and conservative Southern Democrats together could block most new programs. The New Deal as a period of new laws was largely over by 1939.</p></div></div></section>
+
+<section class="slide bth-slide" id="bth-three-interpretations" data-title="Be the Historian: Three Interpretations" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s18"><div class="sl-text"><span class="sl-kick ">Be the Historian</span><h2>Three Interpretations</h2><p>Historians and economists have reached different conclusions from the same record.</p><p><strong>One view: it rescued the system.</strong> By giving people work and hope and by fixing the banks, the New Deal kept Americans loyal to democracy and private enterprise when other countries were turning to dictators.</p><p><strong>A second view: it slowed recovery.</strong> Programs that held prices and wages up, along with new taxes and uncertainty, kept businesses from hiring. Unemployment stayed above 14 percent for the whole decade. On this view the Depression lasted longer than it had to.</p><p><strong>A third view: it changed the government more than the economy.</strong> Whatever it did for recovery, its lasting effect was to make the federal government responsible for things it had never handled before, for better or worse.</p><p><strong>Your turn.</strong> What facts in this chapter support each view? What fact would be hardest for each view to explain? What would you need to know to decide whether the economy would have recovered faster, slower or the same without the New Deal, and can that ever be known for certain?</p><p class="no-print" style="font:600 15px var(--sans)">Ready to practice? <a href="assignments/ch4.html">Open the Chapter 4 assignment →</a></p></div></div></section>
+
+<section class="slide " data-title="Who was covered and who was not" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s19"><div class="sl-text"><span class="sl-kick ">Chapter 4</span><h2>Who was covered and who was not</h2><p>The Social Security Act and the Wagner Act did not cover everyone. Both left out farm workers and household servants. About half of all American workers were outside Social Security at the start, most of them white. But because most Black workers in the South worked on farms or in other people's homes, about two-thirds of Black workers were not covered.</p></div></div></section>
+
+<section class="slide " data-title="Who was covered and who was not (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s20"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Who was covered and who was not, continued</span><p>Historians disagree about why. Some point to Congress. Southern Democrats chaired the key committees, Roosevelt needed their votes, and they did not want federal payments going to Black farm workers in their states. Others point to the Treasury Department, which told Congress that collecting a payroll tax from millions of farms and households was not practical, and to the fact that other countries' first pension systems left out the same kinds of workers. Both kinds of evidence exist. Congress added farm and household workers in the 1950s.</p></div></div></section>
+
+<section class="slide " data-title="Who was covered and who was not (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s21"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Who was covered and who was not, continued</span><p>In other programs, treatment varied. CCC camps were segregated. Local officials, who handed out much of the aid, sometimes paid Black workers less. Even so, New Deal relief reached a large number of Black families, and in 1936 a majority of Black voters, who had supported the Republican Party since Lincoln, voted Democratic for the first time.</p></div></div></section>
+
+<section class="slide ill-slide" id="illinois-public-works-and-republic-steel" data-title="Illinois: public works and Republic Steel" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s22"><div class="sl-text"><span class="sl-kick green">Illinois Lens</span><h2>Illinois: public works and Republic Steel</h2><p>New Deal crews left their mark across Illinois. They built roads, schools, post offices and park shelters, including the stone lodges at several state parks. Federal money helped finish Chicago's Outer Drive bridge along the lakefront. Artists paid by the WPA painted murals in post offices and schools, and many are still there.</p></div></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: public works and Republic Steel (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s23"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p>In 1938 federal public works money also paid for a large share of Chicago's first subway, which opened under State Street in 1943. Critics in Illinois and elsewhere charged that relief jobs were handed out to help the party in power, and a Senate committee found evidence of it in several states. In 1939 Congress passed a law barring most federal employees from taking part in political campaigns.</p></div></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: public works and Republic Steel (3)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s24"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p>Illinois was also the site of one of the decade's worst labor clashes. In the spring of 1937 the steelworkers' union struck several companies that had refused to sign contracts, among them Republic Steel, which had a mill on Chicago's Southeast Side. On Memorial Day, more than a thousand strikers, family members and supporters marched across a field toward the mill gate to set up a picket line. About 250 Chicago police blocked the way.</p></div></div></section>
+
+<section class="slide ill-slide" data-title="Illinois: public works and Republic Steel (4)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s25"><div class="sl-text"><span class="sl-kick green">Illinois Lens, continued</span><p>What happened next was disputed. Police said marchers threw rocks and tried to break through to attack the mill. Marchers said they were peaceful. Police fired their revolvers and used clubs. Ten marchers were killed and dozens wounded, and a number of police were hurt. A newsreel company filmed it but did not show the film in theaters. A U.S. Senate committee later watched the film, heard witnesses, and concluded that the police had used far more force than the situation called for and that most of the dead were shot in the back or side. A Cook County coroner's jury ruled the killings justified. No one was charged. The strike failed that summer. Republic signed a union contract in 1942.</p></div><figure class="sl-media"><img src="images/ch4_memorial-day-witness.jpg" alt="A man with a bandage over one eye sits in a crowded hearing room talking with a woman in a white hat." loading="lazy"><figcaption class="credit">Harry Harper of Chicago, who said police shot him at the Republic Steel march on Memorial Day 1937, waits with his wife to testify at a U.S. Senate hearing — photograph by Harris &amp; Ewing, June 30, 1937, No known copyright restrictions (Library of Congress)</figcaption></figure></div></section>
+
+<section class="slide " data-title="Summing up" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s26"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Summing up</span><p class="lede">Between 1933 and 1939 the federal government took on jobs it had never done: insuring bank deposits, paying pensions, hiring the unemployed, and enforcing workers' right to organize. Most of those changes are still in place. Unemployment fell but stayed high until the war. Some groups were covered sooner than others.</p><p>Americans still argue about the New Deal's cost, its effect on recovery, and how large a role Washington should play in the economy. Those arguments began in the 1930s, and you now know what each side said.</p></div></div></section>
+
+<section class="slide " data-title="Summing up (2)" aria-roledescription="slide"><div class="sl-in" data-hl="ch4s27"><div class="sl-text"><span class="sl-kick ">Chapter 4 · Summing up</span><p>While Americans argued about the New Deal, governments in Germany, Italy and Japan were building armies and taking territory. Most Americans wanted no part of another foreign war.</p></div></div></section>
+
+<section class="slide wb-slide" id="word-builder" data-title="Word Builder" aria-roledescription="slide"><div class="sl-in" data-hl="ch4wb"><div class="go-head"><span class="sl-kick">Chapter 4 · Word Builder</span><h2>Break the big words apart</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Long words are built from smaller parts. Learn the parts and you can figure out words you have never seen.</p></div><div class="wb"><div class="wb-row"><h3>conservation</h3><div class="wb-parts"><span class="wb-part"><b>conserve</b><i>to keep safe, to protect</i></span><span class="wb-part"><b>-ation</b><i>the act of</i></span></div><p class="wb-mean"><strong>So it means:</strong> Protecting land, trees, soil and water so they are not used up.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">conservación</span></span><span><b>Same family:</b> conserve · preserve · reserve</span></p></div><div class="wb-row"><h3>security</h3><div class="wb-parts"><span class="wb-part"><b>secure</b><i>safe</i></span><span class="wb-part"><b>-ity</b><i>the state of</i></span></div><p class="wb-mean"><strong>So it means:</strong> The state of being safe. Social Security pays retired workers each month.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">seguridad</span></span><span><b>Same family:</b> secure · insecure · securely</span></p></div><div class="wb-row"><h3>interpretation</h3><div class="wb-parts"><span class="wb-part"><b>interpret</b><i>to explain the meaning of</i></span><span class="wb-part"><b>-ation</b><i>the act of</i></span></div><p class="wb-mean"><strong>So it means:</strong> An explanation of what the evidence means.</p><p class="wb-more"><span><b>En español:</b> <span lang="es">interpretación</span></span><span><b>Same family:</b> interpret · interpreter · misinterpret</span></p></div></div></div></section>
+
+<section class="slide " id="vocabulary" data-title="Vocabulary" aria-roledescription="slide"><div class="sl-in" data-hl="ch4voc"><div class="go-head"><span class="sl-kick">Chapter 4 · Words to know</span><h2>Vocabulary</h2></div><div class="terms-list"><div><b><a href="terms.html#t-new-deal">New Deal</a></b><span>President Franklin Roosevelt&#x27;s programs of 1933 to 1939. They aimed at relief for people in need, recovery for the economy, and reform to prevent another collapse.</span></div><div><b><a href="terms.html#t-social-security">Social Security</a></b><span>A program created by a 1935 law. It pays retired workers each month and is paid for by a tax on wages shared by workers and employers.</span></div><div><b><a href="terms.html#t-wagner-act">Wagner Act</a></b><span>A 1935 law that gave workers a legal right to form unions. It required employers to bargain with a union if most of their workers voted for one.</span></div><div><b><a href="terms.html#t-wpa">WPA</a></b><span>The Works Progress Administration, a New Deal program begun in 1935. It paid the unemployed to build roads, bridges, schools and post offices.</span></div><div><b><a href="terms.html#t-ccc">CCC</a></b><span>The Civilian Conservation Corps, a New Deal program. It hired young men to plant trees, fight soil erosion and build trails in parks and forests.</span></div><div><b><a href="terms.html#t-industrial-union">industrial union</a></b><span>A union that signs up all the workers in a whole industry, such as steel or automobiles, skilled and unskilled together.</span></div><div><b><a href="terms.html#t-interpretation">interpretation</a></b><span>An explanation of what the evidence means. Historians can study the same facts and reach different interpretations.</span></div><div><b><a href="terms.html#t-significance">significance</a></b><span>How important something is. Historians ask what it changed, how many people it affected, and how long its effects lasted.</span></div></div><p class="note-small"><strong>Author's note.</strong> The New Deal is a subject on which informed, honest people still disagree. When that is true, the useful thing to learn is not which side to join. It is what each side would have to show to prove its case, and which facts each side finds hardest to explain. If you can state the other side's best argument so well that its own supporters would nod, you understand the question.</p></div></section>
+
+<section class="slide " id="go-deeper" data-title="Go deeper" aria-roledescription="slide"><div class="sl-in"><div class="go-head"><span class="sl-kick">Chapter 4 · Go deeper</span><h2>Investigations and practice</h2><p style="margin:0;font:400 18px/1.5 var(--serif);color:var(--muted)">Do the assignment, then open a deep dive.</p></div><div class="go-grid"><a class="card" href="assignments/ch4.html"><img src="images/ch4_fdr-fireside-chat.jpg" alt="Franklin Roosevelt sits at a desk crowded with radio microphones, wearing a bow tie and looking at the camera." loading="lazy" style="--fp:50% 9%;--fw:50% 67%;--fh:50% 36%"><div class="body"><span class="lbl green">Assignment · Ch 4</span><span class="t">Three Views of the New Deal</span><span class="d">Read three interpretations + three-way sort + check the record + write · opens on its own page</span></div></a>
+<a class="card" href="quizzes/depression.html"><img src="images/ch3_dust-storm.jpg" alt="A man and two small boys lean into blowing dust beside a half-buried wooden shed on bare, sandy ground." loading="lazy" style="--fp:50% 65%;--fw:50% 88%;--fh:50% 58%"><div class="body"><span class="lbl gold">Quiz</span><span class="t">Depression and New Deal Quiz</span><span class="d">10 questions</span></div></a>
+<a class="card" href="chapter5.html"><img src="images/ch5_pearl-harbor-uss-shaw.jpg" alt="A huge fiery explosion throws smoke and burning fragments into the sky above a harbor, with a palm frond in the foreground." loading="lazy" style="--fp:50% 50%;--fw:50% 100%;--fh:50% 50%"><div class="body"><span class="lbl gray">Next · Chapter 5</span><span class="t">From Isolation to Pearl Harbor</span><span class="d">Chapter 5: the road from isolation to Pearl Harbor — the rise of dictators abroad, America&#x27;s determination to stay out of another war, the debate over…</span></div></a>
+</div><p style="margin:0"><a class="btn" href="index.html#chapters">← Back to the Unit 5 hub</a></p></div></section>
+
+</div>
+<div class="deck-nav no-print"><button type="button" class="arrow" data-go="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-label="Slides"></div><button type="button" class="arrow" data-go="next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<p class="kbd-hint no-print">Use the arrows, the dots, or the ← → keys on your keyboard. On a tablet, swipe.</p></div>
+
+</main>
+<footer class="rights"><div class="wrap">© 2026 ShadowDog Digital Studios. All Rights Reserved.</div></footer>
+<script src="assets/search.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/sds.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/watermark.js"></script>
+<script>(function(){if(!("serviceWorker" in navigator)||location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return;addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})})();</script>
 </body>
 </html>
