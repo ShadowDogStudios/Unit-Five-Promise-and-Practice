@@ -29,6 +29,7 @@
   function seenSet(inp) { return (inp.value || '').split(',').filter(Boolean) }
   function walkPaint() {
     var s = seenSet(wv); tabs.forEach(function (t) { t.classList.toggle('seen', s.indexOf(t.id) >= 0) });
+    $$('.cpm-stop').forEach(function (m) { m.classList.toggle('seen', s.indexOf(m.dataset.tab) >= 0) });
     wc.textContent = 'Stops visited: ' + s.length + ' of ' + tabs.length + (s.length === tabs.length ? '. You walked the whole fair.' : '')
   }
   function pick(t, focus) {
@@ -42,6 +43,19 @@
       var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
       if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true) }
     })
+  });
+
+  // map layers and map stops
+  var lays = $$('.cp-mapbar button');
+  lays.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+      $$('.lay-' + b.dataset.lay).forEach(function (g) { on ? g.removeAttribute('hidden') : g.setAttribute('hidden', '') });
+      $$('.cp-key [data-k="' + b.dataset.lay + '"]').forEach(function (k) { k.hidden = !on })
+    })
+  });
+  $$('.cpm-stop').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); var t = $('#' + a.dataset.tab); pick(t); $('#g3').scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { t.focus({ preventScroll: true }) }, 500) })
   });
 
   // read an object
